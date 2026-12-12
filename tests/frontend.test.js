@@ -717,4 +717,171 @@ describe('Frontend Application (index.html)', () => {
       assert.ok(toasts.some((t) => t.msg.includes('BBCA/IDR & BTC/IDR diperbarui')));
     });
   });
+
+  describe('Mochi-Kitty Stamp Card & Admin Theme System', () => {
+    it('computes 7-day Monday-Sunday stamp strip and partner activity accurately', () => {
+      const { sandbox } = loadFrontendContext();
+      const txs = [
+        { date: '2026-12-07', type: 'Pengeluaran', amount: 30000, user: 'Kevin' },
+        { date: '2026-12-12', type: 'Pengeluaran', amount: 45000, user: 'Vivie' },
+      ];
+      const invs = [
+        { date: '2026-12-10', type: 'Invest', amount: 500000, user: 'Kevin' },
+      ];
+
+      const week = sandbox.computeWeeklyStampDays(txs, invs, '2026-12-12');
+      assert.equal(week.length, 7);
+      assert.equal(week[0].label, 'Sen');
+      assert.equal(week[0].done, true);
+      assert.equal(week[3].label, 'Kam');
+      assert.equal(week[3].done, true);
+      assert.equal(week[5].label, 'Sab');
+      assert.equal(week[5].isToday, true);
+      assert.equal(week[5].done, true);
+      assert.equal(week[6].label, 'Min');
+      assert.equal(week[6].done, false);
+
+      assert.equal(sandbox.hasPartnerLoggedToday(txs, invs, 'Kevin', '2026-12-12'), true);
+      assert.equal(sandbox.hasPartnerLoggedToday(txs, invs, 'Vivie', '2026-12-12'), false);
+    });
+
+    it('builds Mochi-Kitty stamp context with Tema 1 pastel colors, budget insight, offline text, and partner duet', () => {
+      const { sandbox } = loadFrontendContext();
+
+      const expCtx = sandbox.buildMochiStampContext({
+        txType: 'Pengeluaran',
+        amount: 35000,
+        itemLabel: 'Kopi Susu',
+        kategori: 'FOOD',
+        user: 'Kevin',
+        isOffline: false,
+        combo: 3,
+        streakDays: 5,
+        partnerActive: true,
+        budgetPulse: { categories: [{ kategori: 'FOOD', limit: 500000, spent: 200000 }] },
+      });
+      assert.equal(expCtx.bandBg, '#FFC4E3');
+      assert.equal(expCtx.chipText, 'RAPI TERCATAT');
+      assert.ok(expCtx.subtitle.includes('Sisa budget FOOD'));
+      assert.ok(expCtx.duetText.includes('Vivie'));
+      assert.equal(expCtx.comboLabel, '3x 🔥');
+
+      const offlineInvCtx = sandbox.buildMochiStampContext({
+        txType: 'Invest',
+        amount: 480000,
+        itemLabel: 'BBCA/IDR (50)',
+        kategori: 'BBCA/IDR',
+        user: 'Vivie',
+        isOffline: true,
+        combo: 1,
+        streakDays: 2,
+        partnerActive: false,
+      });
+      assert.equal(offlineInvCtx.bandBg, '#DFB7FF');
+      assert.equal(offlineInvCtx.chipText, 'INVEST LOKAL');
+      assert.ok(offlineInvCtx.subtitle.includes('otomatis sync'));
+    });
+
+    it('runs Mochi-Kitty progressive save flow in Node vm and hands off 5s Undo when dismissed', async () => {
+      const { sandbox, toasts, getEl } = loadFrontendContext();
+
+      const txTypeExpense = createMockElement('tx-type-exp');
+      txTypeExpense.value = 'Pengeluaran';
+      txTypeExpense.checked = true;
+      const dateModeToday = createMockElement('date-today');
+      dateModeToday.value = 'today';
+      dateModeToday.checked = true;
+
+      sandbox.document.querySelector = (sel) => {
+        if (sel === 'input[name="tx-type"]:checked') return txTypeExpense;
+        if (sel === 'input[name="tx-type"][value="Pengeluaran"]') return txTypeExpense;
+        if (sel === 'input[name="tx-date-mode"]:checked') return dateModeToday;
+        if (sel === 'input[name="tx-date-mode"][value="today"]') return dateModeToday;
+        return null;
+      };
+
+      sandbox.fetch = async () => ({
+        ok: true,
+        json: async () => ({ status: 'success', saved: { rowNumber: 10 } }),
+      });
+
+      vm.runInContext('currentUser = "Kevin";', sandbox);
+      getEl('tx-nominal').value = '35.000';
+      getEl('tx-keterangan').value = 'Kopi Susu';
+      getEl('tx-kategori').value = 'FOOD';
+
+      await sandbox.handleTransactionSubmit({ preventDefault() {} });
+
+      assert.equal(getEl('mochi-stamp-card').classList.contains('hidden'), false);
+      assert.equal(getEl('mochi-stamp-title').textContent, 'Kopi Susu');
+
+      // Tapping card early hands off Undo toast immediately
+      sandbox.dismissMochiStampPopup();
+      assert.equal(getEl('mochi-stamp-card').classList.contains('hidden'), true);
+      assert.ok(toasts.some((t) => t.msg === 'Pengeluaran tersimpan' && t.hasUndo === true));
+
+      // Clear all timers so Node test runner exits cleanly
+      sandbox.dismissMochiStampPopup(true);
+      sandbox.hideToast();
+    });
+
+    it('restricts Settings Theme menu to Kevin (admin), defaults to Colourfull Kitty, and syncs server theme for all users', async () => {
+      const { sandbox, toasts, getEl } = loadFrontendContext();
+      const postedBodies = [];
+
+      assert.equal(sandbox.isAdminUser('Kevin'), true);
+      assert.equal(sandbox.isAdminUser('kevin'), true);
+      assert.equal(sandbox.isAdminUser('Vivie'), false);
+      assert.equal(sandbox.getThemeById('colourfull-kitty').name, 'Colourfull Kitty');
+
+      // Vivie cannot see admin theme section or apply global theme
+      vm.runInContext('currentUser = "Vivie";', sandbox);
+      sandbox.openSettingsModal();
+      assert.equal(getEl('admin-theme-section').classList.contains('hidden'), true);
+      assert.equal(getEl('drawer-admin-badge').classList.contains('hidden'), true);
+      const vivieResult = await sandbox.applySelectedThemeToAllUsers('colourfull-kitty');
+      assert.equal(vivieResult, false);
+
+      // Kevin sees admin theme section and can apply global theme
+      sandbox.fetch = async (_url, opts) => {
+        if (opts && opts.method === 'POST') {
+          postedBodies.push(JSON.parse(opts.body));
+          return {
+            ok: true,
+            json: async () => ({
+              status: 'success',
+              settings: { appTheme: 'colourfull-kitty', updatedBy: 'Kevin' },
+            }),
+          };
+        }
+        return {
+          ok: true,
+          json: async () => ({
+            status: 'success',
+            data: [],
+            investments: [],
+            budgets: [],
+            goals: [],
+            settings: { appTheme: 'colourfull-kitty', updatedBy: 'Kevin' },
+          }),
+        };
+      };
+
+      vm.runInContext('currentUser = "Kevin";', sandbox);
+      sandbox.openSettingsModal();
+      assert.equal(getEl('admin-theme-section').classList.contains('hidden'), false);
+      assert.equal(getEl('drawer-admin-badge').classList.contains('hidden'), false);
+      assert.ok(getEl('admin-theme-list').innerHTML.includes('Colourfull Kitty'));
+
+      const kevinResult = await sandbox.applySelectedThemeToAllUsers('colourfull-kitty');
+      assert.equal(kevinResult, true);
+      assert.equal(postedBodies[0].action, 'saveTheme');
+      assert.equal(postedBodies[0].theme, 'colourfull-kitty');
+      assert.equal(postedBodies[0].user, 'Kevin');
+      assert.ok(toasts.some((t) => t.msg.includes('Colourfull Kitty') && t.msg.includes('semua user')));
+
+      await sandbox.syncAllSheets(false);
+      assert.equal(vm.runInContext('activeAppTheme', sandbox), 'colourfull-kitty');
+    });
+  });
 });

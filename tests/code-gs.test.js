@@ -714,4 +714,65 @@ describe('Google Apps Script (apps-script/Code.gs)', () => {
       assert.equal(sheets.Invest.rows.length, 1);
     });
   });
+
+  describe('Global App Theme Settings (Admin Only)', () => {
+    it('returns default colourfull-kitty theme in doGet and persists admin theme changes in Settings sheet', () => {
+      const { sandbox, sheets } = createMockGasEnv();
+
+      const initialGet = JSON.parse(sandbox.doGet({ parameter: {} }).getContent());
+      assert.equal(initialGet.status, 'success');
+      assert.equal(initialGet.settings.appTheme, 'colourfull-kitty');
+
+      // Non-admin Vivie must be rejected
+      const nonAdminRes = JSON.parse(
+        sandbox.doPost({
+          postData: {
+            contents: JSON.stringify({
+              action: 'saveTheme',
+              theme: 'midnight-stitch',
+              user: 'Vivie',
+            }),
+          },
+        }).getContent()
+      );
+      assert.equal(nonAdminRes.status, 'error');
+      assert.ok(nonAdminRes.message.includes('admin'));
+
+      // Invalid theme ID must be rejected even for Kevin
+      const badThemeRes = JSON.parse(
+        sandbox.doPost({
+          postData: {
+            contents: JSON.stringify({
+              action: 'saveTheme',
+              theme: 'Invalid Theme!!',
+              user: 'Kevin',
+            }),
+          },
+        }).getContent()
+      );
+      assert.equal(badThemeRes.status, 'error');
+
+      // Admin Kevin updates global theme
+      const okRes = JSON.parse(
+        sandbox.doPost({
+          postData: {
+            contents: JSON.stringify({
+              action: 'saveTheme',
+              theme: 'midnight-stitch',
+              user: 'Kevin',
+            }),
+          },
+        }).getContent()
+      );
+      assert.equal(okRes.status, 'success');
+      assert.equal(okRes.settings.appTheme, 'midnight-stitch');
+      assert.equal(okRes.settings.updatedBy, 'Kevin');
+      assert.ok(sheets.Settings, 'Settings sheet must be auto-created');
+      assert.equal(sheets.Settings.rows[1][1], 'midnight-stitch');
+
+      const afterGet = JSON.parse(sandbox.doGet({ parameter: {} }).getContent());
+      assert.equal(afterGet.settings.appTheme, 'midnight-stitch');
+      assert.equal(afterGet.settings.updatedBy, 'Kevin');
+    });
+  });
 });

@@ -173,13 +173,86 @@
     .animate-sheet-in {
       animation: sheetIn 0.22s var(--kv-ease) forwards;
     }
+    .mochi-stamp-card {
+      border: 2px solid var(--kv-ink);
+      box-shadow: 0 5px 0 var(--kv-ink), 0 16px 32px rgba(20, 20, 24, 0.16);
+      border-radius: 24px;
+    }
+    @keyframes mochiWiggle {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(4deg) translateY(-2px); }
+    }
+    @keyframes mochiBowBounce {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.08) rotate(-5deg); }
+    }
+    @keyframes mochiPop {
+      0% { transform: scale(0.92); opacity: 0; }
+      60% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes mochiStampSlam {
+      0% { transform: scale(1.55) rotate(-14deg); opacity: 0; }
+      60% { transform: scale(0.92) rotate(-5deg); opacity: 1; }
+      82% { transform: scale(1.05) rotate(-7deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+    }
+    @keyframes mochiCoinBounce {
+      0% { transform: translateY(-15px) scale(0.9); opacity: 0; }
+      55% { transform: translateY(2px) scale(1.06); opacity: 1; }
+      80% { transform: translateY(-3px) scale(0.98); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    @keyframes mochiSparkBurst {
+      0% { transform: translate(0, 0) scale(0.85); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0.35); opacity: 0; }
+    }
+    @keyframes mochiDrawStem {
+      from { stroke-dashoffset: 40; }
+      to { stroke-dashoffset: 0; }
+    }
+    .anim-mochi-wiggle {
+      animation: mochiWiggle 0.42s ease-in-out infinite;
+      transform-origin: 50% 65%;
+    }
+    .anim-mochi-bow {
+      animation: mochiBowBounce 0.45s ease-in-out infinite;
+      transform-origin: 36px 15px;
+    }
+    .anim-mochi-pop {
+      animation: mochiPop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .anim-mochi-stamp {
+      animation: mochiStampSlam 340ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .anim-mochi-coin {
+      animation: mochiCoinBounce 380ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .anim-mochi-spark {
+      animation: mochiSparkBurst 520ms var(--kv-ease) forwards;
+    }
+    .anim-mochi-stem {
+      stroke-dasharray: 40;
+      stroke-dashoffset: 40;
+      animation: mochiDrawStem 360ms var(--kv-ease) forwards;
+    }
     @media (prefers-reduced-motion: reduce) {
       .animate-shake,
       .animate-sheet-in,
       .tactile-pill,
-      .folder-card {
-        animation: none;
+      .folder-card,
+      .anim-mochi-wiggle,
+      .anim-mochi-bow,
+      .anim-mochi-pop,
+      .anim-mochi-stamp,
+      .anim-mochi-coin,
+      .anim-mochi-spark,
+      .anim-mochi-stem {
+        animation: none !important;
         transition: none;
+        transform: none !important;
+        opacity: 1 !important;
+        stroke-dashoffset: 0 !important;
       }
     }
   </style>
@@ -207,6 +280,49 @@
         >
           Urungkan
         </button>
+      </div>
+    </div>
+
+    <!-- MOCHI-KITTY PROGRESSIVE STAMP CARD POPUP (Tema 1: Colorful) -->
+    <div
+      id="mochi-stamp-wrap"
+      class="fixed bottom-[86px] left-1/2 -translate-x-1/2 z-[55] w-[calc(100%-28px)] max-w-[396px] pointer-events-none flex justify-center"
+    >
+      <div
+        id="mochi-stamp-card"
+        role="status"
+        aria-live="polite"
+        onclick="dismissMochiStampPopup()"
+        class="pointer-events-auto hidden w-full bg-white text-[#141418] mochi-stamp-card overflow-hidden transition-all duration-200 cursor-pointer relative"
+        style="opacity: 0; transform: translateY(14px) scale(0.94); transition-timing-function: var(--kv-ease);"
+      >
+        <div id="mochi-stamp-sparks" class="absolute inset-0 pointer-events-none overflow-visible" aria-hidden="true"></div>
+        <div id="mochi-stamp-band" class="px-3.5 py-2 bg-[#FFC4E3] border-b-[1.5px] border-[#141418] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span id="mochi-stamp-chip" class="px-2 py-0.5 rounded-full bg-white border border-[#141418] text-xs font-extrabold text-[#141418]">MENYIMPAN</span>
+            <span id="mochi-stamp-combo" class="hidden px-2 py-0.5 rounded-full bg-[#141418] text-[#FFE68A] text-xs font-extrabold tabular-nums">2x</span>
+          </div>
+          <span id="mochi-stamp-amount" class="text-xs font-extrabold text-[#141418] tabular-nums shrink-0">Rp 0</span>
+        </div>
+        <div class="p-3.5 space-y-2.5 bg-white">
+          <div class="flex items-center gap-3">
+            <div id="mochi-stamp-mascot" class="w-[64px] h-[64px] rounded-[18px] bg-[#F5F4F0] border-[1.5px] border-[#141418] flex items-center justify-center shrink-0 relative overflow-visible"></div>
+            <div class="flex-1 min-w-0">
+              <div id="mochi-stamp-title" class="text-sm font-extrabold text-[#141418] leading-snug">Mochi siapin stempel...</div>
+              <p id="mochi-stamp-subtitle" class="text-xs text-[#525260] leading-snug mt-0.5">Menyimpan catatan ke Google Sheets</p>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-dashed border-[#141418]/20 flex items-center justify-between gap-2">
+            <div id="mochi-stamp-week" class="flex items-center gap-1" aria-label="Stempel 7 hari minggu ini"></div>
+            <div class="flex items-center gap-1.5 min-w-0">
+              <div class="flex -space-x-1.5 shrink-0" aria-hidden="true">
+                <span class="w-5 h-5 rounded-full bg-[#AEE7FF] border-[1.5px] border-white flex items-center justify-center text-[11px] font-extrabold text-[#141418]">K</span>
+                <span class="w-5 h-5 rounded-full bg-[#FFC4E3] border-[1.5px] border-white flex items-center justify-center text-[11px] font-extrabold text-[#141418]">V</span>
+              </div>
+              <span id="mochi-stamp-duet" class="text-xs font-semibold text-[#525260] truncate">Streak KV aktif</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1534,7 +1650,7 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 id="account-drawer-title" class="text-base font-extrabold text-[#141418]">Akun &amp; Pengaturan</h2>
-            <p class="text-xs font-semibold text-[#525260] mt-0.5">Masuk sebagai <strong id="drawer-username-label" class="text-[#141418]">-</strong></p>
+            <p class="text-xs font-semibold text-[#525260] mt-0.5">Masuk sebagai <strong id="drawer-username-label" class="text-[#141418]">-</strong><span id="drawer-admin-badge" class="hidden ml-1.5 inline-flex items-center px-2 py-0.5 rounded-full bg-[#FFE68A] border border-[#141418] text-[10px] font-extrabold text-[#141418]">ADMIN</span></p>
           </div>
           <button type="button" onclick="closeSettingsModal()" aria-label="Tutup menu akun" class="w-10 h-10 rounded-full bg-[#F5F4F0] text-[#141418] flex items-center justify-center text-lg font-extrabold cursor-pointer">&times;</button>
         </div>
@@ -1568,6 +1684,29 @@
             <span aria-hidden="true">&#8599;</span>
           </a>
         </div>
+
+        <!-- ADMIN-ONLY GLOBAL THEME SWITCHER -->
+        <section id="admin-theme-section" class="hidden pt-3 border-t border-[#141418]/10 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#141418]">Theme</h3>
+            <span class="px-2 py-0.5 rounded-full bg-[#DFB7FF] border border-[#141418] text-[10px] font-extrabold text-[#141418]">Admin &middot; All Users</span>
+          </div>
+          <p class="text-xs font-medium text-[#525260] leading-snug">
+            Pilih tema tampilan &amp; animasi yang berlaku untuk semua user (Kevin &amp; Vivie).
+          </p>
+          <div id="admin-theme-list" class="space-y-2"></div>
+          <div id="admin-theme-status" class="text-xs font-semibold text-[#525260]">
+            Tema aktif semua user: Colourfull Kitty
+          </div>
+          <button
+            type="button"
+            id="btn-apply-theme-all"
+            onclick="applySelectedThemeToAllUsers()"
+            class="w-full min-h-[44px] rounded-full bg-[#141418] text-white text-xs font-extrabold hover:bg-[#24242B] active:scale-[0.98] transition cursor-pointer"
+          >
+            Terapkan ke Semua User
+          </button>
+        </section>
 
         <details class="pt-3 border-t border-[#141418]/10">
           <summary class="text-xs font-extrabold text-[#141418] cursor-pointer select-none min-h-[36px] flex items-center">
@@ -1782,6 +1921,45 @@
     let activeToastUndoFn = null;
     let activeConfirmFn = null;
     let uidCounter = 1;
+
+    // Admin & Global App Theme Registry
+    const ADMIN_USERS = ["kevin"];
+    const DEFAULT_APP_THEME = "colourfull-kitty";
+    const APP_THEMES = [
+      {
+        id: "colourfull-kitty",
+        name: "Colourfull Kitty",
+        subtitle: "Pastel ceria + Kartu Stempel Mochi-Kitty",
+        swatches: ["#DFB7FF", "#FFC4E3", "#FFE68A", "#BEF59E", "#AEE7FF"],
+        mascot: "mochi-kitty"
+      }
+    ];
+    let activeAppTheme = DEFAULT_APP_THEME;
+    let selectedAdminThemeId = DEFAULT_APP_THEME;
+
+    function isAdminUser(user) {
+      return ADMIN_USERS.indexOf(String(user || "").trim().toLowerCase()) !== -1;
+    }
+
+    function getThemeById(themeId) {
+      const clean = String(themeId || "").trim().toLowerCase();
+      return APP_THEMES.find(function (t) { return t.id === clean; }) || APP_THEMES[0];
+    }
+
+    function applyAppTheme(themeId, persistLocal) {
+      const theme = getThemeById(themeId);
+      activeAppTheme = theme.id;
+      selectedAdminThemeId = theme.id;
+      if (typeof document !== "undefined" && document.documentElement && typeof document.documentElement.setAttribute === "function") {
+        document.documentElement.setAttribute("data-theme", theme.id);
+      }
+      if (persistLocal !== false) {
+        try {
+          localStorage.setItem("kv_v6_app_theme", theme.id);
+        } catch (err) {}
+      }
+      return theme;
+    }
 
     // Harga Pasar Hari Ini (BBCA/IDR & BTC/IDR)
     let liveMarketPrices = {
@@ -2170,6 +2348,12 @@
         if (rawPending) {
           const parsedOps = JSON.parse(rawPending);
           if (Array.isArray(parsedOps)) pendingOps = parsedOps;
+        }
+        const rawAppTheme = localStorage.getItem("kv_v6_app_theme");
+        if (rawAppTheme) {
+          applyAppTheme(rawAppTheme, false);
+        } else {
+          applyAppTheme(DEFAULT_APP_THEME, false);
         }
       } catch (err) {
         sheet1Transactions = [];
@@ -2986,7 +3170,8 @@
           : null;
       const budgetList = Array.isArray(json.budgets) ? json.budgets : null;
       const goalList = Array.isArray(json.goals) ? json.goals : null;
-      return { txList: txList, invList: invList, budgetList: budgetList, goalList: goalList };
+      const settings = json && json.settings && typeof json.settings === "object" ? json.settings : null;
+      return { txList: txList, invList: invList, budgetList: budgetList, goalList: goalList, settings: settings };
     }
 
     async function syncAllSheets(showNotification) {
@@ -3020,6 +3205,9 @@
             const hasPendingGoal = pendingOps.some(function (op) { return op.opType === "saveGoal" || op.opType === "deleteGoal"; });
             if (extracted.goalList !== null && !hasPendingGoal) {
               sharedGoals = normalizeGoalsList(extracted.goalList);
+            }
+            if (extracted.settings && extracted.settings.appTheme) {
+              applyAppTheme(extracted.settings.appTheme, true);
             }
             if (json.prices && typeof json.prices === "object") {
               let gotAllPrices = true;
@@ -3128,11 +3316,118 @@
       openSettingsModal();
     }
 
+    function selectAdminThemeOption(themeId) {
+      selectedAdminThemeId = getThemeById(themeId).id;
+      renderAdminThemePicker();
+    }
+
+    function renderAdminThemePicker() {
+      const listEl = document.getElementById("admin-theme-list");
+      const statusEl = document.getElementById("admin-theme-status");
+      const activeTheme = getThemeById(activeAppTheme);
+
+      if (statusEl) {
+        statusEl.textContent = "Tema aktif semua user: " + activeTheme.name;
+      }
+      if (!listEl) return;
+
+      let html = "";
+      APP_THEMES.forEach(function (theme) {
+        const isSelected = theme.id === selectedAdminThemeId;
+        const isActive = theme.id === activeAppTheme;
+        const cardStyle = isSelected
+          ? "bg-[#F4EBFF] border-2 border-[#141418] shadow-[0_3px_0_#141418]"
+          : "bg-[#F5F4F0] border border-[#141418]/15";
+        const dots = (theme.swatches || []).map(function (hex) {
+          return '<span class="w-3.5 h-3.5 rounded-full border border-[#141418]" style="background-color:' + hex + ';"></span>';
+        }).join("");
+        const badge = isActive
+          ? '<span class="px-2 py-0.5 rounded-full bg-[#BEF59E] border border-[#141418] text-[10px] font-extrabold text-[#141418] shrink-0">Aktif</span>'
+          : (isSelected
+              ? '<span class="px-2 py-0.5 rounded-full bg-[#FFE68A] border border-[#141418] text-[10px] font-extrabold text-[#141418] shrink-0">Dipilih</span>'
+              : "");
+
+        html +=
+          '<button type="button" onclick="selectAdminThemeOption(\'' + escapeHTML(theme.id) + '\')" class="w-full p-3 rounded-2xl text-left transition cursor-pointer ' + cardStyle + '">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="text-sm font-extrabold text-[#141418]">' + escapeHTML(theme.name) + "</span>" +
+              badge +
+            "</div>" +
+            '<p class="text-xs font-medium text-[#525260] mt-0.5">' + escapeHTML(theme.subtitle) + "</p>" +
+            '<div class="flex items-center gap-1.5 mt-2">' + dots + "</div>" +
+          "</button>";
+      });
+
+      html +=
+        '<div class="px-3 py-2 rounded-xl border border-dashed border-[#141418]/25 bg-white text-xs font-medium text-[#525260]">' +
+          "Tema baru berikutnya akan otomatis tampil di daftar ini untuk di-apply ke semua user." +
+        "</div>";
+
+      listEl.innerHTML = html;
+    }
+
+    async function applySelectedThemeToAllUsers(explicitThemeId) {
+      if (!isAdminUser(currentUser)) {
+        showToast("Hanya admin (Kevin) yang dapat mengubah tema", "!");
+        return false;
+      }
+
+      const theme = getThemeById(explicitThemeId || selectedAdminThemeId);
+      applyAppTheme(theme.id, true);
+
+      const btn = document.getElementById("btn-apply-theme-all");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Menerapkan ke Semua User...";
+      }
+
+      const res = await postToScript({
+        action: "saveTheme",
+        theme: theme.id,
+        user: currentUser
+      });
+
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Terapkan ke Semua User";
+      }
+      renderAdminThemePicker();
+
+      if (res.ok) {
+        showToast('Tema "' + theme.name + '" diterapkan ke semua user!', "OK");
+        return true;
+      }
+      if (res.serverRejected) {
+        showToast("Gagal menerapkan tema: " + res.message, "!");
+        return false;
+      }
+      showToast('Tema "' + theme.name + '" aktif lokal — deploy Code.gs untuk sync semua user', "!");
+      return true;
+    }
+
     function openSettingsModal() {
       const urlEl = document.getElementById("script-url-input");
       if (urlEl) urlEl.value = getScriptUrl();
       const drawerUserEl = document.getElementById("drawer-username-label");
       if (drawerUserEl) drawerUserEl.textContent = currentUser || "-";
+
+      const admin = isAdminUser(currentUser);
+      const adminBadge = document.getElementById("drawer-admin-badge");
+      if (adminBadge) {
+        if (admin) adminBadge.classList.remove("hidden");
+        else adminBadge.classList.add("hidden");
+      }
+      const themeSection = document.getElementById("admin-theme-section");
+      if (themeSection) {
+        if (admin) {
+          selectedAdminThemeId = activeAppTheme;
+          renderAdminThemePicker();
+          themeSection.classList.remove("hidden");
+        } else {
+          themeSection.classList.add("hidden");
+        }
+      }
+
       const modal = document.getElementById("settings-modal");
       if (modal) modal.classList.remove("hidden");
     }
@@ -3760,6 +4055,9 @@
 
       let payload = null;
       let recordObj = null;
+      let itemLabel = "";
+      let displayAmount = 0;
+      let txKategori = "";
       const kind = type === "Invest" ? "invest" : "tx";
 
       if (type === "Invest") {
@@ -3789,6 +4087,9 @@
           timestamp: timestampWIB
         });
         recordObj = Object.assign({ _uid: generateUid("INV"), _pendingSync: true }, payload);
+        itemLabel = saham + " (" + lot + ")";
+        displayAmount = Math.round(lot * avgPrice);
+        txKategori = saham;
       } else {
         const amount = getRawNominal();
         const keterangan = document.getElementById("tx-keterangan").value.trim();
@@ -3815,6 +4116,9 @@
           timestamp: timestampWIB
         });
         recordObj = Object.assign({ _uid: generateUid("TX"), _pendingSync: true }, payload);
+        itemLabel = keterangan;
+        displayAmount = amount;
+        txKategori = kategori;
       }
 
       if (btn) btn.disabled = true;
@@ -3823,6 +4127,13 @@
       if (kind === "invest") investTransactions.push(recordObj);
       else sheet1Transactions.push(recordObj);
       saveLocalState();
+
+      const mochiStartMs = Date.now();
+      const mochiRunId = startMochiStampPhase1({
+        txType: type,
+        amount: displayAmount,
+        itemLabel: itemLabel
+      });
 
       const res = await postToScript(payload);
 
@@ -3836,13 +4147,21 @@
           recordObj.rowNumber = res.json.saved.rowNumber;
         }
         saveLocalState();
-        showToast(
-          kind === "invest" ? "Investasi tersimpan" : (type === "Pemasukan" ? "Pemasukan tersimpan" : "Pengeluaran tersimpan"),
-          "OK",
+        completeMochiStampPhase2(
+          mochiRunId,
+          {
+            txType: type,
+            amount: displayAmount,
+            itemLabel: itemLabel,
+            kategori: txKategori,
+            isOffline: false,
+            minDelayMs: Math.max(0, 500 - (Date.now() - mochiStartMs))
+          },
           undoAdded
         );
       } else if (res.serverRejected) {
         // Server rejected explicitly — remove local optimistic record and show exact error
+        dismissMochiStampPopup(true);
         if (kind === "invest") {
           investTransactions = investTransactions.filter(function (x) { return x._uid !== recordObj._uid; });
         } else {
@@ -3852,7 +4171,18 @@
         showToast("Gagal menyimpan: " + res.message, "!");
       } else {
         enqueuePendingOp(kind === "invest" ? "addInvest" : "addTx", payload, recordObj._uid);
-        showToast("Tersimpan lokal — menunggu sinkronisasi", "!", undoAdded);
+        completeMochiStampPhase2(
+          mochiRunId,
+          {
+            txType: type,
+            amount: displayAmount,
+            itemLabel: itemLabel,
+            kategori: txKategori,
+            isOffline: true,
+            minDelayMs: Math.max(0, 500 - (Date.now() - mochiStartMs))
+          },
+          undoAdded
+        );
       }
 
       const smartInp = document.getElementById("smart-bar-input");
@@ -6081,6 +6411,423 @@
       const fn = activeConfirmFn;
       closeConfirmModal();
       if (typeof fn === "function") fn();
+    }
+
+    const mochiStampState = {
+      runId: 0,
+      timers: [],
+      combo: 0,
+      lastSaveAt: 0,
+      copyIdx: { Pengeluaran: 0, Pemasukan: 0, Invest: 0 },
+      pendingUndoFn: null,
+      pendingUndoLabel: "",
+      pendingUndoIcon: "OK"
+    };
+
+    const MOCHI_STAMP_COPY = {
+      Pengeluaran: [
+        "Rapi banget, {U}! Pita disiplin +1 🎀",
+        "Sip {U}! Catatan keuangan makin cantik!",
+        "Gak ada struk lolos hari ini, {U} ✨"
+      ],
+      Pemasukan: [
+        "Kling~ Celengan KV makin gemoy, {U}! 🪙",
+        "Cuan masuk! Mochi ikut joget bahagia 🎀",
+        "Rezeki lancar, tabungan makin tebal! ✨"
+      ],
+      Invest: [
+        "Bibit aset KV makin mekar, {U}! 🌸",
+        "Mochi bangga! Aset masa depan bertambah 🎀",
+        "Konsisten nabung aset = cakep, {U}! ✨"
+      ]
+    };
+
+    function computeWeeklyStampDays(transactions, investments, refDateISO) {
+      const todayISO = refDateISO || getTodayISO();
+      const dateSet = new Set();
+      (transactions || []).forEach(function (t) {
+        if (t && t.date) dateSet.add(String(t.date).slice(0, 10));
+      });
+      (investments || []).forEach(function (i) {
+        if (i && i.date) dateSet.add(String(i.date).slice(0, 10));
+      });
+
+      const baseDate = new Date(todayISO + "T12:00:00Z");
+      const dayOfWeek = baseDate.getUTCDay(); // 0=Sun..6=Sat
+      const mondayOffset = (dayOfWeek + 6) % 7;
+      const mondayMs = baseDate.getTime() - mondayOffset * 86400000;
+      const labels = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
+
+      return labels.map(function (label, idx) {
+        const iso = new Date(mondayMs + idx * 86400000).toISOString().slice(0, 10);
+        return {
+          label: label,
+          dateISO: iso,
+          done: dateSet.has(iso),
+          isToday: iso === todayISO
+        };
+      });
+    }
+
+    function hasPartnerLoggedToday(transactions, investments, activeUser, refDateISO) {
+      const todayISO = refDateISO || getTodayISO();
+      const partner = String(activeUser || "").trim().toLowerCase() === "kevin" ? "vivie" : "kevin";
+      const matchItem = function (rec) {
+        if (!rec || String(rec.date || "").slice(0, 10) !== todayISO) return false;
+        return String(rec.user || "").trim().toLowerCase() === partner;
+      };
+      return (transactions || []).some(matchItem) || (investments || []).some(matchItem);
+    }
+
+    function buildMochiStampContext(opts) {
+      const cfg = opts || {};
+      const txType = cfg.txType === "Pemasukan" ? "Pemasukan" : (cfg.txType === "Invest" ? "Invest" : "Pengeluaran");
+      const user = String(cfg.user || "Kevin").trim() || "Kevin";
+      const partner = user.toLowerCase() === "kevin" ? "Vivie" : "Kevin";
+      const itemLabel = String(cfg.itemLabel || txType).trim();
+      const kategori = String(cfg.kategori || "OTHER").trim().toUpperCase();
+      const isOffline = Boolean(cfg.isOffline);
+      const combo = Number(cfg.combo) || 0;
+      const streakDays = Math.max(1, Number(cfg.streakDays) || 1);
+
+      const bandBg = txType === "Pemasukan" ? "#BEF59E" : (txType === "Invest" ? "#DFB7FF" : "#FFC4E3");
+      const chipText = isOffline
+        ? (txType === "Pemasukan" ? "MASUK LOKAL" : (txType === "Invest" ? "INVEST LOKAL" : "ANTRE LOKAL"))
+        : (txType === "Pemasukan" ? "CUAN MASUK!" : (txType === "Invest" ? "ASET TUMBUH" : "RAPI TERCATAT"));
+
+      const pool = MOCHI_STAMP_COPY[txType] || MOCHI_STAMP_COPY.Pengeluaran;
+      const cIdx = (mochiStampState.copyIdx[txType] || 0) % pool.length;
+      mochiStampState.copyIdx[txType] = (mochiStampState.copyIdx[txType] || 0) + 1;
+      const title = pool[cIdx].replace(/\{U\}/g, user);
+
+      let subtitle = itemLabel + " · Streak " + streakDays + " hari!";
+      if (isOffline) {
+        subtitle = "Tersimpan aman di HP — otomatis sync saat online.";
+      } else if (txType === "Pengeluaran" && cfg.budgetPulse && Array.isArray(cfg.budgetPulse.categories)) {
+        const matchedCat = cfg.budgetPulse.categories.find(function (c) {
+          return c && String(c.kategori || "").toUpperCase() === kategori && Number(c.limit) > 0;
+        });
+        if (matchedCat) {
+          const remaining = matchedCat.limit - matchedCat.spent;
+          subtitle = remaining >= 0
+            ? ("Sisa budget " + kategori + ": " + formatRupiah(remaining))
+            : ("Budget " + kategori + " terlewati — tetap semangat catat!");
+        }
+      } else if (txType === "Pemasukan") {
+        subtitle = itemLabel + " masuk kas KV · Streak " + streakDays + " hari!";
+      } else if (txType === "Invest") {
+        subtitle = itemLabel + " ditambahkan ke portofolio KV!";
+      }
+
+      const duetText = cfg.partnerActive
+        ? (partner + " juga udah cap 🎀")
+        : ("Streak " + streakDays + " hari 🎀");
+
+      const comboLabel = combo >= 5 ? (combo + "x 👑") : (combo >= 3 ? (combo + "x 🔥") : (combo >= 2 ? (combo + "x") : ""));
+      const undoLabel = isOffline
+        ? "Tersimpan lokal — menunggu sinkronisasi"
+        : (txType === "Invest" ? "Investasi tersimpan" : (txType === "Pemasukan" ? "Pemasukan tersimpan" : "Pengeluaran tersimpan"));
+
+      return {
+        bandBg: bandBg,
+        chipText: chipText,
+        title: title,
+        subtitle: subtitle,
+        duetText: duetText,
+        comboLabel: comboLabel,
+        undoLabel: undoLabel
+      };
+    }
+
+    function getMochiKittySvg(txType, phase) {
+      const bowFill = txType === "Pengeluaran" ? "#FF6EB4" : (txType === "Pemasukan" ? "#34D399" : "#A78BFA");
+      const bowKnot = txType === "Invest" ? "#AEE7FF" : "#FFE68A";
+
+      let eyesHtml =
+        '<ellipse cx="24" cy="34" rx="2.1" ry="2.7" fill="#141418"/>' +
+        '<ellipse cx="40" cy="34" rx="2.1" ry="2.7" fill="#141418"/>';
+      let mouthHtml = '<path d="M29.5 39 Q32 41 34.5 39" stroke="#141418" stroke-width="1.8" stroke-linecap="round" fill="none"/>';
+      let propHtml = "";
+
+      if (phase === 2) {
+        if (txType === "Pengeluaran") {
+          eyesHtml =
+            '<path d="M20.5 34.5 Q24 30.5 27.5 34.5" stroke="#141418" stroke-width="2.3" stroke-linecap="round" fill="none"/>' +
+            '<path d="M36.5 34.5 Q40 30.5 43.5 34.5" stroke="#141418" stroke-width="2.3" stroke-linecap="round" fill="none"/>';
+          mouthHtml = '<path d="M29 39.5 Q32 43 35 39.5" stroke="#141418" stroke-width="2" stroke-linecap="round" fill="none"/>';
+          propHtml =
+            '<g class="anim-mochi-stamp" style="transform-origin: 48px 47px;">' +
+              '<rect x="33" y="42" width="27" height="14" rx="5" fill="#141418"/>' +
+              '<text x="46.5" y="53" text-anchor="middle" fill="#FFE68A" font-size="12" font-weight="800" font-family="sans-serif">OK</text>' +
+            "</g>";
+        } else if (txType === "Pemasukan") {
+          eyesHtml =
+            '<path d="M20.5 34 Q24 30 27.5 34" stroke="#141418" stroke-width="2.3" stroke-linecap="round" fill="none"/>' +
+            '<path d="M36.5 34 Q40 30 43.5 34" stroke="#141418" stroke-width="2.3" stroke-linecap="round" fill="none"/>';
+          mouthHtml = '<ellipse cx="32" cy="40.5" rx="2.8" ry="2.2" fill="#FB7185" stroke="#141418" stroke-width="1.5"/>';
+          propHtml =
+            '<g class="anim-mochi-coin">' +
+              '<circle cx="51" cy="44" r="7.5" fill="#FFE68A" stroke="#141418" stroke-width="2"/>' +
+              '<text x="51" y="48" text-anchor="middle" fill="#141418" font-size="12" font-weight="800" font-family="sans-serif">$</text>' +
+            "</g>";
+        } else {
+          eyesHtml =
+            '<circle cx="24" cy="33.5" r="2.7" fill="#141418"/><circle cx="23" cy="32.5" r="1" fill="#FFFFFF"/>' +
+            '<circle cx="40" cy="33.5" r="2.7" fill="#141418"/><circle cx="39" cy="32.5" r="1" fill="#FFFFFF"/>';
+          mouthHtml = '<path d="M29 39.5 Q32 42.5 35 39.5" stroke="#141418" stroke-width="2" stroke-linecap="round" fill="none"/>';
+          propHtml =
+            '<g class="anim-mochi-pop" style="transform-origin: 50px 44px;">' +
+              '<path d="M50 54 V43" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" class="anim-mochi-stem"/>' +
+              '<circle cx="50" cy="40" r="5" fill="#FFC4E3" stroke="#141418" stroke-width="1.8"/>' +
+              '<circle cx="50" cy="40" r="2" fill="#FFE68A"/>' +
+            "</g>";
+        }
+      }
+
+      const bodyWrapClass = phase === 1 ? "anim-mochi-wiggle" : "anim-mochi-pop";
+      const bowWrapClass = phase === 1 ? "anim-mochi-bow" : "";
+
+      return (
+        '<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+          '<g class="' + bodyWrapClass + '" style="transform-origin: 32px 36px;">' +
+            '<path d="M14 26 L13 13 C13 10.5 16 9.5 18 11.5 L25 18.5 C27.2 17.8 29.6 17.5 32 17.5 C34.4 17.5 36.8 17.8 39 18.5 L46 11.5 C48 9.5 51 10.5 51 13 L50 26 C52.5 29 54 32.5 54 36.5 C54 46.5 44.5 52 32 52 C19.5 52 10 46.5 10 36.5 C10 32.5 11.5 29 14 26 Z" fill="#FFFFFF" stroke="#141418" stroke-width="2.4" stroke-linejoin="round"/>' +
+            '<path d="M16 22 L15.8 14.5 L21.5 19.5 Z" fill="#FFC4E3"/>' +
+            '<ellipse cx="18.5" cy="38.5" rx="4" ry="2.4" fill="#FFC4E3"/>' +
+            '<ellipse cx="45.5" cy="38.5" rx="4" ry="2.4" fill="#FFC4E3"/>' +
+            eyesHtml +
+            '<ellipse cx="32" cy="36.2" rx="2.6" ry="1.9" fill="#FFE68A" stroke="#141418" stroke-width="1.4"/>' +
+            mouthHtml +
+            '<line x1="7" y1="32" x2="14.5" y2="33.5" stroke="#141418" stroke-width="1.8" stroke-linecap="round"/>' +
+            '<line x1="6.5" y1="36.5" x2="14" y2="36.5" stroke="#141418" stroke-width="1.8" stroke-linecap="round"/>' +
+            '<line x1="7.5" y1="41" x2="14.5" y2="39.5" stroke="#141418" stroke-width="1.8" stroke-linecap="round"/>' +
+            '<line x1="57" y1="32" x2="49.5" y2="33.5" stroke="#141418" stroke-width="1.8" stroke-linecap="round"/>' +
+            '<line x1="57.5" y1="36.5" x2="50" y2="36.5" stroke="#141418" stroke-width="1.8" stroke-linecap="round"/>' +
+            '<line x1="56.5" y1="41" x2="49.5" y2="39.5" stroke="#141418" stroke-width="1.8" stroke-linecap="round"/>' +
+            '<g class="' + bowWrapClass + '">' +
+              '<ellipse cx="38" cy="14" rx="5.8" ry="4.5" transform="rotate(-18 38 14)" fill="' + bowFill + '" stroke="#141418" stroke-width="2"/>' +
+              '<ellipse cx="49" cy="19" rx="5.8" ry="4.5" transform="rotate(-18 49 19)" fill="' + bowFill + '" stroke="#141418" stroke-width="2"/>' +
+              '<circle cx="43.5" cy="16.5" r="3.4" fill="' + bowKnot + '" stroke="#141418" stroke-width="1.8"/>' +
+            "</g>" +
+          "</g>" +
+          propHtml +
+        "</svg>"
+      );
+    }
+
+    function getMochiMiniBowSvg() {
+      return (
+        '<svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
+          '<ellipse cx="6.5" cy="10" rx="4" ry="3.2" fill="#FFC4E3" stroke="#141418" stroke-width="1.5"/>' +
+          '<ellipse cx="13.5" cy="10" rx="4" ry="3.2" fill="#FFC4E3" stroke="#141418" stroke-width="1.5"/>' +
+          '<circle cx="10" cy="10" r="2" fill="#FFE68A" stroke="#141418" stroke-width="1.3"/>' +
+        "</svg>"
+      );
+    }
+
+    function clearMochiStampTimers() {
+      while (mochiStampState.timers.length) {
+        clearTimeout(mochiStampState.timers.pop());
+      }
+    }
+
+    function spawnMochiSparks(txType) {
+      const box = document.getElementById("mochi-stamp-sparks");
+      if (!box) return;
+      box.innerHTML = "";
+      const colors = txType === "Pemasukan"
+        ? ["#15803D", "#FFE68A", "#AEE7FF"]
+        : (txType === "Invest" ? ["#6D38D6", "#AEE7FF", "#FFE68A"] : ["#D92680", "#FFE68A", "#141418"]);
+      const vectors = [
+        [-22, -20], [16, -26], [42, -16],
+        [-16, 20], [36, 18], [60, -4]
+      ];
+      vectors.forEach(function (v, idx) {
+        const el = document.createElement("span");
+        el.className = "absolute w-2.5 h-2.5 rounded-full border border-[#141418] anim-mochi-spark";
+        if (el.style) {
+          el.style.left = "46px";
+          el.style.top = "66px";
+          el.style.backgroundColor = colors[idx % colors.length];
+          if (typeof el.style.setProperty === "function") {
+            el.style.setProperty("--tx", v[0] + "px");
+            el.style.setProperty("--ty", v[1] + "px");
+          }
+        }
+        box.appendChild(el);
+      });
+    }
+
+    function renderMochiWeekStrip(weekDays) {
+      const strip = document.getElementById("mochi-stamp-week");
+      if (!strip) return;
+      strip.innerHTML = "";
+      (weekDays || []).forEach(function (day) {
+        const cell = document.createElement("div");
+        if (day.done) {
+          cell.className = "w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold " +
+            (day.isToday
+              ? "bg-[#FFE68A] border-[1.5px] border-[#141418] text-[#141418] anim-mochi-pop"
+              : "bg-[#F5F4F0] border-[1.5px] border-[#141418] text-[#141418]");
+          cell.innerHTML = getMochiMiniBowSvg();
+        } else {
+          cell.className = "w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold bg-white border border-dashed border-[#141418]/40 text-[#525260]";
+          cell.textContent = String(day.label || "").slice(0, 2);
+        }
+        cell.title = day.label;
+        strip.appendChild(cell);
+      });
+    }
+
+    function startMochiStampPhase1(opts) {
+      clearMochiStampTimers();
+      hideToast();
+      mochiStampState.runId += 1;
+      mochiStampState.pendingUndoFn = null;
+      mochiStampState.pendingUndoLabel = "";
+      mochiStampState.pendingUndoIcon = "OK";
+      const myRunId = mochiStampState.runId;
+
+      const cfg = opts || {};
+      const txType = cfg.txType === "Pemasukan" ? "Pemasukan" : (cfg.txType === "Invest" ? "Invest" : "Pengeluaran");
+      const now = Date.now();
+      mochiStampState.combo = (now - mochiStampState.lastSaveAt < 15000) ? Math.min(mochiStampState.combo + 1, 9) : 1;
+      mochiStampState.lastSaveAt = now;
+
+      const card = document.getElementById("mochi-stamp-card");
+      const band = document.getElementById("mochi-stamp-band");
+      const chip = document.getElementById("mochi-stamp-chip");
+      const comboEl = document.getElementById("mochi-stamp-combo");
+      const amtEl = document.getElementById("mochi-stamp-amount");
+      const mascotEl = document.getElementById("mochi-stamp-mascot");
+      const titleEl = document.getElementById("mochi-stamp-title");
+      const subEl = document.getElementById("mochi-stamp-subtitle");
+      const sparksEl = document.getElementById("mochi-stamp-sparks");
+
+      if (sparksEl) sparksEl.innerHTML = "";
+      if (band && band.style) {
+        band.style.backgroundColor = txType === "Pemasukan" ? "#BEF59E" : (txType === "Invest" ? "#DFB7FF" : "#FFC4E3");
+      }
+      if (chip) chip.textContent = "MENYIMPAN";
+      if (comboEl) comboEl.classList.add("hidden");
+      if (amtEl) amtEl.textContent = formatRupiah(Number(cfg.amount) || 0);
+      if (mascotEl) mascotEl.innerHTML = getMochiKittySvg(txType, 1);
+      if (titleEl) titleEl.textContent = String(cfg.itemLabel || txType);
+      if (subEl) subEl.textContent = "Mochi lagi siapin pita stempel...";
+
+      renderMochiWeekStrip(computeWeeklyStampDays(sheet1Transactions, investTransactions));
+
+      if (card) {
+        card.classList.remove("hidden");
+        const raf = typeof requestAnimationFrame === "function" ? requestAnimationFrame : function (cb) { cb(); };
+        raf(function () {
+          if (card.style) {
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0) scale(1)";
+          }
+        });
+      }
+
+      return myRunId;
+    }
+
+    function completeMochiStampPhase2(runId, opts, undoFn) {
+      if (mochiStampState.runId !== runId) return;
+      const cfg = opts || {};
+      const delayMs = Math.max(0, Number(cfg.minDelayMs) || 0);
+
+      const streakDays = computeLoggingStreak(sheet1Transactions, investTransactions);
+      const weekDays = computeWeeklyStampDays(sheet1Transactions, investTransactions);
+      const partnerActive = hasPartnerLoggedToday(sheet1Transactions, investTransactions, currentUser);
+      const budgetPulse = cfg.txType === "Pengeluaran" ? computeBudgetPulse(sheet1Transactions, monthlyBudgets) : null;
+
+      const ctx = buildMochiStampContext({
+        txType: cfg.txType,
+        amount: cfg.amount,
+        itemLabel: cfg.itemLabel,
+        kategori: cfg.kategori,
+        user: currentUser,
+        isOffline: cfg.isOffline,
+        combo: mochiStampState.combo,
+        streakDays: streakDays,
+        partnerActive: partnerActive,
+        budgetPulse: budgetPulse
+      });
+
+      mochiStampState.pendingUndoFn = typeof undoFn === "function" ? undoFn : null;
+      mochiStampState.pendingUndoLabel = ctx.undoLabel;
+      mochiStampState.pendingUndoIcon = cfg.isOffline ? "!" : "OK";
+
+      const t1 = setTimeout(function () {
+        if (mochiStampState.runId !== runId) return;
+
+        const band = document.getElementById("mochi-stamp-band");
+        const chip = document.getElementById("mochi-stamp-chip");
+        const comboEl = document.getElementById("mochi-stamp-combo");
+        const mascotEl = document.getElementById("mochi-stamp-mascot");
+        const titleEl = document.getElementById("mochi-stamp-title");
+        const subEl = document.getElementById("mochi-stamp-subtitle");
+        const duetEl = document.getElementById("mochi-stamp-duet");
+
+        if (band && band.style) band.style.backgroundColor = ctx.bandBg;
+        if (chip) chip.textContent = ctx.chipText;
+        if (comboEl) {
+          if (ctx.comboLabel) {
+            comboEl.textContent = ctx.comboLabel;
+            comboEl.classList.remove("hidden");
+          } else {
+            comboEl.classList.add("hidden");
+          }
+        }
+        if (mascotEl) mascotEl.innerHTML = getMochiKittySvg(cfg.txType, 2);
+        if (titleEl) titleEl.textContent = ctx.title;
+        if (subEl) subEl.textContent = ctx.subtitle;
+        if (duetEl) duetEl.textContent = ctx.duetText;
+
+        spawnMochiSparks(cfg.txType);
+        renderMochiWeekStrip(weekDays);
+
+        const t2 = setTimeout(function () {
+          if (mochiStampState.runId !== runId) return;
+          const card = document.getElementById("mochi-stamp-card");
+          if (card && card.style) {
+            card.style.opacity = "0";
+            card.style.transform = "translateY(14px) scale(0.94)";
+          }
+          const t3 = setTimeout(function () {
+            if (mochiStampState.runId !== runId) return;
+            dismissMochiStampPopup(false);
+          }, 200);
+          mochiStampState.timers.push(t3);
+        }, 1700);
+        mochiStampState.timers.push(t2);
+      }, delayMs);
+
+      mochiStampState.timers.push(t1);
+    }
+
+    function dismissMochiStampPopup(skipUndoHandoff) {
+      clearMochiStampTimers();
+      mochiStampState.runId += 1;
+
+      const card = document.getElementById("mochi-stamp-card");
+      if (card) {
+        if (card.style) {
+          card.style.opacity = "0";
+          card.style.transform = "translateY(14px) scale(0.94)";
+        }
+        card.classList.add("hidden");
+      }
+
+      const undoFn = mochiStampState.pendingUndoFn;
+      const undoLabel = mochiStampState.pendingUndoLabel;
+      const undoIcon = mochiStampState.pendingUndoIcon || "OK";
+      mochiStampState.pendingUndoFn = null;
+      mochiStampState.pendingUndoLabel = "";
+      mochiStampState.pendingUndoIcon = "OK";
+
+      if (!skipUndoHandoff && typeof undoFn === "function") {
+        showToast(undoLabel || "Catatan tersimpan", undoIcon, undoFn);
+      }
     }
 
     function showToast(message, icon, undoFn) {

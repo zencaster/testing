@@ -18,6 +18,8 @@ Aplikasi web mobile-first (`max-width: 430px`) untuk pencatatan keuangan rumah t
     - **UI/UX Redesign — Tema 1: Colorful (12 Des 2026):**
       - Mengganti tampilan `index.html` dengan sistem visual **Tema 1: Colorful** (diadaptasi dari prototype `prototypes/tema-1-colorful.html`) tanpa mengubah kontrak backend Apps Script / Google Sheets maupun fitur offline queue & Edit/Hapus + Undo 5 detik.
       - **Tipografi & Palet:** Font `Outfit`, kanvas putih `#FFFFFF`, backdrop `#F5F2FB`, ink `#141418`, 5 warna pastel (`#DFB7FF`, `#FFC4E3`, `#FFE68A`, `#AEE7FF`, `#BEF59E`), pil bertulang `.tactile-pill`, dan floating pill bottom navigation bar.
+      - **Kartu Stempel Mochi-Kitty (`500ms` Progresif, 12 Des 2026):** Animasi sukses progresif bertema Sanrio kawaii yang menyatu dengan palet Tema 1: Colorful (`0ms` optimistik Mochi-Kitty bersiap → `500ms` ekspresi senang & cap pita di strip 7 hari `Sen–Min` + indikator duet Kevin/Vivie → serah-terima tombol `Urungkan` 5 detik, tetap aman untuk *Offline Queue*).
+      - **Admin Role (Kevin) & Global Theme Switcher (`Colourfull Kitty`, 12 Des 2026):** Kevin berstatus admin di menu Akun & Pengaturan dengan panel khusus **Theme** untuk memilih & menerapkan tema (`Colourfull Kitty`) ke semua user melalui sheet `Settings` di Google Sheets (`doGet` + `action: saveTheme` di `apps-script/Code.gs`).
       - **Komponen Baru/Diperbarui:** Layar Login ilustrasi dompet pastel, Hero Safe-to-Spend banner ungu-lavender di Tab 1, **Stacked Pastel Folder Cards** untuk Aktivitas Terbaru / Amplop Budget / Rincian Kategori, **Kalender Aktivitas Pengeluaran** harian di Tab 2, **Vertical Capsule Chart** di Tab 3 (Bulanan & Kategori), serta kartu portofolio `#141418` + kartu aset pastel (`BBCA/IDR` & `BTC/IDR`).
       - **Edit & Hapus Transaksi/Investasi di dalam app** (tap baris riwayat → bottom sheet edit/hapus) + **Undo 5 detik** pada toast + endpoint `updateTransaction`, `deleteTransaction`, `updateInvestment`, `deleteInvestment` di `apps-script/Code.gs`.
       - **Antrean Sync Offline (`kv_v6_pending_ops`)** dengan badge `"Menunggu Sync"` & flush otomatis sebelum menarik data server agar catatan offline tidak pernah terhapus saat sync.
@@ -26,10 +28,10 @@ Aplikasi web mobile-first (`max-width: 430px`) untuk pencatatan keuangan rumah t
       - **Tab 2 (Budget & Target):** Tombol **Edit** pada kartu Goal, konfirmasi hapus Goal & Budget (plus Undo 5 detik), legenda strip 30 hari, prioritas peringatan kategori terparah.
       - **Tab 3 (Laporan & Aset) & Tab 4 (Riwayat):** Default filter ke bulan berjalan, hapus paginasi bawah & duplikasi list Invest, perbaiki `Aktivitas Pasangan` & wrapping nominal `Rp`, sort Tab 4 deterministik `date DESC, timestamp DESC`, tambah ringkasan total filter & tombol `Reset`.
       - **Aksesibilitas & Tipografi:** Beralih ke `IBM Plex Sans`, kontras WCAG AA (`≥4.5:1` termasuk placeholder & angka profit `#047857`), seluruh touch target `≥44×44px`, aktifkan pinch-zoom, `Esc`/backdrop dismiss modal, dan inline SVG favicon.
-  - Unit test terverifikasi lulus **49/49 tests (19 suites)** via `node --test tests/*.test.js` (24 Nov 2026).
+  - Unit test terverifikasi lulus **55/55 tests (21 suites)** via `node --test tests/*.test.js` (12 Des 2026).
   - Remote GitHub terhubung ke `https://github.com/zencaster/testing` (branch `main`) untuk preview langsung di Vercel.
 - **Belum Selesai:**
-  - Deploy versi baru `apps-script/Code.gs` di Google Apps Script Editor agar endpoint `updateTransaction` / `deleteTransaction` / `updateInvestment` / `deleteInvestment` aktif di server.
+  - Deploy versi baru `apps-script/Code.gs` di Google Apps Script Editor agar endpoint `updateTransaction` / `deleteTransaction` / `updateInvestment` / `deleteInvestment` / `saveTheme` (dan pembacaan sheet `Settings` di `doGet`) aktif di server.
 
 ## Key Decisions & Constraints
 - **Keamanan Autentikasi & Kebersihan HTML:** Tidak ada username/password atau kode backend `Code.gs` yang disimpan di `index.html` publik; `doGet` tidak pernah mengembalikan sheet `Users`; password tidak pernah disimpan di `localStorage`.
@@ -39,6 +41,6 @@ Aplikasi web mobile-first (`max-width: 430px`) untuk pencatatan keuangan rumah t
 - **Skill Management:** Seluruh skill terbaru dikelola di level global (`~/.gemini/config/skills`) agar selalu ter-update lintas project dan tidak ikut ter-push ke GitHub/Vercel.
 
 ## Next Steps
-1. Deploy *New version* dari `apps-script/Code.gs` di Google Apps Script Editor agar fitur Edit & Hapus di app langsung tersinkron ke Google Sheet.
+1. Deploy *New version* dari `apps-script/Code.gs` di Google Apps Script Editor agar fitur Edit/Hapus dan Global Theme Switcher (`saveTheme` + sheet `Settings`) langsung tersinkron ke Google Sheet.
 2. Cek hasil tampilan & interaksi terbaru langsung di preview Vercel setelah push ke `https://github.com/zencaster/testing`.
 3. Jalankan ulang `/impeccable critique` kapan saja setelah review di Vercel untuk melihat kenaikan skor heuristik.

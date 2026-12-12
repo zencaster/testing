@@ -5,6 +5,9 @@ const INVEST_SHEET_NAME = 'Invest';
 const USERS_SHEET_NAME = 'Users';
 const BUDGET_SHEET_NAME = 'Budget';
 const GOALS_SHEET_NAME = 'Goals';
+const SETTINGS_SHEET_NAME = 'Settings';
+const DEFAULT_APP_THEME = 'colourfull-kitty';
+const ADMIN_USERS = ['kevin'];
 const MARKET_PRICE_CACHE_KEY = 'market_prices_v1';
 const MARKET_PRICE_CACHE_TTL_SECONDS = 21600; // 6 jam
 
@@ -230,6 +233,80 @@ function handleDeleteGoalAction(payload) {
     }
   }
   return jsonResponse({ status: 'error', message: 'Target tidak ditemukan.' });
+}
+
+function isAdminUsername(username) {
+  return ADMIN_USERS.indexOf(String(username || '').trim().toLowerCase()) !== -1;
+}
+
+function getSettingsSheet() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  return getOrCreateSheet(ss, SETTINGS_SHEET_NAME, [
+    'Key', 'Value', 'UpdatedBy', 'UpdatedAt'
+  ]);
+}
+
+function readAppSettings(tz) {
+  const result = { appTheme: DEFAULT_APP_THEME, updatedBy: '', updatedAt: '' };
+  const sheet = getSettingsSheet();
+  if (!sheet || sheet.getLastRow() <= 1) return result;
+  const rows = sheet.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    const key = String(rows[i][0] || '').trim();
+    if (key === 'appTheme') {
+      const val = String(rows[i][1] || '').trim().toLowerCase();
+      if (val) result.appTheme = val;
+      result.updatedBy = String(rows[i][2] || '').trim();
+      result.updatedAt = formatCellTimestamp(rows[i][3], tz);
+      break;
+    }
+  }
+  return result;
+}
+
+function handleSaveThemeAction(payload, tz) {
+  const user = String(payload.user || payload.username || '').trim();
+  const theme = String(payload.theme || payload.appTheme || '').trim().toLowerCase();
+
+  if (!isAdminUsername(user)) {
+    return jsonResponse({
+      status: 'error',
+      message: 'Hanya admin (Kevin) yang dapat mengubah tema untuk semua pengguna.'
+    });
+  }
+  if (!theme || !/^[a-z0-9-]+$/.test(theme) || theme.length > 48) {
+    return jsonResponse({ status: 'error', message: 'Nama tema tidak valid.' });
+  }
+
+  const sheet = getSettingsSheet();
+  const rows = sheet.getDataRange().getValues();
+  const updatedAt = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm:ss');
+
+  let foundRow = -1;
+  for (let i = 1; i < rows.length; i++) {
+    if (String(rows[i][0] || '').trim() === 'appTheme') {
+      foundRow = i + 1;
+      break;
+    }
+  }
+
+  if (foundRow > 0) {
+    sheet.getRange(foundRow, 2).setValue(theme);
+    sheet.getRange(foundRow, 3).setValue(user);
+    sheet.getRange(foundRow, 4).setValue(updatedAt);
+  } else {
+    sheet.appendRow(['appTheme', theme, user, updatedAt]);
+  }
+
+  return jsonResponse({
+    status: 'success',
+    message: 'Tema berhasil diterapkan untuk semua pengguna',
+    settings: {
+      appTheme: theme,
+      updatedBy: user,
+      updatedAt: updatedAt
+    }
+  });
 }
 
 function getUsersSheet() {
@@ -586,6 +663,7 @@ function doGet(e) {
     const prices = fetchMarketPrices(forceRefresh);
     const budgets = readBudgetsList(tz);
     const goals = readGoalsList(tz);
+    const settings = readAppSettings(tz);
 
     // Catatan keamanan: sheet Users TIDAK pernah dikembalikan oleh doGet
     return jsonResponse({
@@ -594,7 +672,8 @@ function doGet(e) {
       investments: investments,
       budgets: budgets,
       goals: goals,
-      prices: prices
+      prices: prices,
+      settings: settings
     });
   } catch (err) {
     return jsonResponse({ status: 'error', message: err.toString() });
@@ -841,6 +920,9 @@ function doPost(e) {
     }
     if (action === 'deleteinvestment' || action === 'delete_investment') {
       return handleDeleteInvestmentAction(payload, tz);
+    }
+    if (action === 'savetheme' || action === 'save_theme') {
+      return handleSaveThemeAction(payload, tz);
     }
 
     const rawType = String(payload.type || 'Pengeluaran').trim();
