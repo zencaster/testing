@@ -15,7 +15,10 @@ Aplikasi web mobile-first (`max-width: 430px`) untuk pencatatan keuangan rumah t
 - **Selesai:**
   - Implementasi Fase 1–3 pada `index.html` & `apps-script/Code.gs` (sesuai `docs/PRD.md`):
     - Autentikasi via sheet `Users` (`login` & `changePassword`, tanpa kredensial hardcoded maupun template `Code.gs` tertanam di HTML).
-    - **UI/UX Full Overhaul & Hardening (24 Nov 2026):**
+    - **UI/UX Redesign — Tema 1: Colorful (12 Des 2026):**
+      - Mengganti tampilan `index.html` dengan sistem visual **Tema 1: Colorful** (diadaptasi dari prototype `prototypes/tema-1-colorful.html`) tanpa mengubah kontrak backend Apps Script / Google Sheets maupun fitur offline queue & Edit/Hapus + Undo 5 detik.
+      - **Tipografi & Palet:** Font `Outfit`, kanvas putih `#FFFFFF`, backdrop `#F5F2FB`, ink `#141418`, 5 warna pastel (`#DFB7FF`, `#FFC4E3`, `#FFE68A`, `#AEE7FF`, `#BEF59E`), pil bertulang `.tactile-pill`, dan floating pill bottom navigation bar.
+      - **Komponen Baru/Diperbarui:** Layar Login ilustrasi dompet pastel, Hero Safe-to-Spend banner ungu-lavender di Tab 1, **Stacked Pastel Folder Cards** untuk Aktivitas Terbaru / Amplop Budget / Rincian Kategori, **Kalender Aktivitas Pengeluaran** harian di Tab 2, **Vertical Capsule Chart** di Tab 3 (Bulanan & Kategori), serta kartu portofolio `#141418` + kartu aset pastel (`BBCA/IDR` & `BTC/IDR`).
       - **Edit & Hapus Transaksi/Investasi di dalam app** (tap baris riwayat → bottom sheet edit/hapus) + **Undo 5 detik** pada toast + endpoint `updateTransaction`, `deleteTransaction`, `updateInvestment`, `deleteInvestment` di `apps-script/Code.gs`.
       - **Antrean Sync Offline (`kv_v6_pending_ops`)** dengan badge `"Menunggu Sync"` & flush otomatis sebelum menarik data server agar catatan offline tidak pernah terhapus saat sync.
       - **Tab 1 (Catat):** Dipadatkan sehingga seluruh form inti + `Simpan Pengeluaran` pas di atas lipatan layar `390×844` tanpa scroll; Smart Bar mendukung kuantitas (`"kopi 2 gelas 35k"` → `Rp 35.000`) + aksi `Simpan ↵` inline; 1 baris chip kategori non-wrapping + hint sisa budget; pil tanggal ringkas.
