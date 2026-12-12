@@ -247,13 +247,414 @@
       .anim-mochi-stamp,
       .anim-mochi-coin,
       .anim-mochi-spark,
-      .anim-mochi-stem {
+      .anim-mochi-stem,
+      .anim-santa-bob,
+      .anim-santa-ring,
+      .anim-santa-pop,
+      .anim-santa-stamp,
+      .anim-santa-coin,
+      .anim-santa-grow {
         animation: none !important;
         transition: none;
         transform: none !important;
         opacity: 1 !important;
         stroke-dashoffset: 0 !important;
       }
+      .bulb-a,
+      .bulb-b,
+      .bulb-c {
+        animation: none !important;
+      }
+      #snowfall-canvas,
+      .snow-cap-canvas {
+        display: none !important;
+      }
+    }
+
+    @keyframes santaBob {
+      0%, 100% { transform: translateY(0) rotate(-2.5deg); }
+      50% { transform: translateY(-2.5px) rotate(2.5deg); }
+    }
+    @keyframes santaRing {
+      0%, 100% { transform: scale(0.95); opacity: 0.6; }
+      50% { transform: scale(1.08); opacity: 0.98; }
+    }
+    @keyframes santaPop {
+      0% { transform: scale(0.9); opacity: 0; }
+      60% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes santaStampSlam {
+      0% { transform: scale(1.6) rotate(-14deg); opacity: 0; }
+      60% { transform: scale(0.92) rotate(-5deg); opacity: 1; }
+      82% { transform: scale(1.05) rotate(-7deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+    }
+    @keyframes santaCoinBounce {
+      0% { transform: translateY(-15px) scale(0.88); opacity: 0; }
+      55% { transform: translateY(2px) scale(1.07); opacity: 1; }
+      80% { transform: translateY(-3px) scale(0.98); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    @keyframes santaGrowUp {
+      0% { transform: translateY(8px) scale(0.75); opacity: 0; }
+      65% { transform: translateY(-2px) scale(1.06); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .anim-santa-bob { animation: santaBob 0.44s ease-in-out infinite; transform-origin: 32px 38px; }
+    .anim-santa-ring { animation: santaRing 0.55s ease-in-out infinite; transform-origin: 32px 32px; }
+    .anim-santa-pop { animation: santaPop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .anim-santa-stamp { animation: santaStampSlam 340ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .anim-santa-coin { animation: santaCoinBounce 380ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .anim-santa-grow { animation: santaGrowUp 360ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    /* ==================== TEMA 2: CHRISTMAS EVE NIGHT ==================== */
+    .xmas-only,
+    .xmas-only-flex {
+      display: none !important;
+    }
+    html[data-theme="christmas-eve"] .kitty-only {
+      display: none !important;
+    }
+    html[data-theme="christmas-eve"] .xmas-only {
+      display: block !important;
+    }
+    html[data-theme="christmas-eve"] .xmas-only-flex {
+      display: flex !important;
+    }
+
+    .festive-trim {
+      height: 6px;
+      width: 100%;
+      background-color: #145A3C;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='6'%3E%3Crect width='12' height='6' fill='%23156B45'/%3E%3Crect x='12' width='12' height='6' fill='%23C92A3E'/%3E%3Crect x='11' y='0' width='2' height='6' fill='%23F4F7FB'/%3E%3Crect x='23' y='0' width='1' height='6' fill='%23F4F7FB'/%3E%3Cpolygon points='6,1 8,3 6,5 4,3' fill='%23F5C451'/%3E%3Cpolygon points='18,1 20,3 18,5 16,3' fill='%23F4F7FB'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: 24px 6px;
+    }
+
+    #snowfall-canvas {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+    }
+    html[data-theme="christmas-eve"] #snowfall-canvas {
+      display: block;
+    }
+
+    .snow-cap-canvas {
+      display: none;
+      position: absolute;
+      left: 18px;
+      width: calc(100% - 36px);
+      top: -12px;
+      height: 15px;
+      pointer-events: none;
+      z-index: 25;
+    }
+    html[data-theme="christmas-eve"] .snow-cap-canvas {
+      display: block;
+    }
+
+    @keyframes bulbTwinkle {
+      0%, 100% { opacity: 0.96; filter: drop-shadow(0 0 4px currentColor); }
+      50% { opacity: 0.48; filter: drop-shadow(0 0 1px currentColor); }
+    }
+    .bulb-a { animation: bulbTwinkle 2.1s ease-in-out infinite; }
+    .bulb-b { animation: bulbTwinkle 2.6s ease-in-out 0.6s infinite; }
+    .bulb-c { animation: bulbTwinkle 1.9s ease-in-out 1.1s infinite; }
+
+    html[data-theme="christmas-eve"] body {
+      background-color: #05080E !important;
+      background-image:
+        radial-gradient(circle at 12px 14px, rgba(244, 247, 251, 0.08) 1px, transparent 1.2px),
+        radial-gradient(circle at 32px 34px, rgba(245, 196, 81, 0.09) 1.2px, transparent 1.4px) !important;
+      background-size: 44px 44px !important;
+      color: #F4F7FB !important;
+      caret-color: #F5C451;
+    }
+    html[data-theme="christmas-eve"] #appShell,
+    html[data-theme="christmas-eve"] #loginScreen,
+    html[data-theme="christmas-eve"] #mainScreen {
+      background-color: #0B111A !important;
+      color: #F4F7FB !important;
+    }
+    html[data-theme="christmas-eve"] #appShell {
+      border-color: rgba(244, 247, 251, 0.14) !important;
+    }
+    html[data-theme="christmas-eve"] header {
+      background-color: rgba(11, 17, 26, 0.95) !important;
+      border-color: rgba(244, 247, 251, 0.12) !important;
+    }
+    html[data-theme="christmas-eve"] .floating-dock {
+      background-color: rgba(11, 17, 26, 0.96) !important;
+      border: 1.5px solid rgba(244, 247, 251, 0.22) !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65) !important;
+    }
+    html[data-theme="christmas-eve"] .tactile-pill {
+      border-color: rgba(244, 247, 251, 0.28) !important;
+      box-shadow: 0 2.5px 0 #04070C !important;
+    }
+    html[data-theme="christmas-eve"] .tactile-btn-dark {
+      background-color: #156B45 !important;
+      color: #FFFFFF !important;
+      border: 1.5px solid rgba(245, 196, 81, 0.48) !important;
+      box-shadow: 0 8px 22px rgba(21, 107, 69, 0.38), 0 2px 0 #04070C !important;
+    }
+    html[data-theme="christmas-eve"] .tactile-btn-dark:hover {
+      background-color: #1B8456 !important;
+    }
+    html[data-theme="christmas-eve"] #input-pulse-banner {
+      background: linear-gradient(135deg, #0D2F24 0%, #111D30 58%, #181B2C 100%) !important;
+      border: 1.5px solid rgba(244, 247, 251, 0.2) !important;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45) !important;
+    }
+    html[data-theme="christmas-eve"] #input-pulse-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      left: auto;
+      width: 170px;
+      opacity: 0.42;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 18px 14px, #FFFFFF 1.5px, transparent 1.7px),
+        radial-gradient(circle at 46px 32px, #F5C451 1.7px, transparent 1.9px),
+        radial-gradient(circle at 30px 54px, #FFFFFF 1.2px, transparent 1.4px),
+        radial-gradient(circle at 60px 10px, #67C3F3 1.3px, transparent 1.5px);
+      background-size: 72px 68px;
+      mask-image: linear-gradient(to left, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+      -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+    }
+    html[data-theme="christmas-eve"] .scallop-backdrop {
+      background-color: #101A28 !important;
+      border: 1.5px solid rgba(244, 247, 251, 0.18) !important;
+      background-image:
+        radial-gradient(circle at 22px 18px, rgba(255, 255, 255, 0.14) 1.5px, transparent 2px),
+        radial-gradient(circle at 68px 42px, rgba(245, 196, 81, 0.16) 1.8px, transparent 2.2px),
+        radial-gradient(circle at 46px 76px, rgba(103, 195, 243, 0.14) 1.5px, transparent 2px) !important;
+      background-size: 92px 92px !important;
+    }
+    html[data-theme="christmas-eve"] .folder-card {
+      border-color: #0B111A !important;
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.35) !important;
+    }
+    html[data-theme="christmas-eve"] #mochi-stamp-card {
+      background-color: #131C2A !important;
+      color: #F4F7FB !important;
+      border-color: rgba(245, 196, 81, 0.55) !important;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.65) !important;
+    }
+    html[data-theme="christmas-eve"] #mochi-stamp-card > div:not(#mochi-stamp-band):not(#mochi-stamp-sparks):not(.festive-trim) {
+      background-color: #131C2A !important;
+    }
+    html[data-theme="christmas-eve"] #category-picker-modal > div:last-child,
+    html[data-theme="christmas-eve"] #record-editor-modal > div:last-child,
+    html[data-theme="christmas-eve"] #manual-price-modal > div:last-child,
+    html[data-theme="christmas-eve"] #settings-modal > div:last-child,
+    html[data-theme="christmas-eve"] #change-password-modal > div:last-child,
+    html[data-theme="christmas-eve"] #confirm-modal > div:last-child {
+      background-color: #0F1724 !important;
+      color: #F4F7FB !important;
+      border: 1.5px solid rgba(244, 247, 251, 0.2) !important;
+    }
+    html[data-theme="christmas-eve"] .bg-white,
+    html[data-theme="christmas-eve"] .bg-\[\#F5F4F0\] {
+      background-color: #131C2A !important;
+    }
+    html[data-theme="christmas-eve"] input,
+    html[data-theme="christmas-eve"] select,
+    html[data-theme="christmas-eve"] textarea {
+      background-color: #131C2A !important;
+      color: #F4F7FB !important;
+      border-color: rgba(244, 247, 251, 0.16) !important;
+    }
+    html[data-theme="christmas-eve"] input::placeholder,
+    html[data-theme="christmas-eve"] textarea::placeholder {
+      color: #8EA1B8 !important;
+      opacity: 1 !important;
+    }
+    html[data-theme="christmas-eve"] .text-\[\#141418\] {
+      color: #F4F7FB !important;
+    }
+    html[data-theme="christmas-eve"] .text-\[\#525260\],
+    html[data-theme="christmas-eve"] .text-\[\#3E3E4A\] {
+      color: #A7B8CC !important;
+    }
+    html[data-theme="christmas-eve"] .border-\[\#141418\]\/8,
+    html[data-theme="christmas-eve"] .border-\[\#141418\]\/10,
+    html[data-theme="christmas-eve"] .border-\[\#141418\]\/12,
+    html[data-theme="christmas-eve"] .border-\[\#141418\]\/15 {
+      border-color: rgba(244, 247, 251, 0.14) !important;
+    }
+    html[data-theme="christmas-eve"] #header-streak {
+      background-color: #2E2412 !important;
+      color: #F5C451 !important;
+      border: 1px solid rgba(245, 196, 81, 0.45) !important;
+    }
+    html[data-theme="christmas-eve"] #btn-smart-save {
+      background-color: #F5C451 !important;
+      color: #0B111A !important;
+    }
+    html[data-theme="christmas-eve"] #btn-smart-save:hover {
+      background-color: #FFD770 !important;
+    }
+    html[data-theme="christmas-eve"] #btn-refresh-price {
+      background-color: #F5C451 !important;
+      color: #0B111A !important;
+    }
+    html[data-theme="christmas-eve"] #smart-auto-badge {
+      background-color: #122D25 !important;
+      color: #34D399 !important;
+      border-color: rgba(52, 211, 153, 0.4) !important;
+    }
+    html[data-theme="christmas-eve"] #tx-form-error,
+    html[data-theme="christmas-eve"] #login-error {
+      background-color: #32161E !important;
+      color: #FB7185 !important;
+      border-color: rgba(251, 113, 133, 0.35) !important;
+    }
+    html[data-theme="christmas-eve"] input[name="tx-type"][value="Pengeluaran"]:checked + div {
+      background-color: #32161E !important;
+      color: #F4F7FB !important;
+      border-color: rgba(251, 113, 133, 0.45) !important;
+      box-shadow: 0 2px 0 #04070C !important;
+    }
+    html[data-theme="christmas-eve"] input[name="tx-type"][value="Pemasukan"]:checked + div {
+      background-color: #122D25 !important;
+      color: #34D399 !important;
+      border-color: rgba(52, 211, 153, 0.45) !important;
+      box-shadow: 0 2px 0 #04070C !important;
+    }
+    html[data-theme="christmas-eve"] input[name="tx-type"][value="Invest"]:checked + div {
+      background-color: #122638 !important;
+      color: #67C3F3 !important;
+      border-color: rgba(103, 195, 243, 0.45) !important;
+      box-shadow: 0 2px 0 #04070C !important;
+    }
+    html[data-theme="christmas-eve"] .hero-see-budget-btn {
+      background-color: #131C2A !important;
+      color: #F4F7FB !important;
+      border-color: rgba(245, 196, 81, 0.6) !important;
+    }
+    html[data-theme="christmas-eve"] .xmas-keep-gold {
+      background-color: #2E2412 !important;
+      color: #F5C451 !important;
+      border-color: rgba(245, 196, 81, 0.45) !important;
+    }
+    html[data-theme="christmas-eve"] #dash-page-3 > div:first-child > div:first-child {
+      background: linear-gradient(135deg, #101A28 0%, #162235 100%) !important;
+      border: 1.5px solid rgba(245, 196, 81, 0.28) !important;
+    }
+    html[data-theme="christmas-eve"] #toast {
+      background-color: #131C2A !important;
+      color: #F4F7FB !important;
+      border: 1.5px solid rgba(245, 196, 81, 0.5) !important;
+    }
+    html[data-theme="christmas-eve"] #mochi-stamp-band {
+      border-bottom-color: rgba(244, 247, 251, 0.22) !important;
+    }
+    html[data-theme="christmas-eve"] #mochi-stamp-mascot {
+      background-color: #0B111A !important;
+      border-color: rgba(245, 196, 81, 0.45) !important;
+    }
+    html[data-theme="christmas-eve"] #mochi-stamp-combo {
+      background-color: #F5C451 !important;
+      color: #0B111A !important;
+    }
+    html[data-theme="christmas-eve"] #mochi-stamp-card span.bg-\[\#AEE7FF\] {
+      background-color: #122638 !important;
+      color: #67C3F3 !important;
+      border-color: #0B111A !important;
+    }
+    html[data-theme="christmas-eve"] #mochi-stamp-card span.bg-\[\#FFC4E3\] {
+      background-color: #32161E !important;
+      color: #FB7185 !important;
+      border-color: #0B111A !important;
+    }
+    html[data-theme="christmas-eve"] button[onclick^="addQuickNominal"] {
+      background-color: #131C2A !important;
+      color: #F4F7FB !important;
+      border: 1.5px solid rgba(244, 247, 251, 0.22) !important;
+    }
+    html[data-theme="christmas-eve"] button[onclick^="addQuickNominal"]:hover {
+      background-color: #1B2738 !important;
+      border-color: rgba(245, 196, 81, 0.55) !important;
+    }
+    html[data-theme="christmas-eve"] #budget-form-box,
+    html[data-theme="christmas-eve"] #goal-form-box {
+      background-color: #162133 !important;
+      border-color: rgba(245, 196, 81, 0.45) !important;
+    }
+    html[data-theme="christmas-eve"] #pulse-view-goals > div:first-child {
+      background-color: #241B38 !important;
+      border: 1px solid rgba(245, 196, 81, 0.22) !important;
+    }
+    html[data-theme="christmas-eve"] #pulse-view-goals > div:first-child h2 {
+      color: #F5C451 !important;
+    }
+    html[data-theme="christmas-eve"] #goals-overall-bar {
+      background-color: #34D399 !important;
+    }
+    html[data-theme="christmas-eve"] #dash-page-1 .bg-\[\#BEF59E\]\/45 {
+      background-color: #122D25 !important;
+      border: 1px solid rgba(52, 211, 153, 0.28) !important;
+    }
+    html[data-theme="christmas-eve"] #dash-page-1 .bg-\[\#AEE7FF\]\/45 {
+      background-color: #122638 !important;
+      border-color: rgba(103, 195, 243, 0.28) !important;
+    }
+    html[data-theme="christmas-eve"] #dash-page-1 .bg-\[\#FFE68A\]\/55 {
+      background-color: #2E2412 !important;
+      border-color: rgba(245, 196, 81, 0.3) !important;
+    }
+    html[data-theme="christmas-eve"] .text-\[\#14400B\] {
+      color: #A7F3D0 !important;
+    }
+    html[data-theme="christmas-eve"] .text-\[\#083A52\] {
+      color: #7DD3FC !important;
+    }
+    html[data-theme="christmas-eve"] .text-\[\#4E3800\] {
+      color: #F5C451 !important;
+    }
+    html[data-theme="christmas-eve"] .text-\[\#15803D\],
+    html[data-theme="christmas-eve"] .text-emerald-700 {
+      color: #34D399 !important;
+    }
+    html[data-theme="christmas-eve"] .text-\[\#B91C68\],
+    html[data-theme="christmas-eve"] .text-\[\#D92680\] {
+      color: #FB7185 !important;
+    }
+    html[data-theme="christmas-eve"] .text-slate-900 {
+      color: #F4F7FB !important;
+    }
+    html[data-theme="christmas-eve"] .text-slate-700 {
+      color: #A7B8CC !important;
+    }
+    html[data-theme="christmas-eve"] .bg-\[\#141418\] {
+      background-color: #156B45 !important;
+      color: #FFFFFF !important;
+    }
+    html[data-theme="christmas-eve"] #health-bar-kevin {
+      background-color: #67C3F3 !important;
+    }
+    html[data-theme="christmas-eve"] #health-bar-vivie {
+      background-color: #FB7185 !important;
+    }
+    html[data-theme="christmas-eve"] .bg-\[\#DFB7FF\]\/40 {
+      background-color: #241B38 !important;
+      border-color: rgba(244, 247, 251, 0.14) !important;
+    }
+    html[data-theme="christmas-eve"] .bg-\[\#DFB7FF\] {
+      background-color: #156B45 !important;
+      color: #FFFFFF !important;
+      border-color: rgba(245, 196, 81, 0.55) !important;
     }
   </style>
 </head>
@@ -261,6 +662,9 @@
 
   <!-- MOBILE APP VIEWPORT CONTAINER (Max Width 430px) -->
   <div id="appShell" class="w-full max-w-[430px] min-h-screen bg-white relative flex flex-col overflow-x-hidden sm:border-x sm:border-[#141418]/10">
+
+    <!-- CHRISTMAS EVE 5-SECOND SNOWFALL CANVAS OVERLAY -->
+    <canvas id="snowfall-canvas" aria-hidden="true"></canvas>
 
     <!-- INTERACTIVE TOAST NOTIFICATION (supports 5s Undo action) -->
     <div
@@ -296,6 +700,7 @@
         class="pointer-events-auto hidden w-full bg-white text-[#141418] mochi-stamp-card overflow-hidden transition-all duration-200 cursor-pointer relative"
         style="opacity: 0; transform: translateY(14px) scale(0.94); transition-timing-function: var(--kv-ease);"
       >
+        <div class="festive-trim xmas-only" aria-hidden="true"></div>
         <div id="mochi-stamp-sparks" class="absolute inset-0 pointer-events-none overflow-visible" aria-hidden="true"></div>
         <div id="mochi-stamp-band" class="px-3.5 py-2 bg-[#FFC4E3] border-b-[1.5px] border-[#141418] flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 min-w-0">
@@ -328,39 +733,104 @@
 
     <!-- ==================== LOGIN SCREEN ==================== -->
     <main id="loginScreen" class="flex-1 flex flex-col justify-between px-6 pt-8 pb-6 bg-white text-[#141418]">
-      <div class="text-center space-y-2 pt-1">
-        <h1 class="text-[28px] font-extrabold tracking-tight leading-[1.15] text-[#141418]">
-          Atur Keuangan <span class="text-[#6D38D6]">Bareng</span><br />Jadi Lebih Seru
-        </h1>
-        <div class="flex justify-center pt-0.5" aria-hidden="true">
-          <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
-            <path d="M18 2L21.5 14.5L34 18L21.5 21.5L18 34L14.5 21.5L2 18L14.5 14.5L18 2Z" fill="#FFE68A" stroke="#141418" stroke-width="1.8" stroke-linejoin="round"/>
-            <circle cx="18" cy="18" r="3.5" fill="#FFC4E3" stroke="#141418" stroke-width="1.5"/>
+      <div>
+        <div class="festive-trim xmas-only -mx-6 -mt-8" aria-hidden="true"></div>
+        <div class="xmas-only -mx-6 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+          <svg class="w-full h-7" viewBox="0 0 430 28" preserveAspectRatio="none" fill="none">
+            <path d="M0 4 Q54 16 108 6 Q162 17 215 6 Q268 17 322 6 Q376 16 430 4" stroke="#1B7A50" stroke-width="2.2" fill="none"/>
+            <g class="bulb-a" style="color:#FFD466;"><circle cx="42" cy="11" r="6" fill="#FFD466" fill-opacity="0.24"/><circle cx="42" cy="11" r="3.2" fill="#FFD466"/></g>
+            <g class="bulb-b" style="color:#FF5C6C;"><circle cx="96" cy="10" r="6" fill="#FF5C6C" fill-opacity="0.24"/><circle cx="96" cy="10" r="3.2" fill="#FF5C6C"/></g>
+            <g class="bulb-c" style="color:#4ADE80;"><circle cx="154" cy="12" r="6" fill="#4ADE80" fill-opacity="0.24"/><circle cx="154" cy="12" r="3.2" fill="#4ADE80"/></g>
+            <g class="bulb-a" style="color:#7DD3FC;"><circle cx="215" cy="9" r="6" fill="#7DD3FC" fill-opacity="0.24"/><circle cx="215" cy="9" r="3.2" fill="#7DD3FC"/></g>
+            <g class="bulb-b" style="color:#FFD466;"><circle cx="276" cy="12" r="6" fill="#FFD466" fill-opacity="0.24"/><circle cx="276" cy="12" r="3.2" fill="#FFD466"/></g>
+            <g class="bulb-c" style="color:#FF5C6C;"><circle cx="334" cy="10" r="6" fill="#FF5C6C" fill-opacity="0.24"/><circle cx="334" cy="10" r="3.2" fill="#FF5C6C"/></g>
+            <g class="bulb-a" style="color:#4ADE80;"><circle cx="388" cy="11" r="6" fill="#4ADE80" fill-opacity="0.24"/><circle cx="388" cy="11" r="3.2" fill="#4ADE80"/></g>
           </svg>
+        </div>
+        <div class="text-center space-y-2 pt-1">
+          <h1 class="text-[28px] font-extrabold tracking-tight leading-[1.15] text-[#141418]">
+            Atur Keuangan <span class="text-[#6D38D6] kitty-only">Bareng</span><span class="text-[#34D399] xmas-only">Bareng</span><br />
+            <span class="kitty-only">Jadi Lebih Seru</span><span class="xmas-only">Hangat di Malam Natal</span>
+          </h1>
+          <div class="flex justify-center pt-0.5 kitty-only" aria-hidden="true">
+            <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+              <path d="M18 2L21.5 14.5L34 18L21.5 21.5L18 34L14.5 21.5L2 18L14.5 14.5L18 2Z" fill="#FFE68A" stroke="#141418" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="18" cy="18" r="3.5" fill="#FFC4E3" stroke="#141418" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="xmas-only-flex justify-center pt-1" aria-hidden="true">
+            <svg class="w-12 h-7" viewBox="0 0 48 28" fill="none">
+              <path d="M10 16C14 11 19 11 24 16C29 11 34 11 38 16" stroke="#34D399" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M24 4L26.2 10.2L32.5 11L27.8 15L29 21.2L24 18L19 21.2L20.2 15L15.5 11L21.8 10.2L24 4Z" fill="#F5C451" stroke="#0B111A" stroke-width="1.4" stroke-linejoin="round"/>
+              <circle cx="9" cy="18" r="2.5" fill="#FB7185"/>
+              <circle cx="39" cy="18" r="2.5" fill="#FB7185"/>
+            </svg>
+          </div>
         </div>
       </div>
 
-      <div class="my-3 rounded-[30px] scallop-backdrop flex flex-col items-center justify-center relative overflow-hidden">
-        <svg class="w-40 h-32" viewBox="0 0 220 170" fill="none" aria-label="Ilustrasi dompet dan tabungan bersama">
-          <circle cx="38" cy="40" r="14" fill="#FFE68A" stroke="#141418" stroke-width="2"/>
-          <path d="M38 33V47M34 37H41.5M34.5 43H41.5" stroke="#141418" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="182" cy="34" r="11" fill="#BEF59E" stroke="#141418" stroke-width="2"/>
-          <path d="M177 34L181 38L187 30" stroke="#141418" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="186" cy="126" r="12" fill="#FFC4E3" stroke="#141418" stroke-width="2"/>
-          <rect x="46" y="48" width="128" height="92" rx="26" fill="#FFFFFF" stroke="#141418" stroke-width="2.5"/>
-          <rect x="54" y="56" width="112" height="76" rx="20" fill="#DFB7FF" fill-opacity="0.45"/>
-          <path d="M52 72C52 58.745 62.745 48 76 48H144C157.255 48 168 58.745 168 72V78H52V72Z" fill="#DFB7FF" stroke="#141418" stroke-width="2.5"/>
-          <rect x="136" y="88" width="44" height="28" rx="14" fill="#FFE68A" stroke="#141418" stroke-width="2.5"/>
-          <circle cx="150" cy="102" r="4.5" fill="#141418"/>
-          <rect x="70" y="102" width="12" height="18" rx="6" fill="#FFC4E3" stroke="#141418" stroke-width="1.8"/>
-          <rect x="88" y="92" width="12" height="28" rx="6" fill="#AEE7FF" stroke="#141418" stroke-width="1.8"/>
-          <rect x="106" y="84" width="12" height="36" rx="6" fill="#BEF59E" stroke="#141418" stroke-width="1.8"/>
-          <path d="M98 64C103 68 117 68 122 64" stroke="#141418" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <span class="mt-2 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#141418]/15 shadow-xs">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#0D82B5]" aria-hidden="true"></span>
-          <span class="text-xs font-bold text-[#141418]">Kevin &amp; Vivie • Sinkron Otomatis</span>
-        </span>
+      <div class="relative my-3">
+        <canvas class="snow-cap-canvas" aria-hidden="true"></canvas>
+        <div class="rounded-[30px] scallop-backdrop flex flex-col items-center justify-center relative overflow-hidden">
+          <div class="festive-trim xmas-only w-full mb-3 -mt-6" aria-hidden="true"></div>
+          <svg class="w-40 h-32 kitty-only" viewBox="0 0 220 170" fill="none" aria-label="Ilustrasi dompet dan tabungan bersama">
+            <circle cx="38" cy="40" r="14" fill="#FFE68A" stroke="#141418" stroke-width="2"/>
+            <path d="M38 33V47M34 37H41.5M34.5 43H41.5" stroke="#141418" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="182" cy="34" r="11" fill="#BEF59E" stroke="#141418" stroke-width="2"/>
+            <path d="M177 34L181 38L187 30" stroke="#141418" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="186" cy="126" r="12" fill="#FFC4E3" stroke="#141418" stroke-width="2"/>
+            <rect x="46" y="48" width="128" height="92" rx="26" fill="#FFFFFF" stroke="#141418" stroke-width="2.5"/>
+            <rect x="54" y="56" width="112" height="76" rx="20" fill="#DFB7FF" fill-opacity="0.45"/>
+            <path d="M52 72C52 58.745 62.745 48 76 48H144C157.255 48 168 58.745 168 72V78H52V72Z" fill="#DFB7FF" stroke="#141418" stroke-width="2.5"/>
+            <rect x="136" y="88" width="44" height="28" rx="14" fill="#FFE68A" stroke="#141418" stroke-width="2.5"/>
+            <circle cx="150" cy="102" r="4.5" fill="#141418"/>
+            <rect x="70" y="102" width="12" height="18" rx="6" fill="#FFC4E3" stroke="#141418" stroke-width="1.8"/>
+            <rect x="88" y="92" width="12" height="28" rx="6" fill="#AEE7FF" stroke="#141418" stroke-width="1.8"/>
+            <rect x="106" y="84" width="12" height="36" rx="6" fill="#BEF59E" stroke="#141418" stroke-width="1.8"/>
+            <path d="M98 64C103 68 117 68 122 64" stroke="#141418" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="w-48 h-36 xmas-only" viewBox="0 0 240 168" fill="none" aria-label="Ilustrasi pohon Natal berhias lampu, ornamen, dan dompet hadiah bersama">
+            <circle cx="24" cy="24" r="1.8" fill="#FFFFFF" fill-opacity="0.8"/>
+            <circle cx="212" cy="22" r="2.2" fill="#F5C451" fill-opacity="0.9"/>
+            <circle cx="188" cy="48" r="1.5" fill="#7DD3FC" fill-opacity="0.85"/>
+            <circle cx="54" cy="36" r="1.4" fill="#FFFFFF" fill-opacity="0.7"/>
+            <path d="M44 128 L20 128 L31 104 L23 104 L34 81 L27 81 L44 52 L61 81 L54 81 L65 104 L57 104 L68 128 Z" fill="#156B45" stroke="#05080E" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="40" y="128" width="8" height="12" rx="2" fill="#7C4A2D" stroke="#05080E" stroke-width="1.6"/>
+            <path d="M44 37 L46.8 43.2L53.5 44L48.5 48.3L49.8 55L44 51.6L38.2 55L39.5 48.3L34.5 44L41.2 43.2Z" fill="#F5C451" stroke="#05080E" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M32 82 Q44 90 56 82" stroke="#F5C451" stroke-width="1.3" stroke-opacity="0.8" fill="none"/>
+            <path d="M27 106 Q44 116 61 106" stroke="#F5C451" stroke-width="1.3" stroke-opacity="0.8" fill="none"/>
+            <circle cx="38" cy="76" r="3" fill="#FF5C6C" stroke="#05080E" stroke-width="1"/>
+            <circle cx="50" cy="84" r="2.8" fill="#FFD466"/>
+            <circle cx="33" cy="100" r="3.2" fill="#7DD3FC" stroke="#05080E" stroke-width="1"/>
+            <circle cx="48" cy="103" r="3.2" fill="#FF5C6C" stroke="#05080E" stroke-width="1"/>
+            <circle cx="40" cy="117" r="3" fill="#FFD466"/>
+            <circle cx="55" cy="118" r="2.8" fill="#4ADE80"/>
+            <circle cx="204" cy="48" r="13" fill="#2E2412" stroke="#F5C451" stroke-width="2"/>
+            <text x="204" y="52.5" text-anchor="middle" fill="#F5C451" font-size="10.5" font-weight="800" font-family="sans-serif">Rp</text>
+            <rect x="196" y="96" width="4" height="3" fill="#F5C451"/>
+            <circle cx="198" cy="110" r="11" fill="#C92A3E" stroke="#F4F7FB" stroke-width="1.6"/>
+            <path d="M188 110H208" stroke="#F5C451" stroke-width="2"/>
+            <rect x="78" y="64" width="104" height="74" rx="20" fill="#182436" stroke="#F4F7FB" stroke-opacity="0.4" stroke-width="2"/>
+            <rect x="78" y="82" width="104" height="14" fill="#C92A3E"/>
+            <rect x="122" y="64" width="16" height="74" fill="#156B45"/>
+            <ellipse cx="119" cy="60" rx="10" ry="6" transform="rotate(-16 119 60)" fill="#C92A3E" stroke="#05080E" stroke-width="1.6"/>
+            <ellipse cx="141" cy="60" rx="10" ry="6" transform="rotate(16 141 60)" fill="#C92A3E" stroke="#05080E" stroke-width="1.6"/>
+            <circle cx="130" cy="61" r="5" fill="#F5C451" stroke="#05080E" stroke-width="1.6"/>
+            <circle cx="130" cy="102" r="20" fill="#131C2A" stroke="#F5C451" stroke-width="1.8"/>
+            <path d="M114 95 C114 82 146 82 146 95 Z" fill="#C92A3E" stroke="#05080E" stroke-width="1.5"/>
+            <circle cx="147" cy="85" r="3.5" fill="#FFFFFF"/>
+            <rect x="112" y="92" width="36" height="6" rx="3" fill="#FFFFFF"/>
+            <ellipse cx="130" cy="104" rx="12" ry="9" fill="#FDE2CC"/>
+            <path d="M122 103 Q125 100 128 103" stroke="#161C22" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M132 103 Q135 100 138 103" stroke="#161C22" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M118 107 C118 118 142 118 142 107 Q130 111 118 107 Z" fill="#FFFFFF"/>
+          </svg>
+          <span class="mt-2 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#141418]/15 shadow-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#0D82B5] kitty-only" aria-hidden="true"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#34D399] xmas-only" aria-hidden="true"></span>
+            <span class="text-xs font-bold text-[#141418]">Kevin &amp; Vivie • Sinkron Otomatis</span>
+          </span>
+        </div>
       </div>
 
       <form id="loginForm" onsubmit="event.preventDefault(); handleLogin();" class="space-y-3 my-2">
@@ -405,16 +875,19 @@
           </div>
         </div>
 
-        <button
-          type="submit"
-          id="btnLogin"
-          class="w-full min-h-[52px] rounded-full tactile-btn-dark text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
-        >
-          <span>Masuk ke Finansialku</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
-          </svg>
-        </button>
+        <div class="relative pt-0.5">
+          <canvas class="snow-cap-canvas" aria-hidden="true"></canvas>
+          <button
+            type="submit"
+            id="btnLogin"
+            class="w-full min-h-[52px] rounded-full tactile-btn-dark text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+          >
+            <span>Masuk ke Finansialku</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
       </form>
 
       <div class="text-center pt-2">
@@ -426,8 +899,23 @@
     <div id="mainScreen" class="hidden flex-1 flex flex-col pb-28 bg-white">
 
       <!-- TOP STICKY HEADER (Image 2 Adaptation) -->
-      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#141418]/8 px-4 pt-3 pb-2.5">
-        <div class="flex items-center justify-between gap-2">
+      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#141418]/8">
+        <div class="festive-trim xmas-only" aria-hidden="true"></div>
+        <div class="xmas-only pointer-events-none select-none overflow-hidden -mb-1" aria-hidden="true">
+          <svg class="w-full h-6" viewBox="0 0 430 24" preserveAspectRatio="none" fill="none">
+            <path d="M0 3 Q54 14 108 5 Q162 15 215 5 Q268 15 322 5 Q376 14 430 3" stroke="#1B7A50" stroke-width="2" fill="none"/>
+            <circle cx="14" cy="11" r="4" fill="#C92A3E" stroke="#F5C451" stroke-width="1"/>
+            <path d="M416 6 L417.6 9.8 L421.5 10.3 L418.6 12.8 L419.4 16.5 L416 14.5 L412.6 16.5 L413.4 12.8 L410.5 10.3 L414.4 9.8 Z" fill="#F5C451"/>
+            <g class="bulb-a" style="color:#FFD466;"><circle cx="52" cy="10" r="5.5" fill="#FFD466" fill-opacity="0.26"/><circle cx="52" cy="10" r="2.9" fill="#FFD466"/></g>
+            <g class="bulb-b" style="color:#FF5C6C;"><circle cx="105" cy="8" r="5.5" fill="#FF5C6C" fill-opacity="0.26"/><circle cx="105" cy="8" r="2.9" fill="#FF5C6C"/></g>
+            <g class="bulb-c" style="color:#4ADE80;"><circle cx="160" cy="11" r="5.5" fill="#4ADE80" fill-opacity="0.26"/><circle cx="160" cy="11" r="2.9" fill="#4ADE80"/></g>
+            <g class="bulb-a" style="color:#7DD3FC;"><circle cx="215" cy="8" r="5.5" fill="#7DD3FC" fill-opacity="0.26"/><circle cx="215" cy="8" r="2.9" fill="#7DD3FC"/></g>
+            <g class="bulb-b" style="color:#FFD466;"><circle cx="270" cy="11" r="5.5" fill="#FFD466" fill-opacity="0.26"/><circle cx="270" cy="11" r="2.9" fill="#FFD466"/></g>
+            <g class="bulb-c" style="color:#FF5C6C;"><circle cx="325" cy="8" r="5.5" fill="#FF5C6C" fill-opacity="0.26"/><circle cx="325" cy="8" r="2.9" fill="#FF5C6C"/></g>
+            <g class="bulb-a" style="color:#4ADE80;"><circle cx="378" cy="10" r="5.5" fill="#4ADE80" fill-opacity="0.26"/><circle cx="378" cy="10" r="2.9" fill="#4ADE80"/></g>
+          </svg>
+        </div>
+        <div class="px-4 pt-2.5 pb-2.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3 min-w-0">
             <div id="user-avatar" class="w-11 h-11 rounded-full bg-[#AEE7FF] border-2 border-[#141418] text-[#141418] flex items-center justify-center font-extrabold text-base shrink-0 shadow-[0_2px_0_#141418]" aria-hidden="true">
               K
@@ -485,44 +973,60 @@
       <!-- ==================== TAB 1: CATAT TRANSAKSI (TEMA 1: COLORFUL) ==================== -->
       <section id="tab-input" class="px-4 pt-2.5 pb-4 space-y-3">
 
-        <!-- Hero Safe-to-Spend Banner (Image 2 Lavender Banner) -->
-        <div
-          id="input-pulse-banner"
-          class="w-full rounded-[24px] bg-gradient-to-br from-[#6D38D6] to-[#8B5CF6] text-white p-3.5 relative overflow-hidden shadow-[0_10px_24px_rgba(109,56,214,0.22)]"
-        >
-          <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/10 pointer-events-none" aria-hidden="true"></div>
-          <div class="flex items-center justify-between gap-3 relative z-10">
-            <div class="space-y-1 min-w-0 flex-1">
-              <h1 class="text-[22px] font-extrabold tracking-tight leading-tight tabular-nums text-white" id="mini-safe-spend">
-                Atur Budget &rarr;
-              </h1>
-              <div id="mini-pace-status" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#F3E8FF]">
-                <span class="w-2 h-2 rounded-full bg-[#BEF59E]" aria-hidden="true"></span>
-                <span>Batas aman harian</span>
+        <!-- Hero Safe-to-Spend Banner (Image 2 Lavender Banner / Christmas Pine Banner) -->
+        <div class="relative pt-0.5">
+          <canvas class="snow-cap-canvas" aria-hidden="true"></canvas>
+          <div
+            id="input-pulse-banner"
+            class="w-full rounded-[24px] bg-gradient-to-br from-[#6D38D6] to-[#8B5CF6] text-white p-3.5 relative overflow-hidden shadow-[0_10px_24px_rgba(109,56,214,0.22)]"
+          >
+            <div class="kitty-only absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/10 pointer-events-none" aria-hidden="true"></div>
+            <div class="flex items-center justify-between gap-3 relative z-10">
+              <div class="space-y-1 min-w-0 flex-1">
+                <h1 class="text-[22px] font-extrabold tracking-tight leading-tight tabular-nums text-white" id="mini-safe-spend">
+                  Atur Budget &rarr;
+                </h1>
+                <div id="mini-pace-status" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#F3E8FF]">
+                  <span class="w-2 h-2 rounded-full bg-[#BEF59E]" aria-hidden="true"></span>
+                  <span>Batas aman harian</span>
+                </div>
+                <div class="pt-1.5">
+                  <button
+                    type="button"
+                    onclick="switchTab('pulse')"
+                    class="hero-see-budget-btn px-4 py-2 min-h-[36px] rounded-full bg-white text-[#141418] tactile-pill text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer hover:bg-[#FFE68A]"
+                  >
+                    <span>Lihat Budget</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                    </svg>
+                  </button>
+                </div>
               </div>
-              <div class="pt-1.5">
-                <button
-                  type="button"
-                  onclick="switchTab('pulse')"
-                  class="px-4 py-2 min-h-[36px] rounded-full bg-white text-[#141418] tactile-pill text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer hover:bg-[#FFE68A]"
-                >
-                  <span>Lihat Budget</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
-                  </svg>
-                </button>
+              <div class="shrink-0 kitty-only" aria-hidden="true">
+                <svg class="w-16 h-16" viewBox="0 0 88 88" fill="none">
+                  <circle cx="44" cy="44" r="38" fill="#FFFFFF" fill-opacity="0.16"/>
+                  <path d="M27 26H61V41C61 50.389 53.389 58 44 58C34.611 58 27 50.389 27 41V26Z" fill="#FFE68A" stroke="#141418" stroke-width="2.2"/>
+                  <path d="M27 31H19C19 38.5 22.5 43 27 44" stroke="#FFE68A" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M61 31H69C69 38.5 65.5 43 61 44" stroke="#FFE68A" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="39" y="58" width="10" height="10" fill="#FFC94D" stroke="#141418" stroke-width="2"/>
+                  <rect x="31" y="68" width="26" height="8" rx="4" fill="#141418"/>
+                  <path d="M44 33L46.3 38.4L52 39L47.7 42.8L49 48.5L44 45.4L39 48.5L40.3 42.8L36 39L41.7 38.4L44 33Z" fill="#FF8F3F" stroke="#141418" stroke-width="1.4" stroke-linejoin="round"/>
+                </svg>
               </div>
-            </div>
-            <div class="shrink-0" aria-hidden="true">
-              <svg class="w-16 h-16" viewBox="0 0 88 88" fill="none">
-                <circle cx="44" cy="44" r="38" fill="#FFFFFF" fill-opacity="0.16"/>
-                <path d="M27 26H61V41C61 50.389 53.389 58 44 58C34.611 58 27 50.389 27 41V26Z" fill="#FFE68A" stroke="#141418" stroke-width="2.2"/>
-                <path d="M27 31H19C19 38.5 22.5 43 27 44" stroke="#FFE68A" stroke-width="4" stroke-linecap="round"/>
-                <path d="M61 31H69C69 38.5 65.5 43 61 44" stroke="#FFE68A" stroke-width="4" stroke-linecap="round"/>
-                <rect x="39" y="58" width="10" height="10" fill="#FFC94D" stroke="#141418" stroke-width="2"/>
-                <rect x="31" y="68" width="26" height="8" rx="4" fill="#141418"/>
-                <path d="M44 33L46.3 38.4L52 39L47.7 42.8L49 48.5L44 45.4L39 48.5L40.3 42.8L36 39L41.7 38.4L44 33Z" fill="#FF8F3F" stroke="#141418" stroke-width="1.4" stroke-linejoin="round"/>
-              </svg>
+              <div class="shrink-0 xmas-only-flex items-end gap-1" aria-hidden="true">
+                <svg class="w-11 h-14 -mr-1" viewBox="0 0 44 56" fill="none">
+                  <path d="M22 46 L7 46 L14 34 L9 34 L16 23 L12 23 L22 10 L32 23 L28 23 L35 34 L30 34 L37 46 Z" fill="#156B45" stroke="#05080E" stroke-width="1.6" stroke-linejoin="round"/>
+                  <rect x="19.5" y="46" width="5" height="6" rx="1" fill="#7C4A2D"/>
+                  <path d="M22 2 L23.5 5.8 L27.5 6.2 L24.5 8.8 L25.3 12.6 L22 10.6 L18.7 12.6 L19.5 8.8 L16.5 6.2 L20.5 5.8 Z" fill="#F5C451"/>
+                  <circle cx="19" cy="21" r="2" fill="#FF5C6C"/>
+                  <circle cx="26" cy="26" r="1.8" fill="#FFD466"/>
+                  <circle cx="16" cy="34" r="2" fill="#7DD3FC"/>
+                  <circle cx="27" cy="36" r="2" fill="#FF5C6C"/>
+                  <circle cx="21" cy="41" r="1.8" fill="#FFD466"/>
+                </svg>
+                <div id="hero-santa-emblem" class="w-14 h-14 rounded-2xl bg-[#0B111A]/65 border border-[#F5C451]/45 flex items-center justify-center"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -760,13 +1264,16 @@
           </div>
 
           <!-- PRIMARY SUBMIT BUTTON -->
-          <button
-            type="submit"
-            id="btn-submit-tx"
-            class="w-full min-h-[50px] rounded-full tactile-btn-dark disabled:opacity-60 font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span id="submit-btn-text">Simpan Pengeluaran</span>
-          </button>
+          <div class="relative pt-0.5">
+            <canvas class="snow-cap-canvas" aria-hidden="true"></canvas>
+            <button
+              type="submit"
+              id="btn-submit-tx"
+              class="w-full min-h-[50px] rounded-full tactile-btn-dark disabled:opacity-60 font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span id="submit-btn-text">Simpan Pengeluaran</span>
+            </button>
+          </div>
         </form>
 
         <!-- RECENT ACTIVITY (Image 1 Stacked Pastel Folder Cards) -->
@@ -801,23 +1308,26 @@
         </div>
 
         <!-- Sub-Tab Segmented Pill Switcher -->
-        <div class="grid grid-cols-2 gap-1.5 p-1.5 bg-[#F5F4F0] border border-[#141418]/10 rounded-full text-xs">
-          <button
-            type="button"
-            id="pulse-subtab-budget"
-            onclick="switchPulseSubTab('budget')"
-            class="min-h-[42px] rounded-full bg-[#DFB7FF] text-[#141418] tactile-pill font-extrabold cursor-pointer"
-          >
-            Budget Bulanan
-          </button>
-          <button
-            type="button"
-            id="pulse-subtab-goals"
-            onclick="switchPulseSubTab('goals')"
-            class="min-h-[42px] rounded-full text-[#525260] font-bold hover:text-[#141418] transition cursor-pointer"
-          >
-            Target Bersama
-          </button>
+        <div class="relative">
+          <canvas class="snow-cap-canvas" aria-hidden="true"></canvas>
+          <div class="grid grid-cols-2 gap-1.5 p-1.5 bg-[#F5F4F0] border border-[#141418]/10 rounded-full text-xs">
+            <button
+              type="button"
+              id="pulse-subtab-budget"
+              onclick="switchPulseSubTab('budget')"
+              class="min-h-[42px] rounded-full bg-[#DFB7FF] text-[#141418] tactile-pill font-extrabold cursor-pointer"
+            >
+              Budget Bulanan
+            </button>
+            <button
+              type="button"
+              id="pulse-subtab-goals"
+              onclick="switchPulseSubTab('goals')"
+              class="min-h-[42px] rounded-full text-[#525260] font-bold hover:text-[#141418] transition cursor-pointer"
+            >
+              Target Bersama
+            </button>
+          </div>
         </div>
 
         <!-- SUB-VIEW A: BUDGET BULANAN -->
@@ -1060,31 +1570,34 @@
         </div>
 
         <!-- 3-Way Pill Tabs -->
-        <div class="grid grid-cols-3 gap-1.5 p-1.5 bg-[#F5F4F0] border border-[#141418]/10 rounded-full">
-          <button
-            type="button"
-            onclick="switchDashboardPage(1)"
-            id="dash-tab-btn-1"
-            class="min-h-[42px] px-2 rounded-full text-xs font-extrabold bg-[#DFB7FF] text-[#141418] tactile-pill cursor-pointer"
-          >
-            Bulanan
-          </button>
-          <button
-            type="button"
-            onclick="switchDashboardPage(2)"
-            id="dash-tab-btn-2"
-            class="min-h-[42px] px-2 rounded-full text-xs font-bold text-[#525260] hover:text-[#141418] transition cursor-pointer"
-          >
-            Kategori
-          </button>
-          <button
-            type="button"
-            onclick="switchDashboardPage(3)"
-            id="dash-tab-btn-3"
-            class="min-h-[42px] px-2 rounded-full text-xs font-bold text-[#525260] hover:text-[#141418] transition cursor-pointer"
-          >
-            Portofolio
-          </button>
+        <div class="relative">
+          <canvas class="snow-cap-canvas" aria-hidden="true"></canvas>
+          <div class="grid grid-cols-3 gap-1.5 p-1.5 bg-[#F5F4F0] border border-[#141418]/10 rounded-full">
+            <button
+              type="button"
+              onclick="switchDashboardPage(1)"
+              id="dash-tab-btn-1"
+              class="min-h-[42px] px-2 rounded-full text-xs font-extrabold bg-[#DFB7FF] text-[#141418] tactile-pill cursor-pointer"
+            >
+              Bulanan
+            </button>
+            <button
+              type="button"
+              onclick="switchDashboardPage(2)"
+              id="dash-tab-btn-2"
+              class="min-h-[42px] px-2 rounded-full text-xs font-bold text-[#525260] hover:text-[#141418] transition cursor-pointer"
+            >
+              Kategori
+            </button>
+            <button
+              type="button"
+              onclick="switchDashboardPage(3)"
+              id="dash-tab-btn-3"
+              class="min-h-[42px] px-2 rounded-full text-xs font-bold text-[#525260] hover:text-[#141418] transition cursor-pointer"
+            >
+              Portofolio
+            </button>
+          </div>
         </div>
 
         <!-- ==================== HALAMAN 1: BULANAN & KESEHATAN FINANSIAL ==================== -->
@@ -1234,30 +1747,33 @@
         <div id="dash-page-3" class="hidden space-y-4">
 
           <!-- Portfolio Summary Header (Jet-Black Block with Yellow Pill CTA) -->
-          <div class="bg-[#141418] text-white rounded-[28px] p-5 space-y-4 shadow-lg">
-            <div class="flex items-start justify-between gap-3">
-              <div class="min-w-0">
-                <h2 class="text-sm font-extrabold text-[#DFB7FF]">Nilai Portofolio Hari Ini</h2>
-                <p id="inv-summary-current" class="text-2xl font-extrabold text-white tabular-nums whitespace-nowrap mt-1">Rp 0</p>
-                <p class="text-xs font-semibold text-white/70 mt-1" id="invest-price-source">Sumber harga pasar • Per lembar / unit</p>
+          <div class="relative">
+            <canvas class="snow-cap-canvas" aria-hidden="true"></canvas>
+            <div class="bg-[#141418] text-white rounded-[28px] p-5 space-y-4 shadow-lg">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <h2 class="text-sm font-extrabold text-[#DFB7FF]">Nilai Portofolio Hari Ini</h2>
+                  <p id="inv-summary-current" class="text-2xl font-extrabold text-white tabular-nums whitespace-nowrap mt-1">Rp 0</p>
+                  <p class="text-xs font-semibold text-white/70 mt-1" id="invest-price-source">Sumber harga pasar • Per lembar / unit</p>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="refreshInvestmentPrices(true)"
+                  id="btn-refresh-price"
+                  class="px-4 min-h-[40px] rounded-full bg-[#FFE68A] text-[#141418] hover:bg-[#FFD95C] text-xs font-extrabold transition shrink-0 cursor-pointer"
+                >
+                  Perbarui
+                </button>
               </div>
 
-              <button
-                type="button"
-                onclick="refreshInvestmentPrices(true)"
-                id="btn-refresh-price"
-                class="px-4 min-h-[40px] rounded-full bg-[#FFE68A] text-[#141418] hover:bg-[#FFD95C] text-xs font-extrabold transition shrink-0 cursor-pointer"
-              >
-                Perbarui
-              </button>
-            </div>
-
-            <div class="pt-3 border-t border-white/15 flex items-center justify-between gap-2 text-xs">
-              <div class="min-w-0">
-                <span class="text-white/70 font-semibold">Total Modal:</span>
-                <span id="inv-summary-modal" class="font-extrabold text-white tabular-nums whitespace-nowrap ml-1">Rp 0</span>
+              <div class="pt-3 border-t border-white/15 flex items-center justify-between gap-2 text-xs">
+                <div class="min-w-0">
+                  <span class="text-white/70 font-semibold">Total Modal:</span>
+                  <span id="inv-summary-modal" class="font-extrabold text-white tabular-nums whitespace-nowrap ml-1">Rp 0</span>
+                </div>
+                <span id="inv-summary-return" class="px-3 py-1 rounded-full bg-white/10 text-xs font-extrabold tabular-nums whitespace-nowrap shrink-0 text-white">Rp 0</span>
               </div>
-              <span id="inv-summary-return" class="px-3 py-1 rounded-full bg-white/10 text-xs font-extrabold tabular-nums whitespace-nowrap shrink-0 text-white">Rp 0</span>
             </div>
           </div>
 
@@ -1296,23 +1812,26 @@
         </div>
 
         <!-- Sub-Tab Pill Switcher -->
-        <div class="grid grid-cols-2 gap-1.5 p-1.5 bg-[#F5F4F0] border border-[#141418]/10 rounded-full">
-          <button
-            type="button"
-            onclick="switchHistorySubTab('sheet1')"
-            id="hist-subtab-sheet1"
-            class="min-h-[42px] px-3 rounded-full text-xs font-extrabold bg-[#DFB7FF] text-[#141418] tactile-pill cursor-pointer"
-          >
-            Arus Kas
-          </button>
-          <button
-            type="button"
-            onclick="switchHistorySubTab('invest')"
-            id="hist-subtab-invest"
-            class="min-h-[42px] px-3 rounded-full text-xs font-bold text-[#525260] hover:text-[#141418] transition cursor-pointer"
-          >
-            Investasi
-          </button>
+        <div class="relative">
+          <canvas class="snow-cap-canvas" aria-hidden="true"></canvas>
+          <div class="grid grid-cols-2 gap-1.5 p-1.5 bg-[#F5F4F0] border border-[#141418]/10 rounded-full">
+            <button
+              type="button"
+              onclick="switchHistorySubTab('sheet1')"
+              id="hist-subtab-sheet1"
+              class="min-h-[42px] px-3 rounded-full text-xs font-extrabold bg-[#DFB7FF] text-[#141418] tactile-pill cursor-pointer"
+            >
+              Arus Kas
+            </button>
+            <button
+              type="button"
+              onclick="switchHistorySubTab('invest')"
+              id="hist-subtab-invest"
+              class="min-h-[42px] px-3 rounded-full text-xs font-bold text-[#525260] hover:text-[#141418] transition cursor-pointer"
+            >
+              Investasi
+            </button>
+          </div>
         </div>
 
         <!-- Search & Filter Box -->
@@ -1380,6 +1899,7 @@
 
       <!-- FLOATING PILL BOTTOM NAVIGATION BAR (Image 2 Adaptation) -->
       <nav aria-label="Navigasi utama" class="fixed bottom-3.5 left-1/2 -translate-x-1/2 w-[calc(100%-28px)] max-w-[396px] bg-white/95 backdrop-blur-md floating-dock rounded-full px-2 py-1.5 z-40 grid grid-cols-4 gap-1">
+        <canvas class="snow-cap-canvas" aria-hidden="true"></canvas>
         <button
           type="button"
           onclick="switchTab('input')"
@@ -1932,6 +2452,13 @@
         subtitle: "Pastel ceria + Kartu Stempel Mochi-Kitty",
         swatches: ["#DFB7FF", "#FFC4E3", "#FFE68A", "#BEF59E", "#AEE7FF"],
         mascot: "mochi-kitty"
+      },
+      {
+        id: "christmas-eve",
+        name: "Christmas Eve Night",
+        subtitle: "Malam Natal gelap + Salju 5 detik & Kartu Santa",
+        swatches: ["#0B111A", "#156B45", "#C92A3E", "#F5C451", "#67C3F3"],
+        mascot: "santa-claus"
       }
     ];
     let activeAppTheme = DEFAULT_APP_THEME;
@@ -1941,17 +2468,57 @@
       return ADMIN_USERS.indexOf(String(user || "").trim().toLowerCase()) !== -1;
     }
 
+    function isChristmasEveTheme() {
+      return activeAppTheme === "christmas-eve";
+    }
+
     function getThemeById(themeId) {
       const clean = String(themeId || "").trim().toLowerCase();
       return APP_THEMES.find(function (t) { return t.id === clean; }) || APP_THEMES[0];
+    }
+
+    function refreshChristmasHeroEmblem() {
+      if (typeof document === "undefined") return;
+      const el = document.getElementById("hero-santa-emblem");
+      if (el && isChristmasEveTheme() && typeof getSantaMascotSvg === "function") {
+        el.innerHTML = getSantaMascotSvg("Pengeluaran", 2);
+      }
     }
 
     function applyAppTheme(themeId, persistLocal) {
       const theme = getThemeById(themeId);
       activeAppTheme = theme.id;
       selectedAdminThemeId = theme.id;
-      if (typeof document !== "undefined" && document.documentElement && typeof document.documentElement.setAttribute === "function") {
-        document.documentElement.setAttribute("data-theme", theme.id);
+      if (typeof document !== "undefined") {
+        if (document.documentElement && typeof document.documentElement.setAttribute === "function") {
+          document.documentElement.setAttribute("data-theme", theme.id);
+        }
+        if (typeof document.querySelector === "function") {
+          const metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme && typeof metaTheme.setAttribute === "function") {
+            metaTheme.setAttribute("content", theme.id === "christmas-eve" ? "#0B111A" : "#DFB7FF");
+          }
+        }
+        const avatar = document.getElementById("user-avatar");
+        if (avatar && currentUser) {
+          const avatarColor = getUserAvatarColor(currentUser);
+          currentUserBadgeColor = avatarColor;
+          if (avatar.style) {
+            avatar.style.backgroundColor = avatarColor;
+            avatar.style.color = isLightHexColor(avatarColor) ? "#141418" : "#FFFFFF";
+          }
+        }
+        refreshChristmasHeroEmblem();
+        if (typeof safeRenderAllUI === "function" && typeof sheet1Transactions !== "undefined" && document.getElementById("tx-kategori")) {
+          safeRenderAllUI();
+        }
+        if (theme.id === "christmas-eve") {
+          if (typeof scheduleChristmasSnowfall === "function") {
+            scheduleChristmasSnowfall();
+          }
+        } else if (typeof stopChristmasSnowfall === "function") {
+          stopChristmasSnowfall();
+        }
       }
       if (persistLocal !== false) {
         try {
@@ -2009,7 +2576,11 @@
     }
 
     function getUserAvatarColor(username) {
-      return String(username || "").toLowerCase() === "vivie" ? "#FFC4E3" : "#AEE7FF";
+      const isVivie = String(username || "").toLowerCase() === "vivie";
+      if (isChristmasEveTheme()) {
+        return isVivie ? "#C92A3E" : "#156B45";
+      }
+      return isVivie ? "#FFC4E3" : "#AEE7FF";
     }
 
     function isLightHexColor(hex) {
@@ -2036,9 +2607,25 @@
       BISNIS: { bg: "#DFB7FF", dot: "#6D38D6", icon: "briefcase" }
     };
 
+    const TEMA_CATEGORY_META_XMAS = {
+      FOOD:   { bg: "#32161E", dot: "#FB7185", icon: "cup" },
+      LIFE:   { bg: "#122D25", dot: "#34D399", icon: "home" },
+      CC:     { bg: "#122638", dot: "#67C3F3", icon: "card" },
+      TRAVEL: { bg: "#2E2412", dot: "#F5C451", icon: "car" },
+      INVEST: { bg: "#241B38", dot: "#C084FC", icon: "trend" },
+      BANK:   { bg: "#122638", dot: "#67C3F3", icon: "bank" },
+      KEVIN:  { bg: "#122638", dot: "#67C3F3", icon: "user" },
+      VIVIE:  { bg: "#32161E", dot: "#FB7185", icon: "user" },
+      OTHER:  { bg: "#1B2536", dot: "#94A3B8", icon: "tag" },
+      GAJI:   { bg: "#122D25", dot: "#34D399", icon: "wallet" },
+      BONUS:  { bg: "#2E2412", dot: "#F5C451", icon: "star" },
+      BISNIS: { bg: "#241B38", dot: "#C084FC", icon: "briefcase" }
+    };
+
     function getTemaCatMeta(cat) {
       const key = String(cat || "OTHER").trim().toUpperCase();
-      return TEMA_CATEGORY_META[key] || TEMA_CATEGORY_META.OTHER;
+      const map = isChristmasEveTheme() ? TEMA_CATEGORY_META_XMAS : TEMA_CATEGORY_META;
+      return map[key] || map.OTHER;
     }
 
     function getTemaCatIconSvg(iconName) {
@@ -2055,7 +2642,8 @@
         star: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.6 5.4 6 .9-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.4 9.3l6-.9L12 3z"/>',
         briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/>'
       };
-      return '<svg class="w-5 h-5 text-[#141418]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">' + (icons[iconName] || icons.tag) + "</svg>";
+      const cls = isChristmasEveTheme() ? "w-5 h-5 text-[#F4F7FB]" : "w-5 h-5 text-[#141418]";
+      return '<svg class="' + cls + '" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">' + (icons[iconName] || icons.tag) + "</svg>";
     }
 
     let selectedBudgetCalDay = null;
@@ -2102,17 +2690,20 @@
       const highThresh = Math.max(500000, maxDaily * 0.6);
       const midThresh = Math.max(150000, maxDaily * 0.25);
 
+      const xmas = isChristmasEveTheme();
       let html = "";
       for (let i = 0; i < offset; i++) html += "<div></div>";
       for (let d = 1; d <= daysInMonth; d++) {
         const amt = dailyTotals[d] || 0;
-        let bg = "#F3F2EE";
-        let fg = "#525260";
-        if (amt >= highThresh) { bg = "#F04FA3"; fg = "#FFFFFF"; }
-        else if (amt >= midThresh) { bg = "#AEE7FF"; fg = "#141418"; }
-        else if (amt > 0) { bg = "#BEF59E"; fg = "#141418"; }
+        let bg = xmas ? "#192434" : "#F3F2EE";
+        let fg = xmas ? "#8EA1B8" : "#525260";
+        if (amt >= highThresh) { bg = xmas ? "#C92A3E" : "#F04FA3"; fg = "#FFFFFF"; }
+        else if (amt >= midThresh) { bg = xmas ? "#122638" : "#AEE7FF"; fg = xmas ? "#67C3F3" : "#141418"; }
+        else if (amt > 0) { bg = xmas ? "#122D25" : "#BEF59E"; fg = xmas ? "#34D399" : "#141418"; }
 
-        const ring = selectedBudgetCalDay === d ? " ring-2 ring-[#141418] ring-offset-2" : "";
+        const ring = selectedBudgetCalDay === d
+          ? (xmas ? " ring-2 ring-[#F5C451] ring-offset-2 ring-offset-[#0B111A]" : " ring-2 ring-[#141418] ring-offset-2")
+          : "";
         html +=
           '<button type="button" onclick="selectBudgetCalDay(' + d + ')" class="w-9 h-9 rounded-full text-xs font-extrabold tabular-nums flex items-center justify-center cursor-pointer transition hover:scale-105' + ring + '" style="background-color:' + bg + "; color:" + fg + ';">' +
           d +
@@ -2135,15 +2726,19 @@
         el.innerHTML = "";
         return;
       }
+      const xmas = isChristmasEveTheme();
+      const trackClass = xmas ? "bg-[#131C2A] border border-white/10" : "bg-[#F5F4F0]";
       const maxVal = Math.max(1, ...items.map(function (i) { return Number(i.value) || 0; }));
       el.innerHTML = items.map(function (item) {
         const pct = Math.max(28, Math.round(((Number(item.value) || 0) / maxVal) * 100));
+        const labelCls = xmas ? "text-[#F4F7FB]" : "text-[#141418]";
+        const borderInline = xmas ? " border: 1px solid rgba(244,247,251,0.16);" : "";
         return (
           '<div class="flex flex-col items-center">' +
-          '<div class="w-full h-36 rounded-[20px] bg-[#F5F4F0] p-1 flex flex-col justify-end overflow-hidden">' +
-          '<div class="w-full rounded-[16px] flex flex-col items-center justify-center px-1 text-center transition-all duration-300" style="height:' + pct + "%; background-color:" + item.bg + ';">' +
-          '<span class="text-[11px] font-extrabold text-[#141418] leading-tight truncate max-w-full">' + escapeHTML(item.label) + "</span>" +
-          '<span class="text-xs font-extrabold text-[#141418] tabular-nums mt-0.5">' + escapeHTML(item.sub) + "</span>" +
+          '<div class="w-full h-36 rounded-[20px] ' + trackClass + ' p-1 flex flex-col justify-end overflow-hidden">' +
+          '<div class="w-full rounded-[16px] flex flex-col items-center justify-center px-1 text-center transition-all duration-300" style="height:' + pct + "%; background-color:" + item.bg + ";" + borderInline + '">' +
+          '<span class="text-[11px] font-extrabold ' + labelCls + ' leading-tight truncate max-w-full">' + escapeHTML(item.label) + "</span>" +
+          '<span class="text-xs font-extrabold ' + labelCls + ' tabular-nums mt-0.5">' + escapeHTML(item.sub) + "</span>" +
           "</div>" +
           "</div>" +
           "</div>"
@@ -2240,6 +2835,9 @@
       const mainEl = document.getElementById("mainScreen");
       if (loginEl) loginEl.classList.remove("hidden");
       if (mainEl) mainEl.classList.add("hidden");
+      if (isChristmasEveTheme() && typeof scheduleChristmasSnowfall === "function") {
+        scheduleChristmasSnowfall();
+      }
     }
 
     function normalizeCustomCategoriesStore(raw) {
@@ -2700,8 +3298,12 @@
       if (mainEl) mainEl.classList.remove("hidden");
 
       safeRenderAllUI();
+      refreshChristmasHeroEmblem();
       updatePendingSyncBanner();
       syncAllSheets(false);
+      if (isChristmasEveTheme() && typeof scheduleChristmasSnowfall === "function") {
+        scheduleChristmasSnowfall();
+      }
     }
 
     function requestLogoutConfirm() {
@@ -3331,35 +3933,45 @@
       }
       if (!listEl) return;
 
+      const xmas = isChristmasEveTheme();
       let html = "";
       APP_THEMES.forEach(function (theme) {
         const isSelected = theme.id === selectedAdminThemeId;
         const isActive = theme.id === activeAppTheme;
         const cardStyle = isSelected
-          ? "bg-[#F4EBFF] border-2 border-[#141418] shadow-[0_3px_0_#141418]"
-          : "bg-[#F5F4F0] border border-[#141418]/15";
+          ? (xmas
+              ? "bg-[#16283B] border-2 border-[#F5C451] shadow-[0_3px_0_#04070C]"
+              : "bg-[#F4EBFF] border-2 border-[#141418] shadow-[0_3px_0_#141418]")
+          : (xmas
+              ? "bg-[#131C2A] border border-white/15"
+              : "bg-[#F5F4F0] border border-[#141418]/15");
+        const dotBorder = xmas ? "border-white/30" : "border-[#141418]";
         const dots = (theme.swatches || []).map(function (hex) {
-          return '<span class="w-3.5 h-3.5 rounded-full border border-[#141418]" style="background-color:' + hex + ';"></span>';
+          return '<span class="w-3.5 h-3.5 rounded-full border ' + dotBorder + '" style="background-color:' + hex + ';"></span>';
         }).join("");
         const badge = isActive
-          ? '<span class="px-2 py-0.5 rounded-full bg-[#BEF59E] border border-[#141418] text-[10px] font-extrabold text-[#141418] shrink-0">Aktif</span>'
+          ? (xmas
+              ? '<span class="px-2 py-0.5 rounded-full bg-[#122D25] border border-[#34D399]/60 text-[10px] font-extrabold text-[#34D399] shrink-0">Aktif</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-[#BEF59E] border border-[#141418] text-[10px] font-extrabold text-[#141418] shrink-0">Aktif</span>')
           : (isSelected
-              ? '<span class="px-2 py-0.5 rounded-full bg-[#FFE68A] border border-[#141418] text-[10px] font-extrabold text-[#141418] shrink-0">Dipilih</span>'
+              ? (xmas
+                  ? '<span class="px-2 py-0.5 rounded-full bg-[#2E2412] border border-[#F5C451]/70 text-[10px] font-extrabold text-[#F5C451] shrink-0">Dipilih</span>'
+                  : '<span class="px-2 py-0.5 rounded-full bg-[#FFE68A] border border-[#141418] text-[10px] font-extrabold text-[#141418] shrink-0">Dipilih</span>')
               : "");
 
         html +=
           '<button type="button" onclick="selectAdminThemeOption(\'' + escapeHTML(theme.id) + '\')" class="w-full p-3 rounded-2xl text-left transition cursor-pointer ' + cardStyle + '">' +
             '<div class="flex items-center justify-between gap-2">' +
-              '<span class="text-sm font-extrabold text-[#141418]">' + escapeHTML(theme.name) + "</span>" +
+              '<span class="text-sm font-extrabold ' + (xmas ? "text-[#F4F7FB]" : "text-[#141418]") + '">' + escapeHTML(theme.name) + "</span>" +
               badge +
             "</div>" +
-            '<p class="text-xs font-medium text-[#525260] mt-0.5">' + escapeHTML(theme.subtitle) + "</p>" +
+            '<p class="text-xs font-medium ' + (xmas ? "text-[#A7B8CC]" : "text-[#525260]") + ' mt-0.5">' + escapeHTML(theme.subtitle) + "</p>" +
             '<div class="flex items-center gap-1.5 mt-2">' + dots + "</div>" +
           "</button>";
       });
 
       html +=
-        '<div class="px-3 py-2 rounded-xl border border-dashed border-[#141418]/25 bg-white text-xs font-medium text-[#525260]">' +
+        '<div class="px-3 py-2 rounded-xl border border-dashed ' + (xmas ? "border-white/20 bg-[#0B111A] text-[#A7B8CC]" : "border-[#141418]/25 bg-white text-[#525260]") + ' text-xs font-medium">' +
           "Tema baru berikutnya akan otomatis tampil di daftar ini untuk di-apply ke semua user." +
         "</div>";
 
@@ -3859,6 +4471,7 @@
         if (topQuick.length > 4) topQuick.pop();
       }
 
+      const xmas = isChristmasEveTheme();
       topQuick.forEach(function (cat) {
         const meta = getTemaCatMeta(cat);
         const isActive = cat === previousValue;
@@ -3867,8 +4480,10 @@
         chip.className =
           "shrink-0 min-h-[38px] px-2.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1 cursor-pointer transition " +
           (isActive
-            ? "tactile-pill text-[#141418]"
-            : "bg-[#F5F4F0] text-[#525260] border border-[#141418]/10 hover:text-[#141418]");
+            ? ("tactile-pill " + (xmas ? "text-[#F4F7FB]" : "text-[#141418]"))
+            : (xmas
+                ? "bg-[#131C2A] text-[#A7B8CC] border border-white/15 hover:text-[#F4F7FB]"
+                : "bg-[#F5F4F0] text-[#525260] border border-[#141418]/10 hover:text-[#141418]"));
         if (isActive && chip.style) chip.style.backgroundColor = meta.bg;
         chip.innerHTML =
           '<span class="w-2 h-2 rounded-full shrink-0" style="background-color:' + meta.dot + ';" aria-hidden="true"></span>' +
@@ -3883,7 +4498,9 @@
       const moreBtn = document.createElement("button");
       moreBtn.type = "button";
       moreBtn.textContent = "+ Lain";
-      moreBtn.className = "shrink-0 min-h-[38px] px-2.5 rounded-full bg-white border border-dashed border-[#141418]/35 text-xs font-extrabold text-[#141418] hover:bg-[#F5F4F0] cursor-pointer";
+      moreBtn.className = xmas
+        ? "shrink-0 min-h-[38px] px-2.5 rounded-full bg-[#131C2A] border border-dashed border-white/30 text-xs font-extrabold text-[#F4F7FB] hover:bg-[#1B2738] cursor-pointer"
+        : "shrink-0 min-h-[38px] px-2.5 rounded-full bg-white border border-dashed border-[#141418]/35 text-xs font-extrabold text-[#141418] hover:bg-[#F5F4F0] cursor-pointer";
       moreBtn.onclick = openCategoryPickerSheet;
       chipsContainer.appendChild(moreBtn);
 
@@ -3921,13 +4538,14 @@
       const filtered = q ? sorted.filter(function (c) { return c.indexOf(q) !== -1; }) : sorted;
       const exactExists = q && sorted.indexOf(q) !== -1;
 
+      const xmas = isChristmasEveTheme();
       let html = "";
       if (q && !exactExists) {
         const safeQ = escapeHTML(q);
         html +=
-          '<button type="button" data-cat="' + safeQ + '" onclick="addCategoryFromPicker(this.dataset.cat)" class="col-span-2 min-h-[44px] px-4 rounded-2xl bg-[#141418] text-white text-xs font-extrabold text-left flex items-center justify-between cursor-pointer">' +
+          '<button type="button" data-cat="' + safeQ + '" onclick="addCategoryFromPicker(this.dataset.cat)" class="col-span-2 min-h-[44px] px-4 rounded-2xl ' + (xmas ? "bg-[#156B45] border border-[#F5C451]/45" : "bg-[#141418]") + ' text-white text-xs font-extrabold text-left flex items-center justify-between cursor-pointer">' +
           '<span>+ Buat kategori "' + safeQ + '"</span>' +
-          '<span class="text-[#FFE68A]">Enter</span>' +
+          '<span class="text-[#F5C451]">Enter</span>' +
           "</button>";
       }
 
@@ -3936,12 +4554,15 @@
           const active = c === currentVal;
           const safeC = escapeHTML(c);
           const meta = getTemaCatMeta(c);
+          const tileCls = active ? "tactile-pill" : (xmas ? "border border-white/15 hover:scale-[1.01]" : "border border-[#141418]/12 hover:scale-[1.01]");
+          const iconBoxCls = xmas ? "bg-[#0B111A]/65 border border-white/15" : "bg-white/85";
+          const labelCls = xmas ? "text-[#F4F7FB]" : "text-[#141418]";
           return (
             '<button type="button" data-cat="' + safeC + '" onclick="selectCategoryFromPicker(this.dataset.cat)" class="p-3 rounded-2xl flex items-center gap-2.5 text-left cursor-pointer transition ' +
-            (active ? "tactile-pill" : "border border-[#141418]/12 hover:scale-[1.01]") +
+            tileCls +
             '" style="background-color:' + meta.bg + ';">' +
-            '<span class="w-8 h-8 rounded-xl bg-white/85 flex items-center justify-center shrink-0">' + getTemaCatIconSvg(meta.icon) + "</span>" +
-            '<span class="text-xs font-extrabold text-[#141418] truncate">' + safeC + "</span>" +
+            '<span class="w-8 h-8 rounded-xl ' + iconBoxCls + ' flex items-center justify-center shrink-0">' + getTemaCatIconSvg(meta.icon) + "</span>" +
+            '<span class="text-xs font-extrabold ' + labelCls + ' truncate">' + safeC + "</span>" +
             "</button>"
           );
         })
@@ -4755,10 +5376,17 @@
       const bView = document.getElementById("pulse-view-budget");
       const gView = document.getElementById("pulse-view-goals");
       const topCta = document.getElementById("btn-budget-header-cta");
+      const xmas = isChristmasEveTheme();
+      const activeCls = xmas
+        ? "min-h-[42px] rounded-full bg-[#156B45] text-white border-[1.5px] border-[#F5C451]/60 tactile-pill font-extrabold cursor-pointer"
+        : "min-h-[42px] rounded-full bg-[#DFB7FF] text-[#141418] tactile-pill font-extrabold cursor-pointer";
+      const idleCls = xmas
+        ? "min-h-[42px] rounded-full text-[#A7B8CC] font-bold hover:text-[#F4F7FB] transition cursor-pointer"
+        : "min-h-[42px] rounded-full text-[#525260] font-bold hover:text-[#141418] transition cursor-pointer";
 
       if (subTab === "budget") {
-        if (bBtn) bBtn.className = "min-h-[42px] rounded-full bg-[#DFB7FF] text-[#141418] tactile-pill font-extrabold cursor-pointer";
-        if (gBtn) gBtn.className = "min-h-[42px] rounded-full text-[#525260] font-bold hover:text-[#141418] transition cursor-pointer";
+        if (bBtn) bBtn.className = activeCls;
+        if (gBtn) gBtn.className = idleCls;
         if (bView) bView.classList.remove("hidden");
         if (gView) gView.classList.add("hidden");
         if (topCta) {
@@ -4766,8 +5394,8 @@
           topCta.onclick = function () { toggleBudgetForm(); };
         }
       } else {
-        if (gBtn) gBtn.className = "min-h-[42px] rounded-full bg-[#DFB7FF] text-[#141418] tactile-pill font-extrabold cursor-pointer";
-        if (bBtn) bBtn.className = "min-h-[42px] rounded-full text-[#525260] font-bold hover:text-[#141418] transition cursor-pointer";
+        if (gBtn) gBtn.className = activeCls;
+        if (bBtn) bBtn.className = idleCls;
         if (gView) gView.classList.remove("hidden");
         if (bView) bView.classList.add("hidden");
         if (topCta) {
@@ -5008,21 +5636,22 @@
       const streakEl = document.getElementById("header-streak");
       if (streakEl) streakEl.textContent = streak + "d streak";
 
+      const xmas = isChristmasEveTheme();
       const miniSafe = document.getElementById("mini-safe-spend");
       const miniStatus = document.getElementById("mini-pace-status");
       if (miniSafe && miniStatus) {
         if (pulse.totalLimit > 0) {
           miniSafe.textContent = "Aman " + formatCompactRp(pulse.safePerDay) + "/hr";
           if (pulse.status === "over") {
-            miniStatus.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#FFC4E3]" aria-hidden="true"></span><span class="text-[#FFC4E3]">Over Budget • Sisa ' + pulse.daysRemaining + " hari</span>";
+            miniStatus.innerHTML = '<span class="w-2 h-2 rounded-full ' + (xmas ? "bg-[#FB7185]" : "bg-[#FFC4E3]") + '" aria-hidden="true"></span><span class="' + (xmas ? "text-[#FB7185]" : "text-[#FFC4E3]") + '">Over Budget • Sisa ' + pulse.daysRemaining + " hari</span>";
           } else if (pulse.status === "fast") {
-            miniStatus.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#FFE68A]" aria-hidden="true"></span><span class="text-[#FFE68A]">Agak Cepat • Sisa ' + pulse.daysRemaining + " hari</span>";
+            miniStatus.innerHTML = '<span class="w-2 h-2 rounded-full ' + (xmas ? "bg-[#F5C451]" : "bg-[#FFE68A]") + '" aria-hidden="true"></span><span class="' + (xmas ? "text-[#F5C451]" : "text-[#FFE68A]") + '">Agak Cepat • Sisa ' + pulse.daysRemaining + " hari</span>";
           } else {
-            miniStatus.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#BEF59E]" aria-hidden="true"></span><span class="text-[#BEF59E]">Pace Aman • Sisa ' + pulse.daysRemaining + " hari</span>";
+            miniStatus.innerHTML = '<span class="w-2 h-2 rounded-full ' + (xmas ? "bg-[#34D399]" : "bg-[#BEF59E]") + '" aria-hidden="true"></span><span class="' + (xmas ? "text-[#F5C451]" : "text-[#BEF59E]") + '">Pace Aman • Sisa ' + pulse.daysRemaining + " hari</span>";
           }
         } else {
           miniSafe.textContent = "Atur Budget →";
-          miniStatus.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#FFE68A]" aria-hidden="true"></span><span class="text-[#F3E8FF]">Ketuk untuk buat amplop budget</span>';
+          miniStatus.innerHTML = '<span class="w-2 h-2 rounded-full ' + (xmas ? "bg-[#F5C451]" : "bg-[#FFE68A]") + '" aria-hidden="true"></span><span class="' + (xmas ? "text-[#D5E2F0]" : "text-[#F3E8FF]") + '">Ketuk untuk buat amplop budget</span>';
         }
       }
 
@@ -5045,30 +5674,38 @@
         if (heroSubEl) {
           heroSubEl.innerHTML =
             pulse.remaining >= 0
-              ? 'Sisa <strong class="text-[#141418]">' + formatRupiah(pulse.remaining) + "</strong> untuk " + pulse.daysRemaining + " hari (Limit " + formatCompactRp(pulse.totalLimit) + ")"
-              : 'Melewati total limit bulanan sebesar <strong class="text-[#B91C68]">' + formatRupiah(Math.abs(pulse.remaining)) + "</strong>";
+              ? 'Sisa <strong class="' + (xmas ? "text-[#F4F7FB]" : "text-[#141418]") + '">' + formatRupiah(pulse.remaining) + "</strong> untuk " + pulse.daysRemaining + " hari (Limit " + formatCompactRp(pulse.totalLimit) + ")"
+              : 'Melewati total limit bulanan sebesar <strong class="' + (xmas ? "text-[#FB7185]" : "text-[#B91C68]") + '">' + formatRupiah(Math.abs(pulse.remaining)) + "</strong>";
         }
         if (paceCap) {
           paceCap.textContent = "Hari ke-" + pulse.currentDay + " (" + pulse.monthPacePct + "%) • Terpakai " + pulse.spentPct + "%";
         }
         if (pacePill) {
           if (pulse.status === "over") {
-            pacePill.className = "px-3 py-1 rounded-full bg-[#FFC4E3] text-xs font-extrabold inline-flex items-center gap-1.5 text-[#141418] shrink-0";
-            pacePill.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#D92680]" aria-hidden="true"></span><span>Over Budget</span>';
+            pacePill.className = xmas
+              ? "px-3 py-1 rounded-full bg-[#32161E] border border-[#FB7185]/40 text-xs font-extrabold inline-flex items-center gap-1.5 text-[#FB7185] shrink-0"
+              : "px-3 py-1 rounded-full bg-[#FFC4E3] text-xs font-extrabold inline-flex items-center gap-1.5 text-[#141418] shrink-0";
+            pacePill.innerHTML = '<span class="w-2 h-2 rounded-full ' + (xmas ? "bg-[#FB7185]" : "bg-[#D92680]") + '" aria-hidden="true"></span><span>Over Budget</span>';
           } else if (pulse.status === "fast") {
-            pacePill.className = "px-3 py-1 rounded-full bg-[#FFE68A] text-xs font-extrabold inline-flex items-center gap-1.5 text-[#141418] shrink-0";
-            pacePill.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#C98600]" aria-hidden="true"></span><span>Agak Cepat</span>';
+            pacePill.className = xmas
+              ? "px-3 py-1 rounded-full bg-[#2E2412] border border-[#F5C451]/45 text-xs font-extrabold inline-flex items-center gap-1.5 text-[#F5C451] shrink-0"
+              : "px-3 py-1 rounded-full bg-[#FFE68A] text-xs font-extrabold inline-flex items-center gap-1.5 text-[#141418] shrink-0";
+            pacePill.innerHTML = '<span class="w-2 h-2 rounded-full ' + (xmas ? "bg-[#F5C451]" : "bg-[#C98600]") + '" aria-hidden="true"></span><span>Agak Cepat</span>';
           } else {
-            pacePill.className = "px-3 py-1 rounded-full bg-[#BEF59E] text-xs font-extrabold inline-flex items-center gap-1.5 text-[#141418] shrink-0";
-            pacePill.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#15803D]" aria-hidden="true"></span><span>On Track</span>';
+            pacePill.className = xmas
+              ? "px-3 py-1 rounded-full bg-[#122D25] border border-[#34D399]/40 text-xs font-extrabold inline-flex items-center gap-1.5 text-[#34D399] shrink-0"
+              : "px-3 py-1 rounded-full bg-[#BEF59E] text-xs font-extrabold inline-flex items-center gap-1.5 text-[#141418] shrink-0";
+            pacePill.innerHTML = '<span class="w-2 h-2 rounded-full ' + (xmas ? "bg-[#34D399]" : "bg-[#15803D]") + '" aria-hidden="true"></span><span>On Track</span>';
           }
         }
       } else {
         if (heroSubEl) heroSubEl.textContent = "Tambahkan amplop budget (mis. FOOD, LIFE) agar muncul batas aman harian.";
         if (paceCap) paceCap.textContent = "Hari ke-" + pulse.currentDay + " dari " + pulse.daysInMonth;
         if (pacePill) {
-          pacePill.className = "px-3 py-1 rounded-full bg-[#F5F4F0] text-xs font-extrabold inline-flex items-center gap-1.5 text-[#525260] shrink-0";
-          pacePill.innerHTML = '<span class="w-2 h-2 rounded-full bg-[#525260]" aria-hidden="true"></span><span>Belum diatur</span>';
+          pacePill.className = xmas
+            ? "px-3 py-1 rounded-full bg-[#131C2A] border border-white/15 text-xs font-extrabold inline-flex items-center gap-1.5 text-[#A7B8CC] shrink-0"
+            : "px-3 py-1 rounded-full bg-[#F5F4F0] text-xs font-extrabold inline-flex items-center gap-1.5 text-[#525260] shrink-0";
+          pacePill.innerHTML = '<span class="w-2 h-2 rounded-full ' + (xmas ? "bg-[#8EA1B8]" : "bg-[#525260]") + '" aria-hidden="true"></span><span>Belum diatur</span>';
         }
       }
 
@@ -5081,22 +5718,24 @@
         for (let d = 1; d <= pulse.daysInMonth; d++) {
           const isToday = d === pulse.currentDay;
           const isBurned = d <= burnedTicks;
-          let color = "#E6E4DD";
-          if (isBurned && d > pulse.currentDay) color = pulse.spentPct >= 100 ? "#F04FA3" : "#FFE68A";
-          else if (isBurned) color = "#6D38D6";
+          let color = xmas ? "#1E2B3E" : "#E6E4DD";
+          if (isBurned && d > pulse.currentDay) color = pulse.spentPct >= 100 ? (xmas ? "#C92A3E" : "#F04FA3") : (xmas ? "#F5C451" : "#FFE68A");
+          else if (isBurned) color = xmas ? "#156B45" : "#6D38D6";
           const h = isToday ? "20px" : "11px";
           htmlTicks += '<div class="rounded-full" style="height:' + h + "; background:" + color + ';"></div>';
         }
         ticksEl.innerHTML = htmlTicks;
       }
 
-      // Envelopes List (Image 1 Stacked Pastel Folder Cards)
+      // Envelopes List (Stacked Folder Cards)
       const envEl = document.getElementById("budget-envelopes-list");
-      const envPalette = ["#FFC4E3", "#FFE68A", "#AEE7FF", "#BEF59E", "#DFB7FF"];
+      const envPalette = xmas
+        ? ["#32161E", "#122D25", "#122638", "#2E2412", "#241B38"]
+        : ["#FFC4E3", "#FFE68A", "#AEE7FF", "#BEF59E", "#DFB7FF"];
       if (envEl) {
         if (pulse.items.length === 0) {
           envEl.innerHTML =
-            '<div class="py-6 text-center text-xs font-semibold text-[#525260]">Belum ada amplop budget. Ketuk <strong>+ Atur Budget</strong> di atas untuk memulai.</div>';
+            '<div class="py-6 text-center text-xs font-semibold ' + (xmas ? "text-[#A7B8CC]" : "text-[#525260]") + '">Belum ada amplop budget. Ketuk <strong>+ Atur Budget</strong> di atas untuk memulai.</div>';
         } else {
           envEl.innerHTML = pulse.items
             .map(function (b, idx) {
@@ -5106,32 +5745,41 @@
               const remText = b.remaining >= 0 ? "Sisa " + formatRupiah(b.remaining) : "Over " + formatRupiah(Math.abs(b.remaining));
               const safeCat = escapeHTML(b.kategori);
               const isExpanded = expandedBudgetCat === b.kategori;
+              const iconWrap = xmas ? "bg-[#0B111A]/65 border border-white/15" : "bg-white/85";
+              const titleCls = xmas ? "text-[#F4F7FB]" : "text-[#141418]";
+              const subCls = xmas ? "text-[#CBD7E6]" : "text-[#141418]/75";
+              const pctPillCls = xmas
+                ? ("bg-[#0B111A] border border-white/20 " + (b.isOver ? "text-[#FB7185]" : "text-[#F4F7FB]"))
+                : ("bg-white " + (b.isOver ? "text-[#B91C68]" : "text-[#141418]"));
+              const barTrackCls = xmas ? "bg-[#0B111A]/70" : "bg-white/75";
+              const barFillCls = xmas ? (b.isOver ? "bg-[#FB7185]" : "bg-[#34D399]") : "bg-[#141418]";
+              const remCls = xmas ? (b.isOver ? "text-[#FB7185]" : "text-[#F4F7FB]") : (b.isOver ? "text-[#B91C68]" : "text-[#141418]");
               return (
                 '<div class="folder-card p-4 pb-5" style="background-color:' + bg + ';">' +
                 '<button type="button" data-cat="' + safeCat + '" aria-expanded="' + (isExpanded ? "true" : "false") + '" onclick="toggleExpandBudgetCat(this.dataset.cat)" class="w-full min-h-[48px] text-left space-y-2.5 cursor-pointer">' +
                 '<div class="flex items-center justify-between gap-2">' +
                 '<div class="flex items-center gap-2.5 min-w-0">' +
-                '<span class="w-9 h-9 rounded-xl bg-white/85 flex items-center justify-center shrink-0">' + getTemaCatIconSvg(meta.icon) + "</span>" +
+                '<span class="w-9 h-9 rounded-xl ' + iconWrap + ' flex items-center justify-center shrink-0">' + getTemaCatIconSvg(meta.icon) + "</span>" +
                 '<div class="min-w-0">' +
-                '<p class="text-sm font-extrabold text-[#141418] inline-flex items-center gap-1.5">' + safeCat + '<span class="text-xs opacity-70" aria-hidden="true">' + (isExpanded ? "▾" : "▸") + "</span></p>" +
-                '<p class="text-xs font-bold text-[#141418]/75 tabular-nums truncate">' + formatRupiah(b.spent) + " / " + formatCompactRp(b.limit) + "</p>" +
+                '<p class="text-sm font-extrabold ' + titleCls + ' inline-flex items-center gap-1.5">' + safeCat + '<span class="text-xs opacity-70" aria-hidden="true">' + (isExpanded ? "▾" : "▸") + "</span></p>" +
+                '<p class="text-xs font-bold ' + subCls + ' tabular-nums truncate">' + formatRupiah(b.spent) + " / " + formatCompactRp(b.limit) + "</p>" +
                 "</div>" +
                 "</div>" +
-                '<span class="px-2.5 py-1 rounded-full bg-white text-xs font-extrabold tabular-nums shrink-0 ' + (b.isOver ? "text-[#B91C68]" : "text-[#141418]") + '">' + b.pct + "%</span>" +
+                '<span class="px-2.5 py-1 rounded-full text-xs font-extrabold tabular-nums shrink-0 ' + pctPillCls + '">' + b.pct + "%</span>" +
                 "</div>" +
-                '<div class="h-2.5 rounded-full bg-white/75 overflow-hidden">' +
-                '<div class="h-full rounded-full bg-[#141418] transition-all" style="width:' + barW + '%;"></div>' +
+                '<div class="h-2.5 rounded-full ' + barTrackCls + ' overflow-hidden">' +
+                '<div class="h-full rounded-full ' + barFillCls + ' transition-all" style="width:' + barW + '%;"></div>' +
                 "</div>" +
-                '<p class="text-xs font-extrabold tabular-nums ' + (b.isOver ? "text-[#B91C68]" : "text-[#141418]") + '">' + remText + "</p>" +
+                '<p class="text-xs font-extrabold tabular-nums ' + remCls + '">' + remText + "</p>" +
                 "</button>" +
                 (isExpanded
-                  ? '<div class="mt-3 pt-3 border-t border-[#141418]/12 flex items-center justify-between gap-1.5 flex-wrap">' +
+                  ? '<div class="mt-3 pt-3 border-t ' + (xmas ? "border-white/15" : "border-[#141418]/12") + ' flex items-center justify-between gap-1.5 flex-wrap">' +
                     '<div class="flex items-center gap-1.5">' +
-                    '<button type="button" data-cat="' + safeCat + '" onclick="adjustBudgetEnvelope(this.dataset.cat, -250000)" class="min-h-[40px] px-3 rounded-full bg-white text-xs font-extrabold text-[#141418] cursor-pointer">-250rb</button>' +
-                    '<button type="button" data-cat="' + safeCat + '" onclick="adjustBudgetEnvelope(this.dataset.cat, 250000)" class="min-h-[40px] px-3 rounded-full bg-[#141418] text-white text-xs font-extrabold cursor-pointer">+250rb</button>' +
-                    '<button type="button" data-cat="' + safeCat + '" data-limit="' + b.limit + '" onclick="toggleBudgetForm(true, this.dataset.cat, Number(this.dataset.limit))" class="min-h-[40px] px-3 rounded-full bg-white text-xs font-extrabold text-[#141418] cursor-pointer">Edit</button>' +
+                    '<button type="button" data-cat="' + safeCat + '" onclick="adjustBudgetEnvelope(this.dataset.cat, -250000)" class="min-h-[40px] px-3 rounded-full ' + (xmas ? "bg-[#0B111A] border border-white/20 text-[#F4F7FB]" : "bg-white text-[#141418]") + ' text-xs font-extrabold cursor-pointer">-250rb</button>' +
+                    '<button type="button" data-cat="' + safeCat + '" onclick="adjustBudgetEnvelope(this.dataset.cat, 250000)" class="min-h-[40px] px-3 rounded-full ' + (xmas ? "bg-[#156B45] border border-[#F5C451]/45 text-white" : "bg-[#141418] text-white") + ' text-xs font-extrabold cursor-pointer">+250rb</button>' +
+                    '<button type="button" data-cat="' + safeCat + '" data-limit="' + b.limit + '" onclick="toggleBudgetForm(true, this.dataset.cat, Number(this.dataset.limit))" class="min-h-[40px] px-3 rounded-full ' + (xmas ? "bg-[#0B111A] border border-white/20 text-[#F4F7FB]" : "bg-white text-[#141418]") + ' text-xs font-extrabold cursor-pointer">Edit</button>' +
                     "</div>" +
-                    '<button type="button" data-cat="' + safeCat + '" onclick="requestDeleteBudgetEnvelope(this.dataset.cat)" class="min-h-[40px] px-3 rounded-full bg-[#141418]/10 text-[#141418] text-xs font-extrabold cursor-pointer">Hapus</button>' +
+                    '<button type="button" data-cat="' + safeCat + '" onclick="requestDeleteBudgetEnvelope(this.dataset.cat)" class="min-h-[40px] px-3 rounded-full ' + (xmas ? "bg-[#32161E] border border-[#FB7185]/45 text-[#FB7185]" : "bg-[#141418]/10 text-[#141418]") + ' text-xs font-extrabold cursor-pointer">Hapus</button>' +
                     "</div>"
                   : "") +
                 "</div>"
@@ -5195,13 +5843,15 @@
       }
 
       const gContainer = document.getElementById("goals-list-container");
-      const goalColors = ["#DFB7FF", "#FFC4E3", "#AEE7FF", "#BEF59E", "#FFE68A"];
+      const goalColors = xmas
+        ? ["#241B38", "#32161E", "#122638", "#122D25", "#2E2412"]
+        : ["#DFB7FF", "#FFC4E3", "#AEE7FF", "#BEF59E", "#FFE68A"];
       if (gContainer) {
         if (goalsSum.items.length === 0) {
           gContainer.innerHTML =
-            '<div class="p-6 rounded-[26px] bg-[#F5F4F0] text-center space-y-1.5">' +
-            '<p class="text-sm font-extrabold text-[#141418]">Belum ada target bersama</p>' +
-            '<p class="text-xs font-semibold text-[#525260]">Contoh: Dana Darurat 6&times; pengeluaran, Liburan, atau DP Rumah.</p>' +
+            '<div class="p-6 rounded-[26px] ' + (xmas ? "bg-[#131C2A] border border-white/12" : "bg-[#F5F4F0]") + ' text-center space-y-1.5">' +
+            '<p class="text-sm font-extrabold ' + (xmas ? "text-[#F4F7FB]" : "text-[#141418]") + '">Belum ada target bersama</p>' +
+            '<p class="text-xs font-semibold ' + (xmas ? "text-[#A7B8CC]" : "text-[#525260]") + '">Contoh: Dana Darurat 6&times; pengeluaran, Liburan, atau DP Rumah.</p>' +
             "</div>";
         } else {
           gContainer.innerHTML = goalsSum.items
@@ -5212,33 +5862,45 @@
               const subLine =
                 (g.remaining === 0 ? "Target tercapai!" : "Kurang " + formatRupiah(g.remaining)) +
                 (g.targetDate ? " • " + escapeHTML(formatDisplayDate(g.targetDate)) : "");
+              const cardBorder = xmas ? "border border-white/15" : "border-2 border-white";
+              const titleCls = xmas ? "text-[#F4F7FB]" : "text-[#141418]";
+              const subCls = xmas ? "text-[#CBD7E6]" : "text-[#141418]/75";
+              const pillCls = xmas ? "bg-[#0B111A] border border-white/20 text-[#F5C451]" : "bg-white text-[#141418]";
+              const actionBtnCls = xmas ? "bg-[#0B111A]/80 text-[#F4F7FB] hover:bg-[#1B2738] border border-white/15" : "bg-white/75 text-[#141418] hover:bg-white";
+              const barTrack = xmas ? "bg-[#0B111A]/75" : "bg-white/80";
+              const barFill = xmas ? "bg-[#F5C451]" : "bg-[#141418]";
+              const kBadge = xmas ? "bg-[#122638] border-2 border-[#0B111A] text-[#67C3F3]" : "bg-[#AEE7FF] border-2 border-white text-[#141418]";
+              const vBadge = xmas ? "bg-[#32161E] border-2 border-[#0B111A] text-[#FB7185]" : "bg-[#FFC4E3] border-2 border-white text-[#141418]";
+              const topupCls = xmas
+                ? "min-h-[40px] rounded-full bg-[#0B111A] tactile-pill text-xs font-extrabold text-[#F4F7FB] hover:bg-[#1B2738] disabled:opacity-40 cursor-pointer"
+                : "min-h-[40px] rounded-full bg-white tactile-pill text-xs font-extrabold text-[#141418] hover:bg-[#FFE68A] disabled:opacity-40 cursor-pointer";
               return (
-                '<div class="p-4 rounded-[26px] border-2 border-white shadow-sm space-y-3" style="background-color:' + bg + ';">' +
+                '<div class="p-4 rounded-[26px] ' + cardBorder + ' shadow-sm space-y-3" style="background-color:' + bg + ';">' +
                 '<div class="flex items-start justify-between gap-2">' +
                 '<div class="min-w-0">' +
-                '<h3 class="text-base font-extrabold text-[#141418] truncate">' + safeName + "</h3>" +
-                '<p class="text-xs font-bold text-[#141418]/75 mt-0.5 truncate">' + subLine + "</p>" +
+                '<h3 class="text-base font-extrabold ' + titleCls + ' truncate">' + safeName + "</h3>" +
+                '<p class="text-xs font-bold ' + subCls + ' mt-0.5 truncate">' + subLine + "</p>" +
                 "</div>" +
                 '<div class="flex items-center gap-1 shrink-0">' +
-                '<span class="px-2.5 py-1 rounded-full bg-white text-xs font-extrabold tabular-nums text-[#141418]">' + g.pct + "%</span>" +
-                '<button type="button" data-goal-id="' + safeId + '" onclick="editSharedGoal(this.dataset.goalId)" aria-label="Edit target ' + safeName + '" class="min-w-[40px] min-h-[40px] rounded-full bg-white/75 text-xs font-extrabold text-[#141418] hover:bg-white flex items-center justify-center cursor-pointer">Edit</button>' +
-                '<button type="button" data-goal-id="' + safeId + '" onclick="requestDeleteSharedGoal(this.dataset.goalId)" aria-label="Hapus target ' + safeName + '" class="min-w-[40px] min-h-[40px] rounded-full bg-white/75 text-base font-extrabold text-[#141418] hover:bg-white flex items-center justify-center cursor-pointer">&times;</button>' +
+                '<span class="px-2.5 py-1 rounded-full ' + pillCls + ' text-xs font-extrabold tabular-nums">' + g.pct + "%</span>" +
+                '<button type="button" data-goal-id="' + safeId + '" onclick="editSharedGoal(this.dataset.goalId)" aria-label="Edit target ' + safeName + '" class="min-w-[40px] min-h-[40px] rounded-full ' + actionBtnCls + ' text-xs font-extrabold flex items-center justify-center cursor-pointer">Edit</button>' +
+                '<button type="button" data-goal-id="' + safeId + '" onclick="requestDeleteSharedGoal(this.dataset.goalId)" aria-label="Hapus target ' + safeName + '" class="min-w-[40px] min-h-[40px] rounded-full ' + actionBtnCls + ' text-base font-extrabold flex items-center justify-center cursor-pointer">&times;</button>' +
                 "</div>" +
                 "</div>" +
-                '<div class="h-3 rounded-full bg-white/80 overflow-hidden">' +
-                '<div class="h-full rounded-full bg-[#141418] transition-all duration-300" style="width:' + g.pct + '%;"></div>' +
+                '<div class="h-3 rounded-full ' + barTrack + ' overflow-hidden">' +
+                '<div class="h-full rounded-full ' + barFill + ' transition-all duration-300" style="width:' + g.pct + '%;"></div>' +
                 "</div>" +
                 '<div class="flex items-center justify-between gap-2 text-xs tabular-nums">' +
                 '<div class="flex items-center -space-x-2">' +
-                '<span class="w-6 h-6 rounded-full bg-[#AEE7FF] border-2 border-white text-[10px] font-extrabold text-[#141418] flex items-center justify-center">K</span>' +
-                '<span class="w-6 h-6 rounded-full bg-[#FFC4E3] border-2 border-white text-[10px] font-extrabold text-[#141418] flex items-center justify-center">V</span>' +
-                '<span class="pl-3 font-extrabold text-[#141418]">' + formatRupiah(g.terkumpul) + "</span>" +
+                '<span class="w-6 h-6 rounded-full ' + kBadge + ' text-[10px] font-extrabold flex items-center justify-center">K</span>' +
+                '<span class="w-6 h-6 rounded-full ' + vBadge + ' text-[10px] font-extrabold flex items-center justify-center">V</span>' +
+                '<span class="pl-3 font-extrabold ' + titleCls + '">' + formatRupiah(g.terkumpul) + "</span>" +
                 "</div>" +
-                '<span class="font-bold text-[#141418]/75">dari ' + formatCompactRp(g.target) + "</span>" +
+                '<span class="font-bold ' + subCls + '">dari ' + formatCompactRp(g.target) + "</span>" +
                 "</div>" +
                 '<div class="grid grid-cols-2 gap-2">' +
-                '<button type="button" data-goal-id="' + safeId + '" onclick="topUpSharedGoal(this.dataset.goalId, 500000)" ' + (g.remaining === 0 ? "disabled" : "") + ' class="min-h-[40px] rounded-full bg-white tactile-pill text-xs font-extrabold text-[#141418] hover:bg-[#FFE68A] disabled:opacity-40 cursor-pointer">+ Rp 500rb</button>' +
-                '<button type="button" data-goal-id="' + safeId + '" onclick="topUpSharedGoal(this.dataset.goalId, 1000000)" ' + (g.remaining === 0 ? "disabled" : "") + ' class="min-h-[40px] rounded-full bg-white tactile-pill text-xs font-extrabold text-[#141418] hover:bg-[#FFE68A] disabled:opacity-40 cursor-pointer">+ Rp 1jt</button>' +
+                '<button type="button" data-goal-id="' + safeId + '" onclick="topUpSharedGoal(this.dataset.goalId, 500000)" ' + (g.remaining === 0 ? "disabled" : "") + ' class="' + topupCls + '">+ Rp 500rb</button>' +
+                '<button type="button" data-goal-id="' + safeId + '" onclick="topUpSharedGoal(this.dataset.goalId, 1000000)" ' + (g.remaining === 0 ? "disabled" : "") + ' class="' + topupCls + '">+ Rp 1jt</button>' +
                 "</div>" +
                 "</div>"
               );
@@ -5252,12 +5914,20 @@
     // 11. NAVIGASI TAB & RENDER RIWAYAT (DATE DESC SORT + TAP-TO-EDIT)
     // =========================================================================
     function switchTab(tabName) {
+      const xmas = isChristmasEveTheme();
+      const idleNavCls = xmas
+        ? "flex flex-col items-center justify-center gap-0.5 text-[#A7B8CC] hover:text-[#F4F7FB] font-bold text-[11px] min-h-[48px] rounded-full transition cursor-pointer"
+        : "flex flex-col items-center justify-center gap-0.5 text-[#525260] hover:text-[#141418] font-bold text-[11px] min-h-[48px] rounded-full transition cursor-pointer";
+      const activeNavCls = xmas
+        ? "flex flex-col items-center justify-center gap-0.5 text-white bg-[#156B45] border-[1.5px] border-[#F5C451]/60 shadow-[0_2px_0_#04070C] font-extrabold text-[11px] min-h-[48px] rounded-full transition cursor-pointer"
+        : "flex flex-col items-center justify-center gap-0.5 text-[#141418] bg-[#DFB7FF] font-extrabold text-[11px] min-h-[48px] rounded-full transition cursor-pointer";
+
       ["input", "pulse", "dashboard", "history"].forEach(function (t) {
         const sec = document.getElementById("tab-" + t);
         if (sec) sec.classList.add("hidden");
         const navBtn = document.getElementById("nav-" + t);
         if (navBtn) {
-          navBtn.className = "flex flex-col items-center justify-center gap-0.5 text-[#525260] hover:text-[#141418] font-bold text-[11px] min-h-[48px] rounded-full transition cursor-pointer";
+          navBtn.className = idleNavCls;
           if (navBtn.removeAttribute) navBtn.removeAttribute("aria-current");
         }
       });
@@ -5266,7 +5936,7 @@
       if (activeSec) activeSec.classList.remove("hidden");
       const activeNav = document.getElementById("nav-" + tabName);
       if (activeNav) {
-        activeNav.className = "flex flex-col items-center justify-center gap-0.5 text-[#141418] bg-[#DFB7FF] font-extrabold text-[11px] min-h-[48px] rounded-full transition cursor-pointer";
+        activeNav.className = activeNavCls;
         if (activeNav.setAttribute) activeNav.setAttribute("aria-current", "page");
       }
 
@@ -5281,6 +5951,10 @@
       } else {
         renderRecentMiniList();
         renderPulseTab();
+      }
+
+      if (xmas && typeof scheduleChristmasSnowfall === "function") {
+        scheduleChristmasSnowfall();
       }
     }
 
@@ -5300,27 +5974,36 @@
     }
 
     function createSheet1ItemHTML(tx) {
+      const xmas = isChristmasEveTheme();
       const isIncome = tx.type === "Pemasukan";
-      const amountClass = isIncome ? "text-[#15803D]" : "text-[#141418]";
+      const amountClass = xmas
+        ? (isIncome ? "text-[#34D399]" : "text-[#F4F7FB]")
+        : (isIncome ? "text-[#15803D]" : "text-[#141418]");
       const sign = isIncome ? "+" : "-";
       const meta = getTemaCatMeta(tx.kategori);
       const safeUid = escapeHTML(tx._uid || "");
       const pendingBadge = tx._pendingSync
-        ? ' <span class="inline-block px-2 py-0.5 rounded-full bg-[#FFE68A] text-[#141418] text-[10px] font-extrabold">Menunggu Sync</span>'
+        ? ' <span class="inline-block px-2 py-0.5 rounded-full ' + (xmas ? "bg-[#2E2412] text-[#F5C451] border border-[#F5C451]/45" : "bg-[#FFE68A] text-[#141418]") + ' text-[10px] font-extrabold">Menunggu Sync</span>'
         : "";
+      const rowCls = xmas
+        ? "w-full text-left p-3.5 rounded-2xl bg-[#131C2A] hover:bg-[#1B2738] border border-white/12 transition flex items-center justify-between gap-3 cursor-pointer"
+        : "w-full text-left p-3.5 rounded-2xl bg-[#F5F4F0] hover:bg-[#ECEAE3] transition flex items-center justify-between gap-3 cursor-pointer";
+      const iconBorderCls = xmas ? "border border-white/15" : "border border-[#141418]/10";
+      const titleCls = xmas ? "text-[#F4F7FB]" : "text-[#141418]";
+      const subCls = xmas ? "text-[#A7B8CC]" : "text-[#525260]";
 
       return (
-        '<button type="button" data-uid="' + safeUid + '" onclick="openRecordEditor(\'tx\', this.dataset.uid)" class="w-full text-left p-3.5 rounded-2xl bg-[#F5F4F0] hover:bg-[#ECEAE3] transition flex items-center justify-between gap-3 cursor-pointer">' +
+        '<button type="button" data-uid="' + safeUid + '" onclick="openRecordEditor(\'tx\', this.dataset.uid)" class="' + rowCls + '">' +
         '<div class="flex items-center gap-3 min-w-0 flex-1">' +
-        '<span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border border-[#141418]/10" style="background-color:' + meta.bg + ';" aria-hidden="true">' +
+        '<span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ' + iconBorderCls + '" style="background-color:' + meta.bg + ';" aria-hidden="true">' +
         getTemaCatIconSvg(meta.icon) +
         "</span>" +
         '<div class="min-w-0 flex-1">' +
-        '<p class="text-sm font-extrabold text-[#141418] truncate">' +
+        '<p class="text-sm font-extrabold ' + titleCls + ' truncate">' +
         escapeHTML(tx.keterangan || "-") +
         pendingBadge +
         "</p>" +
-        '<p class="text-xs font-bold text-[#525260] mt-0.5 truncate">' +
+        '<p class="text-xs font-bold ' + subCls + ' mt-0.5 truncate">' +
         escapeHTML(tx.kategori || "OTHER") + " &bull; " + escapeHTML(formatDisplayDate(tx.date)) +
         (tx.user ? " &bull; " + escapeHTML(tx.user) : "") +
         "</p>" +
@@ -5330,49 +6013,59 @@
         '<span class="text-sm font-extrabold tabular-nums whitespace-nowrap ' + amountClass + '">' +
         sign + formatRupiah(tx.amount) +
         "</span>" +
-        '<span class="text-[#525260] text-xs font-bold" aria-hidden="true">&rsaquo;</span>' +
+        '<span class="' + subCls + ' text-xs font-bold" aria-hidden="true">&rsaquo;</span>' +
         "</div>" +
         "</button>"
       );
     }
 
     function createInvestItemHTML(inv) {
+      const xmas = isChristmasEveTheme();
       const formattedQty = formatQty(inv.lot);
       const lot = Number(inv.lot) || 0;
       const avg = Number(inv.avgPrice !== undefined ? inv.avgPrice : inv.avgBuy) || 0;
       const totalVal = Number(inv.amount) > 0 ? Number(inv.amount) : calculateInvestmentTotal(lot, avg);
       const unitLabel = getAssetUnitLabel(inv.saham);
-      const assetBg = isCryptoAsset(inv.saham) ? "#FFE68A" : "#AEE7FF";
+      const assetBg = xmas
+        ? (isCryptoAsset(inv.saham) ? "#2E2412" : "#122638")
+        : (isCryptoAsset(inv.saham) ? "#FFE68A" : "#AEE7FF");
       const safeUid = escapeHTML(inv._uid || "");
       const pendingBadge = inv._pendingSync
-        ? ' <span class="inline-block px-2 py-0.5 rounded-full bg-[#FFE68A] text-[#141418] text-[10px] font-extrabold">Menunggu Sync</span>'
+        ? ' <span class="inline-block px-2 py-0.5 rounded-full ' + (xmas ? "bg-[#2E2412] text-[#F5C451] border border-[#F5C451]/45" : "bg-[#FFE68A] text-[#141418]") + ' text-[10px] font-extrabold">Menunggu Sync</span>'
         : "";
+      const rowCls = xmas
+        ? "w-full text-left p-3.5 rounded-2xl bg-[#131C2A] hover:bg-[#1B2738] border border-white/12 transition flex items-center justify-between gap-3 cursor-pointer"
+        : "w-full text-left p-3.5 rounded-2xl bg-[#F5F4F0] hover:bg-[#ECEAE3] transition flex items-center justify-between gap-3 cursor-pointer";
+      const iconBorderCls = xmas ? "border border-white/15" : "border border-[#141418]/10";
+      const badgeCls = xmas ? "bg-[#156B45] text-white" : "bg-[#141418] text-white";
+      const titleCls = xmas ? "text-[#F4F7FB]" : "text-[#141418]";
+      const subCls = xmas ? "text-[#A7B8CC]" : "text-[#525260]";
 
       return (
-        '<button type="button" data-uid="' + safeUid + '" onclick="openRecordEditor(\'invest\', this.dataset.uid)" class="w-full text-left p-3.5 rounded-2xl bg-[#F5F4F0] hover:bg-[#ECEAE3] transition flex items-center justify-between gap-3 cursor-pointer">' +
+        '<button type="button" data-uid="' + safeUid + '" onclick="openRecordEditor(\'invest\', this.dataset.uid)" class="' + rowCls + '">' +
         '<div class="flex items-center gap-3 min-w-0 flex-1">' +
-        '<span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border border-[#141418]/10" style="background-color:' + assetBg + ';" aria-hidden="true">' +
+        '<span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ' + iconBorderCls + '" style="background-color:' + assetBg + ';" aria-hidden="true">' +
         getTemaCatIconSvg("trend") +
         "</span>" +
         '<div class="min-w-0 flex-1">' +
         '<div class="flex items-center gap-1.5 flex-wrap">' +
-        '<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#141418] text-white">' +
+        '<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ' + badgeCls + '">' +
         escapeHTML(inv.saham || "INVEST") +
         "</span>" +
-        '<span class="text-xs font-bold text-[#525260]">' + escapeHTML(formatDisplayDate(inv.date)) + "</span>" +
+        '<span class="text-xs font-bold ' + subCls + '">' + escapeHTML(formatDisplayDate(inv.date)) + "</span>" +
         pendingBadge +
         "</div>" +
-        '<p class="text-xs font-bold text-[#141418] truncate mt-1">' +
+        '<p class="text-xs font-bold ' + titleCls + ' truncate mt-1">' +
         formattedQty + " " + unitLabel + " @ " + formatRupiah(avg) +
         (inv.keterangan ? " • " + escapeHTML(inv.keterangan) : "") +
         "</p>" +
         "</div>" +
         "</div>" +
         '<div class="text-right shrink-0 flex items-center gap-1.5">' +
-        '<span class="text-sm font-extrabold tabular-nums whitespace-nowrap text-[#141418]">' +
+        '<span class="text-sm font-extrabold tabular-nums whitespace-nowrap ' + titleCls + '">' +
         formatRupiah(totalVal) +
         "</span>" +
-        '<span class="text-[#525260] text-xs font-bold" aria-hidden="true">&rsaquo;</span>' +
+        '<span class="' + subCls + ' text-xs font-bold" aria-hidden="true">&rsaquo;</span>' +
         "</div>" +
         "</button>"
       );
@@ -5412,12 +6105,20 @@
         return;
       }
 
-      const paletteCycle = [
-        { bg: "#FFC4E3", dot: "#D92680" },
-        { bg: "#FFE68A", dot: "#C98600" },
-        { bg: "#AEE7FF", dot: "#0D82B5" },
-        { bg: "#BEF59E", dot: "#15803D" }
-      ];
+      const xmas = isChristmasEveTheme();
+      const paletteCycle = xmas
+        ? [
+            { bg: "#32161E", dot: "#C92A3E" },
+            { bg: "#122D25", dot: "#156B45" },
+            { bg: "#122638", dot: "#0D82B5" },
+            { bg: "#2E2412", dot: "#B0760D" }
+          ]
+        : [
+            { bg: "#FFC4E3", dot: "#D92680" },
+            { bg: "#FFE68A", dot: "#C98600" },
+            { bg: "#AEE7FF", dot: "#0D82B5" },
+            { bg: "#BEF59E", dot: "#15803D" }
+          ];
 
       container.innerHTML = combined
         .map(function (entry, idx) {
@@ -5437,30 +6138,37 @@
           const userLabel = escapeHTML(item.user || "-");
           const pendingTag = item._pendingSync ? " • Sync" : "";
 
+          const iconWrap = xmas ? "bg-[#0B111A]/65 border border-white/15" : "bg-white/85 border border-[#141418]/10";
+          const titleCls = xmas ? "text-[#F4F7FB]" : "text-[#141418]";
+          const subCls = xmas ? "text-[#CBD7E6]" : "text-[#141418]/75";
+          const footBorder = xmas ? "border-white/15" : "border-[#141418]/12";
+          const footPillMain = xmas ? "bg-[#0B111A] border border-white/20 text-[#F4F7FB]" : "bg-white text-[#141418]";
+          const footPillMuted = xmas ? "bg-[#0B111A]/60 text-[#A7B8CC]" : "bg-[#141418]/10 text-[#141418]";
+
           return (
             '<button type="button" data-kind="' + (isInv ? "invest" : "tx") + '" data-uid="' + safeUid + '" onclick="openRecordEditor(this.dataset.kind, this.dataset.uid)" class="folder-card w-full text-left px-4 ' + (isLast ? "pt-4 pb-4" : "pt-3.5 pb-6") + ' cursor-pointer" style="background-color:' + pal.bg + ';">' +
             '<div class="flex items-center justify-between gap-3">' +
             '<div class="flex items-center gap-3 min-w-0">' +
-            '<span class="w-10 h-10 rounded-2xl bg-white/85 flex items-center justify-center shrink-0 border border-[#141418]/10">' + getTemaCatIconSvg(meta.icon) + "</span>" +
+            '<span class="w-10 h-10 rounded-2xl ' + iconWrap + ' flex items-center justify-center shrink-0">' + getTemaCatIconSvg(meta.icon) + "</span>" +
             '<div class="min-w-0">' +
-            '<p class="text-sm font-extrabold text-[#141418] truncate">' + escapeHTML(title) + "</p>" +
-            '<p class="text-xs font-bold text-[#141418]/75 truncate">' + escapeHTML(subCat) + " • " + dateLabel + pendingTag + "</p>" +
+            '<p class="text-sm font-extrabold ' + titleCls + ' truncate">' + escapeHTML(title) + "</p>" +
+            '<p class="text-xs font-bold ' + subCls + ' truncate">' + escapeHTML(subCat) + " • " + dateLabel + pendingTag + "</p>" +
             "</div>" +
             "</div>" +
             '<div class="flex items-center gap-2 shrink-0">' +
-            '<span class="text-sm font-extrabold text-[#141418] tabular-nums whitespace-nowrap">' + sign + formatCompactRp(amtVal) + "</span>" +
+            '<span class="text-sm font-extrabold ' + titleCls + ' tabular-nums whitespace-nowrap">' + sign + formatCompactRp(amtVal) + "</span>" +
             '<span class="w-6 h-6 rounded-full flex items-center justify-center text-white shrink-0" style="background-color:' + pal.dot + ';" aria-hidden="true">' +
             '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' +
             "</span>" +
             "</div>" +
             "</div>" +
             (isLast
-              ? '<div class="mt-3 pt-2.5 border-t border-[#141418]/12 flex items-center justify-between gap-2">' +
+              ? '<div class="mt-3 pt-2.5 border-t ' + footBorder + ' flex items-center justify-between gap-2">' +
                 '<div class="flex items-center gap-1.5">' +
-                '<span class="px-2.5 py-1 rounded-full bg-white text-[11px] font-extrabold text-[#141418]">' + dateLabel + "</span>" +
-                '<span class="px-2.5 py-1 rounded-full bg-[#141418]/10 text-[11px] font-extrabold text-[#141418]">Ketuk untuk edit</span>' +
+                '<span class="px-2.5 py-1 rounded-full ' + footPillMain + ' text-[11px] font-extrabold">' + dateLabel + "</span>" +
+                '<span class="px-2.5 py-1 rounded-full ' + footPillMuted + ' text-[11px] font-extrabold">Ketuk untuk edit</span>' +
                 "</div>" +
-                '<span class="px-2.5 py-1 rounded-full bg-white text-[11px] font-extrabold text-[#141418]">' + userLabel + "</span>" +
+                '<span class="px-2.5 py-1 rounded-full ' + footPillMain + ' text-[11px] font-extrabold">' + userLabel + "</span>" +
                 "</div>"
               : "") +
             "</button>"
@@ -5471,14 +6179,21 @@
 
     function switchHistorySubTab(subTab) {
       historySubTab = subTab;
+      const xmas = isChristmasEveTheme();
       const btn1 = document.getElementById("hist-subtab-sheet1");
       const btn2 = document.getElementById("hist-subtab-invest");
+      const activeCls = xmas
+        ? "min-h-[42px] px-3 rounded-full text-xs font-extrabold bg-[#156B45] text-white border-[1.5px] border-[#F5C451]/60 tactile-pill cursor-pointer"
+        : "min-h-[42px] px-3 rounded-full text-xs font-extrabold bg-[#DFB7FF] text-[#141418] tactile-pill cursor-pointer";
+      const idleCls = xmas
+        ? "min-h-[42px] px-3 rounded-full text-xs font-bold text-[#A7B8CC] hover:text-[#F4F7FB] transition cursor-pointer"
+        : "min-h-[42px] px-3 rounded-full text-xs font-bold text-[#525260] hover:text-[#141418] transition cursor-pointer";
       if (subTab === "sheet1") {
-        if (btn1) btn1.className = "min-h-[42px] px-3 rounded-full text-xs font-extrabold bg-[#DFB7FF] text-[#141418] tactile-pill cursor-pointer";
-        if (btn2) btn2.className = "min-h-[42px] px-3 rounded-full text-xs font-bold text-[#525260] hover:text-[#141418] transition cursor-pointer";
+        if (btn1) btn1.className = activeCls;
+        if (btn2) btn2.className = idleCls;
       } else {
-        if (btn2) btn2.className = "min-h-[42px] px-3 rounded-full text-xs font-extrabold bg-[#DFB7FF] text-[#141418] tactile-pill cursor-pointer";
-        if (btn1) btn1.className = "min-h-[42px] px-3 rounded-full text-xs font-bold text-[#525260] hover:text-[#141418] transition cursor-pointer";
+        if (btn2) btn2.className = activeCls;
+        if (btn1) btn1.className = idleCls;
       }
       populateHistoryFilters();
       renderFullHistory();
@@ -5537,18 +6252,27 @@
 
     function setHistoryUserFilter(userFilter) {
       historyUserFilter = userFilter;
+      const xmas = isChristmasEveTheme();
       ["ALL", "Kevin", "Vivie"].forEach(function (u) {
         const btn = document.getElementById("hist-user-" + u);
         if (!btn) return;
         if (u === userFilter) {
-          const activeClass = u === "Kevin"
-            ? "bg-[#AEE7FF] text-[#141418] tactile-pill"
-            : u === "Vivie"
-              ? "bg-[#FFC4E3] text-[#141418] tactile-pill"
-              : "bg-[#141418] text-white";
+          const activeClass = xmas
+            ? (u === "Kevin"
+                ? "bg-[#122638] text-[#67C3F3] tactile-pill"
+                : u === "Vivie"
+                  ? "bg-[#32161E] text-[#FB7185] tactile-pill"
+                  : "bg-[#156B45] text-white")
+            : (u === "Kevin"
+                ? "bg-[#AEE7FF] text-[#141418] tactile-pill"
+                : u === "Vivie"
+                  ? "bg-[#FFC4E3] text-[#141418] tactile-pill"
+                  : "bg-[#141418] text-white");
           btn.className = "min-h-[38px] px-4 rounded-full text-xs font-extrabold cursor-pointer " + activeClass;
         } else {
-          btn.className = "min-h-[38px] px-4 rounded-full text-xs font-bold bg-[#F5F4F0] text-[#141418] border border-[#141418]/10 cursor-pointer";
+          btn.className = xmas
+            ? "min-h-[38px] px-4 rounded-full text-xs font-bold bg-[#131C2A] text-[#A7B8CC] border border-white/15 cursor-pointer"
+            : "min-h-[38px] px-4 rounded-full text-xs font-bold bg-[#F5F4F0] text-[#141418] border border-[#141418]/10 cursor-pointer";
         }
       });
       renderFullHistory();
@@ -5668,15 +6392,23 @@
     // =========================================================================
     function switchDashboardPage(pageNum) {
       currentDashboardPage = pageNum;
+      const xmas = isChristmasEveTheme();
+      const activeCls = xmas
+        ? "min-h-[42px] px-2 rounded-full text-xs font-extrabold bg-[#156B45] text-white border-[1.5px] border-[#F5C451]/60 tactile-pill cursor-pointer"
+        : "min-h-[42px] px-2 rounded-full text-xs font-extrabold bg-[#DFB7FF] text-[#141418] tactile-pill cursor-pointer";
+      const idleCls = xmas
+        ? "min-h-[42px] px-2 rounded-full text-xs font-bold text-[#A7B8CC] hover:text-[#F4F7FB] transition cursor-pointer"
+        : "min-h-[42px] px-2 rounded-full text-xs font-bold text-[#525260] hover:text-[#141418] transition cursor-pointer";
+
       [1, 2, 3].forEach(function (p) {
         const pageEl = document.getElementById("dash-page-" + p);
         const tabBtn = document.getElementById("dash-tab-btn-" + p);
         if (p === pageNum) {
           if (pageEl) pageEl.classList.remove("hidden");
-          if (tabBtn) tabBtn.className = "min-h-[42px] px-2 rounded-full text-xs font-extrabold bg-[#DFB7FF] text-[#141418] tactile-pill cursor-pointer";
+          if (tabBtn) tabBtn.className = activeCls;
         } else {
           if (pageEl) pageEl.classList.add("hidden");
-          if (tabBtn) tabBtn.className = "min-h-[42px] px-2 rounded-full text-xs font-bold text-[#525260] hover:text-[#141418] transition cursor-pointer";
+          if (tabBtn) tabBtn.className = idleCls;
         }
       });
 
@@ -5686,6 +6418,9 @@
         renderInvestmentReport();
         if (shouldAutoRefreshMarketPrices()) {
           refreshInvestmentPrices(false);
+        }
+        if (xmas && typeof scheduleChristmasSnowfall === "function") {
+          scheduleChristmasSnowfall();
         }
       }
     }
@@ -5753,15 +6488,22 @@
 
     function setCategoryReportType(type) {
       categoryReportType = type;
+      const xmas = isChristmasEveTheme();
       const btnExp = document.getElementById("cat-filter-expense");
       const btnInc = document.getElementById("cat-filter-income");
+      const activeCls = xmas
+        ? "min-h-[36px] px-3.5 rounded-full bg-[#156B45] text-white font-extrabold transition cursor-pointer"
+        : "min-h-[36px] px-3.5 rounded-full bg-[#141418] text-white font-extrabold transition cursor-pointer";
+      const idleCls = xmas
+        ? "min-h-[36px] px-3.5 rounded-full text-[#A7B8CC] font-bold transition cursor-pointer"
+        : "min-h-[36px] px-3.5 rounded-full text-[#525260] font-bold transition cursor-pointer";
 
       if (type === "Pengeluaran") {
-        if (btnExp) btnExp.className = "min-h-[36px] px-3.5 rounded-full bg-[#141418] text-white font-extrabold transition cursor-pointer";
-        if (btnInc) btnInc.className = "min-h-[36px] px-3.5 rounded-full text-[#525260] font-bold transition cursor-pointer";
+        if (btnExp) btnExp.className = activeCls;
+        if (btnInc) btnInc.className = idleCls;
       } else {
-        if (btnInc) btnInc.className = "min-h-[36px] px-3.5 rounded-full bg-[#141418] text-white font-extrabold transition cursor-pointer";
-        if (btnExp) btnExp.className = "min-h-[36px] px-3.5 rounded-full text-[#525260] font-bold transition cursor-pointer";
+        if (btnInc) btnInc.className = activeCls;
+        if (btnExp) btnExp.className = idleCls;
       }
       renderCategoryReport();
     }
@@ -5839,16 +6581,23 @@
       document.getElementById("kpi-balance").textContent =
         (summary.balance < 0 ? "-" : "") + formatRupiah(Math.abs(summary.balance));
 
+      const xmas = isChristmasEveTheme();
       const statusBadge = document.getElementById("kpi-status-badge");
       if (summary.balance > 0) {
         statusBadge.textContent = "Surplus";
-        statusBadge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-white text-[#15803D] shrink-0";
+        statusBadge.className = xmas
+          ? "px-3 py-1 rounded-full text-xs font-extrabold bg-[#122D25] border border-[#34D399]/40 text-[#34D399] shrink-0"
+          : "px-3 py-1 rounded-full text-xs font-extrabold bg-white text-[#15803D] shrink-0";
       } else if (summary.balance < 0) {
         statusBadge.textContent = "Defisit";
-        statusBadge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-[#FFC4E3] text-[#141418] shrink-0";
+        statusBadge.className = xmas
+          ? "px-3 py-1 rounded-full text-xs font-extrabold bg-[#32161E] border border-[#FB7185]/40 text-[#FB7185] shrink-0"
+          : "px-3 py-1 rounded-full text-xs font-extrabold bg-[#FFC4E3] text-[#141418] shrink-0";
       } else {
         statusBadge.textContent = "Seimbang";
-        statusBadge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-white text-[#141418] shrink-0";
+        statusBadge.className = xmas
+          ? "px-3 py-1 rounded-full text-xs font-extrabold bg-[#131C2A] border border-white/20 text-[#F4F7FB] shrink-0"
+          : "px-3 py-1 rounded-full text-xs font-extrabold bg-white text-[#141418] shrink-0";
       }
 
       const health = computeFinancialHealth(sheet1Transactions, investTransactions, liveMarketPrices, selectedMonth);
@@ -5859,15 +6608,19 @@
       if (nwEl) nwEl.textContent = formatRupiah(health.estNetWorth);
       if (srEl) {
         srEl.textContent = health.savingRate + "%";
-        srEl.className = "text-sm font-extrabold tabular-nums " + (health.savingRate >= 20 ? "text-[#15803D]" : health.savingRate < 0 ? "text-[#B91C68]" : "text-[#141418]");
+        srEl.className = "text-sm font-extrabold tabular-nums " + (
+          xmas
+            ? (health.savingRate >= 20 ? "text-[#34D399]" : health.savingRate < 0 ? "text-[#FB7185]" : "text-[#F4F7FB]")
+            : (health.savingRate >= 20 ? "text-[#15803D]" : health.savingRate < 0 ? "text-[#B91C68]" : "text-[#141418]")
+        );
       }
       if (irEl) irEl.textContent = health.investRatio + "%";
       if (efEl) efEl.textContent = formatCompactRp(health.emergencyTarget6x);
 
       renderTemaCapsuleBars("monthly-capsule-chart", [
-        { label: "Masuk", sub: formatCompactRp(summary.totalIncome), value: summary.totalIncome, bg: "#BEF59E" },
-        { label: "Keluar", sub: formatCompactRp(summary.totalExpense), value: summary.totalExpense, bg: "#FFC4E3" },
-        { label: "Aset", sub: formatCompactRp(health.totalInvestValue), value: health.totalInvestValue, bg: "#AEE7FF" }
+        { label: "Masuk", sub: formatCompactRp(summary.totalIncome), value: summary.totalIncome, bg: xmas ? "#122D25" : "#BEF59E" },
+        { label: "Keluar", sub: formatCompactRp(summary.totalExpense), value: summary.totalExpense, bg: xmas ? "#32161E" : "#FFC4E3" },
+        { label: "Aset", sub: formatCompactRp(health.totalInvestValue), value: health.totalInvestValue, bg: xmas ? "#122638" : "#AEE7FF" }
       ]);
 
       const cTx = document.getElementById("health-couple-tx");
@@ -5905,6 +6658,7 @@
       const incomeData = sortedMonths.map(function (m) { return monthlyMap[m].income; });
       const expenseData = sortedMonths.map(function (m) { return monthlyMap[m].expense; });
 
+      const xmas = isChristmasEveTheme();
       const canvas = document.getElementById("monthlyChart");
       if (canvas && typeof Chart !== "undefined") {
         const ctx = canvas.getContext("2d");
@@ -5918,16 +6672,16 @@
               {
                 label: "Pemasukan",
                 data: incomeData.length ? incomeData : [0],
-                backgroundColor: "#BEF59E",
-                borderColor: "#141418",
+                backgroundColor: xmas ? "#156B45" : "#BEF59E",
+                borderColor: xmas ? "#34D399" : "#141418",
                 borderWidth: 1.5,
                 borderRadius: 10
               },
               {
                 label: "Pengeluaran",
                 data: expenseData.length ? expenseData : [0],
-                backgroundColor: "#FFC4E3",
-                borderColor: "#141418",
+                backgroundColor: xmas ? "#C92A3E" : "#FFC4E3",
+                borderColor: xmas ? "#FB7185" : "#141418",
                 borderWidth: 1.5,
                 borderRadius: 10
               }
@@ -5939,15 +6693,15 @@
             plugins: {
               legend: {
                 position: "bottom",
-                labels: { boxWidth: 10, color: "#141418", font: { size: 12, weight: "bold" } }
+                labels: { boxWidth: 10, color: xmas ? "#F4F7FB" : "#141418", font: { size: 12, weight: "bold" } }
               }
             },
             scales: {
               y: {
                 beginAtZero: true,
-                grid: { color: "rgba(20,20,24,0.06)" },
+                grid: { color: xmas ? "rgba(244,247,251,0.08)" : "rgba(20,20,24,0.06)" },
                 ticks: {
-                  color: "#525260",
+                  color: xmas ? "#A7B8CC" : "#525260",
                   font: { size: 11 },
                   callback: function (val) {
                     if (val >= 1000000) return (val / 1000000) + "jt";
@@ -5956,7 +6710,7 @@
                   }
                 }
               },
-              x: { grid: { display: false }, ticks: { color: "#141418", font: { size: 11, weight: "bold" } } }
+              x: { grid: { display: false }, ticks: { color: xmas ? "#F4F7FB" : "#141418", font: { size: 11, weight: "bold" } } }
             }
           }
         });
@@ -5969,7 +6723,7 @@
           : sortedMonths;
 
       if (displayMonths.length === 0) {
-        breakdownEl.innerHTML = '<p class="text-xs font-semibold text-[#525260] text-center py-4">Belum ada data bulanan.</p>';
+        breakdownEl.innerHTML = '<p class="text-xs font-semibold ' + (xmas ? "text-[#A7B8CC]" : "text-[#525260]") + ' text-center py-4">Belum ada data bulanan.</p>';
         return;
       }
 
@@ -5979,16 +6733,22 @@
         .map(function (ym) {
           const item = monthlyMap[ym];
           const diff = item.income - item.expense;
+          const titleCls = xmas ? "text-[#F4F7FB]" : "text-[#141418]";
+          const subCls = xmas ? "text-[#A7B8CC]" : "text-[#525260]";
+          const incCls = xmas ? "text-[#34D399]" : "text-[#15803D]";
+          const diffCls = xmas
+            ? (diff >= 0 ? "text-[#34D399]" : "text-[#FB7185]")
+            : (diff >= 0 ? "text-[#15803D]" : "text-[#B91C68]");
           return (
             '<div class="py-3 flex items-center justify-between gap-2 text-xs">' +
             '<div class="min-w-0">' +
-            '<p class="font-extrabold text-[#141418]">' + formatYearMonthLabel(ym) + "</p>" +
-            '<p class="text-xs font-semibold text-[#525260] mt-0.5 tabular-nums">' +
-            'Masuk <span class="text-[#15803D] font-extrabold">' + formatCompactRp(item.income) + "</span> • " +
-            'Keluar <span class="text-[#141418] font-extrabold">' + formatCompactRp(item.expense) + "</span>" +
+            '<p class="font-extrabold ' + titleCls + '">' + formatYearMonthLabel(ym) + "</p>" +
+            '<p class="text-xs font-semibold ' + subCls + ' mt-0.5 tabular-nums">' +
+            'Masuk <span class="' + incCls + ' font-extrabold">' + formatCompactRp(item.income) + "</span> • " +
+            'Keluar <span class="' + titleCls + ' font-extrabold">' + formatCompactRp(item.expense) + "</span>" +
             "</p>" +
             "</div>" +
-            '<span class="font-extrabold tabular-nums whitespace-nowrap shrink-0 ' + (diff >= 0 ? "text-[#15803D]" : "text-[#B91C68]") + '">' +
+            '<span class="font-extrabold tabular-nums whitespace-nowrap shrink-0 ' + diffCls + '">' +
             (diff >= 0 ? "+" : "-") + formatRupiah(Math.abs(diff)) +
             "</span>" +
             "</div>"
@@ -6014,7 +6774,10 @@
       const sortedCats = summary.sortedCats;
       const grandTotal = summary.grandTotal;
 
-      const palette = ["#FFC4E3", "#AEE7FF", "#FFE68A", "#BEF59E", "#DFB7FF"];
+      const xmas = isChristmasEveTheme();
+      const palette = xmas
+        ? ["#32161E", "#122638", "#2E2412", "#122D25", "#241B38"]
+        : ["#FFC4E3", "#AEE7FF", "#FFE68A", "#BEF59E", "#DFB7FF"];
 
       const top4 = sortedCats.slice(0, 4).map(function (entry, idx) {
         const pct = grandTotal > 0 ? Math.round((entry[1].total / grandTotal) * 100) : 0;
@@ -6030,7 +6793,7 @@
       const listEl = document.getElementById("category-breakdown-list");
       if (sortedCats.length === 0) {
         listEl.innerHTML =
-          '<p class="text-xs font-semibold text-[#525260] text-center py-4">Belum ada transaksi ' +
+          '<p class="text-xs font-semibold ' + (xmas ? "text-[#A7B8CC]" : "text-[#525260]") + ' text-center py-4">Belum ada transaksi ' +
           categoryReportType.toLowerCase() +
           " pada periode ini.</p>";
         return;
@@ -6045,19 +6808,22 @@
           const meta = getTemaCatMeta(cat);
           const safeCat = escapeHTML(cat);
           const isLast = idx === sortedCats.length - 1;
+          const iconWrap = xmas ? "bg-[#0B111A]/65 border border-white/15" : "bg-white/85";
+          const titleCls = xmas ? "text-[#F4F7FB]" : "text-[#141418]";
+          const subCls = xmas ? "text-[#CBD7E6]" : "text-[#141418]/75";
           return (
             '<button type="button" data-cat="' + safeCat + '" onclick="openCategoryInHistory(this.dataset.cat)" class="folder-card w-full text-left px-4 ' + (isLast ? "pt-4 pb-4" : "pt-3.5 pb-6") + ' cursor-pointer" style="background-color:' + bg + ';">' +
             '<div class="flex items-center justify-between gap-2">' +
             '<div class="flex items-center gap-2.5 min-w-0">' +
-            '<span class="w-9 h-9 rounded-xl bg-white/85 flex items-center justify-center shrink-0">' + getTemaCatIconSvg(meta.icon) + "</span>" +
+            '<span class="w-9 h-9 rounded-xl ' + iconWrap + ' flex items-center justify-center shrink-0">' + getTemaCatIconSvg(meta.icon) + "</span>" +
             '<div class="min-w-0">' +
-            '<p class="text-sm font-extrabold text-[#141418] truncate">' + safeCat + "</p>" +
-            '<p class="text-xs font-bold text-[#141418]/75">' + info.count + " transaksi</p>" +
+            '<p class="text-sm font-extrabold ' + titleCls + ' truncate">' + safeCat + "</p>" +
+            '<p class="text-xs font-bold ' + subCls + '">' + info.count + " transaksi</p>" +
             "</div>" +
             "</div>" +
             '<div class="text-right tabular-nums whitespace-nowrap shrink-0">' +
-            '<p class="text-sm font-extrabold text-[#141418]">' + formatRupiah(info.total) + "</p>" +
-            '<p class="text-xs font-extrabold text-[#141418]/75">' + pct + "%</p>" +
+            '<p class="text-sm font-extrabold ' + titleCls + '">' + formatRupiah(info.total) + "</p>" +
+            '<p class="text-xs font-extrabold ' + subCls + '">' + pct + "%</p>" +
             "</div>" +
             "</div>" +
             "</button>"
@@ -6293,6 +7059,7 @@
       let grandModal = 0;
       let grandCurrent = 0;
 
+      const xmas = isChristmasEveTheme();
       const assetsContainer = document.getElementById("investment-assets-container");
       if (assetsContainer) {
         assetsContainer.innerHTML = supportedAssets
@@ -6303,64 +7070,91 @@
 
             const hasPrice = stats.priceToday > 0;
             const retDisplay = formatReturnDisplay(stats.returnVal, stats.returnPct);
-            const returnColorStyle = hasPrice && retDisplay.colorHex ? "color: " + retDisplay.colorHex + ";" : "";
-            const returnBadgeClass = !hasPrice
-              ? "bg-white text-[#525260]"
-              : retDisplay.isMinus
-                ? "bg-white text-[#B91C68]"
-                : retDisplay.isPlus
-                  ? "bg-white text-[#15803D]"
-                  : "bg-white text-[#141418]";
+            const returnColorStyle = hasPrice
+              ? (xmas
+                  ? "color: " + (retDisplay.isMinus ? "#FB7185" : (retDisplay.isPlus ? "#34D399" : "#F4F7FB")) + ";"
+                  : (retDisplay.colorHex ? "color: " + retDisplay.colorHex + ";" : ""))
+              : "";
+            const returnBadgeClass = xmas
+              ? (!hasPrice
+                  ? "bg-[#0B111A] border border-white/20 text-[#A7B8CC]"
+                  : retDisplay.isMinus
+                    ? "bg-[#0B111A] border border-white/20 text-[#FB7185]"
+                    : retDisplay.isPlus
+                      ? "bg-[#0B111A] border border-white/20 text-[#34D399]"
+                      : "bg-[#0B111A] border border-white/20 text-[#F4F7FB]")
+              : (!hasPrice
+                  ? "bg-white text-[#525260]"
+                  : retDisplay.isMinus
+                    ? "bg-white text-[#B91C68]"
+                    : retDisplay.isPlus
+                      ? "bg-white text-[#15803D]"
+                      : "bg-white text-[#141418]");
 
             const unitLabel = getAssetUnitLabel(asset.code);
             const formattedQty = formatQty(stats.totalQty);
             const qtyTitle = unitLabel === "lembar" ? "Total Lembar Dimiliki" : "Total Unit Dimiliki";
-            const cardBg = isCryptoAsset(asset.code) ? "#FFE68A" : "#AEE7FF";
+            const isCrypto = isCryptoAsset(asset.code);
+            const cardBg = xmas
+              ? (isCrypto ? "#2E2412" : "#122638")
+              : (isCrypto ? "#FFE68A" : "#AEE7FF");
+            const cardBorder = xmas
+              ? (isCrypto ? "border: 1.5px solid #7A5C22;" : "border: 1.5px solid #29567A;")
+              : "";
+            const outerCls = xmas ? "rounded-[26px] p-4 shadow-sm space-y-3" : "rounded-[26px] p-4 border-2 border-white shadow-sm space-y-3";
+            const titleCls = xmas ? "text-[#F4F7FB]" : "text-[#141418]";
+            const subCls = xmas ? "text-[#CBD7E6]" : "text-[#141418]/75";
+            const mutedCls = xmas ? "text-[#A7B8CC]" : "text-[#141418]/70";
+            const dividerCls = xmas ? "border-white/15" : "border-[#141418]/12";
+            const badgeCls = xmas ? "bg-[#0B111A] border border-white/20 text-[#F4F7FB]" : "bg-white text-[#141418]";
+            const editBtnCls = xmas
+              ? "min-h-[40px] px-3.5 rounded-full bg-[#0B111A] tactile-pill text-xs font-extrabold text-[#F4F7FB] hover:bg-[#1B2738] cursor-pointer"
+              : "min-h-[40px] px-3.5 rounded-full bg-white tactile-pill text-xs font-extrabold text-[#141418] hover:bg-[#DFB7FF] cursor-pointer";
 
             return (
-              '<div class="rounded-[26px] p-4 border-2 border-white shadow-sm space-y-3" style="background-color:' + cardBg + ';">' +
+              '<div class="' + outerCls + '" style="background-color:' + cardBg + ";" + cardBorder + '">' +
               '<div class="flex items-start justify-between gap-2">' +
               '<div class="min-w-0">' +
               '<div class="flex items-center gap-2">' +
-              '<h3 class="text-base font-extrabold text-[#141418]">' + asset.code + "</h3>" +
-              '<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-white text-[#141418]">' + asset.badge + "</span>" +
+              '<h3 class="text-base font-extrabold ' + titleCls + '">' + asset.code + "</h3>" +
+              '<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ' + badgeCls + '">' + asset.badge + "</span>" +
               "</div>" +
-              '<p class="text-xs font-bold text-[#141418]/75 mt-0.5">' + asset.name + "</p>" +
+              '<p class="text-xs font-bold ' + subCls + ' mt-0.5">' + asset.name + "</p>" +
               "</div>" +
               '<div class="px-3 py-1 rounded-full text-xs font-extrabold tabular-nums whitespace-nowrap shrink-0 ' + returnBadgeClass + '">' +
               (hasPrice ? retDisplay.pctText : "N/A") +
               "</div>" +
               "</div>" +
 
-              '<div class="grid grid-cols-2 gap-3 pt-3 border-t border-[#141418]/12 text-xs">' +
+              '<div class="grid grid-cols-2 gap-3 pt-3 border-t ' + dividerCls + ' text-xs">' +
               '<div class="min-w-0">' +
-              '<p class="text-xs font-bold text-[#141418]/70">' + qtyTitle + "</p>" +
-              '<p class="text-sm font-extrabold text-[#141418] tabular-nums whitespace-nowrap mt-0.5">' + formattedQty + " " + unitLabel + "</p>" +
+              '<p class="text-xs font-bold ' + mutedCls + '">' + qtyTitle + "</p>" +
+              '<p class="text-sm font-extrabold ' + titleCls + ' tabular-nums whitespace-nowrap mt-0.5">' + formattedQty + " " + unitLabel + "</p>" +
               "</div>" +
               '<div class="min-w-0">' +
-              '<p class="text-xs font-bold text-[#141418]/70">Harga Rata-rata</p>' +
-              '<p class="text-sm font-extrabold text-[#141418] tabular-nums whitespace-nowrap mt-0.5">' + formatRupiah(stats.avgPrice) + "</p>" +
+              '<p class="text-xs font-bold ' + mutedCls + '">Harga Rata-rata</p>' +
+              '<p class="text-sm font-extrabold ' + titleCls + ' tabular-nums whitespace-nowrap mt-0.5">' + formatRupiah(stats.avgPrice) + "</p>" +
               "</div>" +
               '<div class="min-w-0">' +
-              '<p class="text-xs font-bold text-[#141418]/70">Harga Hari Ini</p>' +
-              '<p class="text-sm font-extrabold text-[#141418] tabular-nums whitespace-nowrap mt-0.5">' + (hasPrice ? formatRupiah(stats.priceToday) : "Belum ada") + "</p>" +
+              '<p class="text-xs font-bold ' + mutedCls + '">Harga Hari Ini</p>' +
+              '<p class="text-sm font-extrabold ' + titleCls + ' tabular-nums whitespace-nowrap mt-0.5">' + (hasPrice ? formatRupiah(stats.priceToday) : "Belum ada") + "</p>" +
               "</div>" +
               '<div class="min-w-0">' +
-              '<p class="text-xs font-bold text-[#141418]/70">Nilai Hari Ini</p>' +
-              '<p class="text-sm font-extrabold text-[#141418] tabular-nums whitespace-nowrap mt-0.5">' + formatRupiah(stats.currentVal) + "</p>" +
+              '<p class="text-xs font-bold ' + mutedCls + '">Nilai Hari Ini</p>' +
+              '<p class="text-sm font-extrabold ' + titleCls + ' tabular-nums whitespace-nowrap mt-0.5">' + formatRupiah(stats.currentVal) + "</p>" +
               "</div>" +
               "</div>" +
 
-              '<div class="flex items-center justify-between gap-3 pt-3 border-t border-[#141418]/12">' +
+              '<div class="flex items-center justify-between gap-3 pt-3 border-t ' + dividerCls + '">' +
               '<div class="min-w-0">' +
-              '<p class="text-xs font-extrabold text-[#141418]">Return (Profit / Loss)</p>' +
-              '<p class="text-xs font-bold text-[#141418]/75 tabular-nums mt-0.5">Modal ' + formatRupiah(stats.totalModal) + "</p>" +
+              '<p class="text-xs font-extrabold ' + titleCls + '">Return (Profit / Loss)</p>' +
+              '<p class="text-xs font-bold ' + subCls + ' tabular-nums mt-0.5">Modal ' + formatRupiah(stats.totalModal) + "</p>" +
               "</div>" +
               '<div class="flex items-center gap-2 shrink-0">' +
-              '<p class="text-sm font-extrabold tabular-nums whitespace-nowrap text-[#141418]" style="' + returnColorStyle + '">' +
+              '<p class="text-sm font-extrabold tabular-nums whitespace-nowrap ' + titleCls + '" style="' + returnColorStyle + '">' +
               (hasPrice ? retDisplay.amountText : "-") +
               "</p>" +
-              '<button type="button" onclick="openManualPriceEditor(\'' + asset.code + '\')" aria-label="Edit harga ' + asset.code + '" class="min-h-[40px] px-3.5 rounded-full bg-white tactile-pill text-xs font-extrabold text-[#141418] hover:bg-[#DFB7FF] cursor-pointer">Edit</button>' +
+              '<button type="button" onclick="openManualPriceEditor(\'' + asset.code + '\')" aria-label="Edit harga ' + asset.code + '" class="' + editBtnCls + '">Edit</button>' +
               "</div>" +
               "</div>" +
               "</div>"
@@ -6423,6 +7217,393 @@
       pendingUndoLabel: "",
       pendingUndoIcon: "OK"
     };
+
+    const SANTA_STAMP_COPY = {
+      Pengeluaran: [
+        "Ho ho! Rapi di Malam Natal, {U}!",
+        "Tercatat hangat di malam salju, {U}!",
+        "Stempel Santa lolos mulus, {U}!"
+      ],
+      Pemasukan: [
+        "Kling! Kado kas KV makin tebal, {U}!",
+        "Rezeki Malam Natal! Santa ikut senang!",
+        "Ho ho! Saldo bersama makin aman!"
+      ],
+      Invest: [
+        "Pohon aset KV makin rimbun, {U}!",
+        "Ornamen cuan bertambah di portofolio!",
+        "Nabungan masa depan KV makin cerah, {U}!"
+      ]
+    };
+
+    // 5-second Antigravity-style Canvas snowfall + accumulating white snowdrifts
+    let xmasSnowAnimId = null;
+    let xmasSnowLedges = [];
+    let xmasSnowFlakes = [];
+
+    function setupChristmasSnowLedges(shellLeft) {
+      if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return [];
+      const capEls = Array.from(document.querySelectorAll(".snow-cap-canvas"));
+      const dpr = Math.min((typeof window !== "undefined" && window.devicePixelRatio) || 1, 2);
+      const ledges = [];
+
+      capEls.forEach(function (canvas) {
+        if (!canvas || typeof canvas.getBoundingClientRect !== "function" || typeof canvas.getContext !== "function") return;
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width < 40 || rect.height < 4) return;
+        const w = Math.round(rect.width);
+        const h = Math.round(rect.height);
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        ledges.push({
+          canvas: canvas,
+          ctx: ctx,
+          w: w,
+          h: h,
+          left: rect.left - shellLeft,
+          right: rect.right - shellLeft,
+          top: rect.top + 11,
+          heights: new Float32Array(w),
+          phase: Math.random() * Math.PI * 2,
+          dirty: false
+        });
+      });
+
+      return ledges;
+    }
+
+    function depositSnowOnLedge(ledge, localX, amount) {
+      const center = Math.round(localX);
+      const radius = 11;
+      const start = Math.max(0, center - radius);
+      const end = Math.min(ledge.w - 1, center + radius);
+      for (let x = start; x <= end; x++) {
+        const dist = (x - center) / 4.4;
+        const delta = amount * Math.exp(-dist * dist * 0.65);
+        ledge.heights[x] = Math.min(10.5, ledge.heights[x] + delta);
+      }
+      ledge.dirty = true;
+    }
+
+    function drawSnowLedge(ledge, baseFrostProgress) {
+      const ctx = ledge.ctx;
+      const w = ledge.w;
+      const h = ledge.h;
+      const heights = ledge.heights;
+      const phase = ledge.phase;
+      ctx.clearRect(0, 0, w, h);
+
+      const getY = function (x) {
+        const norm = x / Math.max(1, w - 1);
+        const edgeFade = Math.sin(Math.min(1, Math.max(0, norm)) * Math.PI);
+        const taper = Math.pow(edgeFade, 0.25);
+        const wave = 2.6 + Math.sin(x * 0.075 + phase) * 0.8 + Math.cos(x * 0.18 - phase) * 0.4;
+        const base = wave * baseFrostProgress;
+        const mound = Math.min(12.5, (base + heights[x]) * taper);
+        return h - mound;
+      };
+
+      const grad = ctx.createLinearGradient(0, h - 12, 0, h);
+      grad.addColorStop(0, "#FFFFFF");
+      grad.addColorStop(0.6, "#E2EFF9");
+      grad.addColorStop(1, "#AFCFE8");
+
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x < w; x += 2) {
+        ctx.lineTo(x, getY(x));
+      }
+      ctx.lineTo(w - 1, getY(w - 1));
+      ctx.lineTo(w - 1, h);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.beginPath();
+      for (let x = 0; x < w; x += 2) {
+        const y = getY(x);
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.lineTo(w - 1, getY(w - 1));
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.95)";
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+
+      ledge.dirty = false;
+    }
+
+    function createChristmasSnowFlake(canvasW, startTop) {
+      const depth = Math.random();
+      const r = 1.0 + depth * 2.2;
+      return {
+        x: Math.random() * canvasW,
+        y: startTop ? -4 - Math.random() * 40 : Math.random() * 180 - 40,
+        r: r,
+        vy: 1.25 + depth * 1.95,
+        vx: (Math.random() - 0.5) * 0.42,
+        freq: 0.025 + Math.random() * 0.03,
+        phase: Math.random() * Math.PI * 2,
+        opacity: 0.48 + depth * 0.5,
+        willLand: Math.random() < 0.62,
+        age: 0
+      };
+    }
+
+    function stopChristmasSnowfall() {
+      if (xmasSnowAnimId && typeof cancelAnimationFrame === "function") {
+        cancelAnimationFrame(xmasSnowAnimId);
+      }
+      xmasSnowAnimId = null;
+      xmasSnowLedges = [];
+      xmasSnowFlakes = [];
+      if (typeof document === "undefined") return;
+      const canvas = document.getElementById("snowfall-canvas");
+      if (canvas && typeof canvas.getContext === "function") {
+        const ctx = canvas.getContext("2d");
+        if (ctx) ctx.clearRect(0, 0, canvas.width || 0, canvas.height || 0);
+      }
+      if (typeof document.querySelectorAll === "function") {
+        document.querySelectorAll(".snow-cap-canvas").forEach(function (c) {
+          if (c && typeof c.getContext === "function") {
+            const cCtx = c.getContext("2d");
+            if (cCtx) cCtx.clearRect(0, 0, c.width || 0, c.height || 0);
+          }
+        });
+      }
+    }
+
+    function scheduleChristmasSnowfall() {
+      if (!isChristmasEveTheme()) return;
+      if (typeof requestAnimationFrame === "function") {
+        requestAnimationFrame(function () {
+          triggerChristmasSnowfallBurst();
+        });
+      }
+    }
+
+    function triggerChristmasSnowfallBurst() {
+      if (!isChristmasEveTheme()) return;
+      if (typeof document === "undefined" || typeof requestAnimationFrame !== "function") return;
+      const canvas = document.getElementById("snowfall-canvas");
+      if (!canvas || typeof canvas.getContext !== "function") return;
+
+      if (xmasSnowAnimId && typeof cancelAnimationFrame === "function") {
+        cancelAnimationFrame(xmasSnowAnimId);
+        xmasSnowAnimId = null;
+      }
+
+      const dpr = Math.min((typeof window !== "undefined" && window.devicePixelRatio) || 1, 2);
+      const shell = document.getElementById("appShell");
+      const shellRect = shell && typeof shell.getBoundingClientRect === "function"
+        ? shell.getBoundingClientRect()
+        : (typeof canvas.getBoundingClientRect === "function" ? canvas.getBoundingClientRect() : { width: 390, left: 0 });
+      const viewW = Math.max(300, Math.round(shellRect.width || 390));
+      const viewH = Math.max(500, (typeof window !== "undefined" && window.innerHeight) || 844);
+
+      canvas.width = viewW * dpr;
+      canvas.height = viewH * dpr;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, viewW, viewH);
+
+      if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        stopChristmasSnowfall();
+        return;
+      }
+
+      xmasSnowLedges = setupChristmasSnowLedges(shellRect.left || 0);
+      xmasSnowFlakes = [];
+      for (let i = 0; i < 48; i++) {
+        xmasSnowFlakes.push(createChristmasSnowFlake(viewW, false));
+      }
+
+      const getNow = function () {
+        return typeof performance !== "undefined" && typeof performance.now === "function" ? performance.now() : Date.now();
+      };
+      const startAt = getNow();
+      const spawnEndMs = 4100;
+      const stopEndMs = 5000;
+      let lastFrame = startAt;
+
+      function frame(now) {
+        if (!isChristmasEveTheme()) {
+          stopChristmasSnowfall();
+          return;
+        }
+        const tNow = now || getNow();
+        const elapsed = tNow - startAt;
+        const dt = Math.min(2.2, Math.max(0.1, (tNow - lastFrame) / 16.67));
+        lastFrame = tNow;
+
+        ctx.clearRect(0, 0, viewW, viewH);
+
+        if (elapsed < spawnEndMs && xmasSnowFlakes.length < 78 && Math.random() < 0.72) {
+          xmasSnowFlakes.push(createChristmasSnowFlake(viewW, true));
+          if (Math.random() < 0.45) xmasSnowFlakes.push(createChristmasSnowFlake(viewW, true));
+        }
+
+        const baseFrostProgress = Math.min(1, 0.42 + (elapsed / 2400) * 0.58);
+        const globalFade = elapsed > (stopEndMs - 450)
+          ? Math.max(0, (stopEndMs - elapsed) / 450)
+          : 1;
+
+        for (let i = xmasSnowFlakes.length - 1; i >= 0; i--) {
+          const f = xmasSnowFlakes[i];
+          f.age += dt;
+          f.y += f.vy * dt;
+          f.x += (f.vx + Math.sin(f.age * f.freq + f.phase) * 0.45) * dt;
+
+          let landed = false;
+          if (f.willLand && f.y > 40) {
+            for (let j = 0; j < xmasSnowLedges.length; j++) {
+              const l = xmasSnowLedges[j];
+              if (f.y >= l.top - 3 && f.y <= l.top + 8 && f.x >= l.left + 4 && f.x <= l.right - 4) {
+                depositSnowOnLedge(l, f.x - l.left, 1.1 + f.r * 0.35);
+                landed = true;
+                break;
+              }
+            }
+          }
+
+          if (landed || f.y > viewH + 10) {
+            if (elapsed < spawnEndMs && xmasSnowFlakes.length <= 78) {
+              xmasSnowFlakes[i] = createChristmasSnowFlake(viewW, true);
+            } else {
+              xmasSnowFlakes.splice(i, 1);
+            }
+            continue;
+          }
+
+          const alpha = f.opacity * globalFade;
+          if (alpha > 0.02) {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r + 1.0, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(210, 236, 255, " + (alpha * 0.32).toFixed(3) + ")";
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255, 255, 255, " + alpha.toFixed(3) + ")";
+            ctx.fill();
+          }
+        }
+
+        for (let j = 0; j < xmasSnowLedges.length; j++) {
+          const l = xmasSnowLedges[j];
+          if (elapsed <= 2450 || l.dirty) {
+            drawSnowLedge(l, baseFrostProgress);
+          }
+        }
+
+        if (elapsed < stopEndMs) {
+          xmasSnowAnimId = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, viewW, viewH);
+          for (let j = 0; j < xmasSnowLedges.length; j++) {
+            drawSnowLedge(xmasSnowLedges[j], 1);
+          }
+          xmasSnowAnimId = null;
+        }
+      }
+
+      xmasSnowAnimId = requestAnimationFrame(frame);
+    }
+
+    function getSantaMascotSvg(txType, phase) {
+      const scarfColor = txType === "Pemasukan" ? "#B0760D" : (txType === "Invest" ? "#1E638A" : "#156B45");
+
+      let eyesHtml =
+        '<ellipse cx="25.5" cy="34.5" rx="2.2" ry="2.7" fill="#161C22"/>' +
+        '<circle cx="24.8" cy="33.5" r="0.8" fill="#FFFFFF"/>' +
+        '<ellipse cx="38.5" cy="34.5" rx="2.2" ry="2.7" fill="#161C22"/>' +
+        '<circle cx="37.8" cy="33.5" r="0.8" fill="#FFFFFF"/>';
+
+      let mouthHtml = '<path d="M29.5 41 Q32 42.8 34.5 41" stroke="#161C22" stroke-width="1.6" stroke-linecap="round" fill="none"/>';
+      let propHtml = "";
+      let ringHtml = phase === 1
+        ? '<circle cx="32" cy="32" r="27" stroke="' + scarfColor + '" stroke-width="1.5" stroke-dasharray="4 4" class="anim-santa-ring"/>'
+        : "";
+
+      if (phase === 2) {
+        if (txType === "Pengeluaran") {
+          eyesHtml =
+            '<path d="M22 34.5 Q25.5 30.8 29 34.5" stroke="#161C22" stroke-width="2.2" stroke-linecap="round" fill="none"/>' +
+            '<path d="M35 34.5 Q38.5 30.8 42 34.5" stroke="#161C22" stroke-width="2.2" stroke-linecap="round" fill="none"/>';
+          propHtml =
+            '<g class="anim-santa-stamp" style="transform-origin: 49px 47px;">' +
+              '<circle cx="49" cy="47" r="10" fill="#C92A3E" stroke="#0B111A" stroke-width="1.8"/>' +
+              '<circle cx="49" cy="47" r="7" fill="none" stroke="#F5C451" stroke-width="1.2" stroke-dasharray="2 2"/>' +
+              '<path d="M45.5 47.2 L48 49.8 L53 44.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+            "</g>";
+        } else if (txType === "Pemasukan") {
+          eyesHtml =
+            '<path d="M22 34 Q25.5 30.5 29 34" stroke="#161C22" stroke-width="2.2" stroke-linecap="round" fill="none"/>' +
+            '<path d="M35 34 Q38.5 30.5 42 34" stroke="#161C22" stroke-width="2.2" stroke-linecap="round" fill="none"/>';
+          mouthHtml = '<ellipse cx="32" cy="41.5" rx="3" ry="2.2" fill="#C92A3E" stroke="#161C22" stroke-width="1.3"/>';
+          propHtml =
+            '<g class="anim-santa-coin">' +
+              '<circle cx="49" cy="45" r="8.5" fill="#FDF0C8" stroke="#0B111A" stroke-width="1.9"/>' +
+              '<circle cx="49" cy="45" r="5.5" fill="#F5C451"/>' +
+              '<text x="49" y="48.5" text-anchor="middle" fill="#0B111A" font-size="9" font-weight="800" font-family="sans-serif">Rp</text>' +
+            "</g>";
+        } else {
+          eyesHtml =
+            '<circle cx="25.5" cy="34.5" r="2.6" fill="#161C22"/><circle cx="24.5" cy="33.3" r="0.95" fill="#FFFFFF"/>' +
+            '<circle cx="38.5" cy="34.5" r="2.6" fill="#161C22"/><circle cx="37.5" cy="33.3" r="0.95" fill="#FFFFFF"/>';
+          propHtml =
+            '<g class="anim-santa-grow" style="transform-origin: 49px 52px;">' +
+              '<path d="M49 36 L41 47 H46 L42 54 H56 L52 47 H57 Z" fill="#156B45" stroke="#0B111A" stroke-width="1.6" stroke-linejoin="round"/>' +
+              '<rect x="47.5" y="54" width="3" height="3.5" fill="#7C4A2D" stroke="#0B111A" stroke-width="1.2"/>' +
+              '<circle cx="49" cy="34" r="2.5" fill="#F5C451" stroke="#0B111A" stroke-width="1.2"/>' +
+            "</g>";
+        }
+      }
+
+      const bodyWrapClass = phase === 1 ? "anim-santa-bob" : "anim-santa-pop";
+
+      return (
+        '<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+          ringHtml +
+          '<g class="' + bodyWrapClass + '">' +
+            '<path d="M12 58 C12 47 20 44 32 44 C44 44 52 47 52 58 Z" fill="#C92A3E" stroke="#0B111A" stroke-width="1.8" stroke-linejoin="round"/>' +
+            '<rect x="29.5" y="46" width="5" height="12" fill="#FFFFFF" stroke="#0B111A" stroke-width="1.4"/>' +
+            '<path d="M18 45 Q32 51 46 45 L44 50 Q32 55 20 50 Z" fill="' + scarfColor + '" stroke="#0B111A" stroke-width="1.6" stroke-linejoin="round"/>' +
+            '<circle cx="16.5" cy="35" r="3.2" fill="#FDE2CC" stroke="#0B111A" stroke-width="1.5"/>' +
+            '<circle cx="47.5" cy="35" r="3.2" fill="#FDE2CC" stroke="#0B111A" stroke-width="1.5"/>' +
+            '<ellipse cx="32" cy="35" rx="14.5" ry="13.5" fill="#FDE2CC" stroke="#0B111A" stroke-width="1.8"/>' +
+            '<path d="M17 26 C18 12 31 8 42 12 C48 14 52 19 52 24 L46 25 C43 22 21 22 17 26 Z" fill="#C92A3E" stroke="#0B111A" stroke-width="1.7" stroke-linejoin="round"/>' +
+            '<circle cx="52.5" cy="23.5" r="4" fill="#FFFFFF" stroke="#0B111A" stroke-width="1.5"/>' +
+            '<rect x="15.5" y="23" width="33" height="7" rx="3.5" fill="#FFFFFF" stroke="#0B111A" stroke-width="1.7"/>' +
+            '<ellipse cx="22" cy="37.5" rx="2.8" ry="1.6" fill="#F4A29E" fill-opacity="0.85"/>' +
+            '<ellipse cx="42" cy="37.5" rx="2.8" ry="1.6" fill="#F4A29E" fill-opacity="0.85"/>' +
+            '<path d="M18 37 C18 48 24 52 32 52 C40 52 46 48 46 37 C43 40 37 40 32 39 C27 40 21 40 18 37 Z" fill="#FFFFFF" stroke="#0B111A" stroke-width="1.6" stroke-linejoin="round"/>' +
+            '<path d="M24 39 C27 36.5 31 37.5 32 39 C33 37.5 37 36.5 40 39 C37 41.5 33 41 32 39.8 C31 41 27 41.5 24 39 Z" fill="#FFFFFF" stroke="#0B111A" stroke-width="1.3" stroke-linejoin="round"/>' +
+            '<circle cx="32" cy="37.2" r="2.1" fill="#F48B86" stroke="#0B111A" stroke-width="1.1"/>' +
+            eyesHtml +
+            mouthHtml +
+          "</g>" +
+          propHtml +
+        "</svg>"
+      );
+    }
+
+    function getFestiveMiniOrnamentSvg(idx) {
+      const ballFill = Number(idx || 0) % 2 === 0 ? "#156B45" : "#C92A3E";
+      return (
+        '<svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+          '<rect x="6" y="1" width="4" height="2.2" rx="0.8" fill="#F5C451" stroke="#0B111A" stroke-width="0.9"/>' +
+          '<circle cx="8" cy="9.5" r="5.3" fill="' + ballFill + '" stroke="#F4F7FB" stroke-opacity="0.7" stroke-width="1.1"/>' +
+          '<path d="M3.5 9.5H12.5" stroke="#F4F7FB" stroke-width="1.2"/>' +
+        "</svg>"
+      );
+    }
 
     const MOCHI_STAMP_COPY = {
       Pengeluaran: [
@@ -6490,12 +7671,16 @@
       const combo = Number(cfg.combo) || 0;
       const streakDays = Math.max(1, Number(cfg.streakDays) || 1);
 
-      const bandBg = txType === "Pemasukan" ? "#BEF59E" : (txType === "Invest" ? "#DFB7FF" : "#FFC4E3");
+      const xmas = isChristmasEveTheme();
+      const bandBg = xmas
+        ? (txType === "Pemasukan" ? "#156B45" : (txType === "Invest" ? "#1B4D70" : "#C92A3E"))
+        : (txType === "Pemasukan" ? "#BEF59E" : (txType === "Invest" ? "#DFB7FF" : "#FFC4E3"));
       const chipText = isOffline
         ? (txType === "Pemasukan" ? "MASUK LOKAL" : (txType === "Invest" ? "INVEST LOKAL" : "ANTRE LOKAL"))
         : (txType === "Pemasukan" ? "CUAN MASUK!" : (txType === "Invest" ? "ASET TUMBUH" : "RAPI TERCATAT"));
 
-      const pool = MOCHI_STAMP_COPY[txType] || MOCHI_STAMP_COPY.Pengeluaran;
+      const copyMap = xmas ? SANTA_STAMP_COPY : MOCHI_STAMP_COPY;
+      const pool = copyMap[txType] || copyMap.Pengeluaran;
       const cIdx = (mochiStampState.copyIdx[txType] || 0) % pool.length;
       mochiStampState.copyIdx[txType] = (mochiStampState.copyIdx[txType] || 0) + 1;
       const title = pool[cIdx].replace(/\{U\}/g, user);
@@ -6519,9 +7704,10 @@
         subtitle = itemLabel + " ditambahkan ke portofolio KV!";
       }
 
+      const badgeIcon = xmas ? "🎄" : "🎀";
       const duetText = cfg.partnerActive
-        ? (partner + " juga udah cap 🎀")
-        : ("Streak " + streakDays + " hari 🎀");
+        ? (partner + " juga udah cap " + badgeIcon)
+        : ("Streak " + streakDays + " hari " + badgeIcon);
 
       const comboLabel = combo >= 5 ? (combo + "x 👑") : (combo >= 3 ? (combo + "x 🔥") : (combo >= 2 ? (combo + "x") : ""));
       const undoLabel = isOffline
@@ -6540,6 +7726,9 @@
     }
 
     function getMochiKittySvg(txType, phase) {
+      if (isChristmasEveTheme()) {
+        return getSantaMascotSvg(txType, phase);
+      }
       const bowFill = txType === "Pengeluaran" ? "#FF6EB4" : (txType === "Pemasukan" ? "#34D399" : "#A78BFA");
       const bowKnot = txType === "Invest" ? "#AEE7FF" : "#FFE68A";
 
@@ -6614,7 +7803,10 @@
       );
     }
 
-    function getMochiMiniBowSvg() {
+    function getMochiMiniBowSvg(idx) {
+      if (isChristmasEveTheme()) {
+        return getFestiveMiniOrnamentSvg(idx);
+      }
       return (
         '<svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
           '<ellipse cx="6.5" cy="10" rx="4" ry="3.2" fill="#FFC4E3" stroke="#141418" stroke-width="1.5"/>' +
@@ -6634,16 +7826,21 @@
       const box = document.getElementById("mochi-stamp-sparks");
       if (!box) return;
       box.innerHTML = "";
-      const colors = txType === "Pemasukan"
-        ? ["#15803D", "#FFE68A", "#AEE7FF"]
-        : (txType === "Invest" ? ["#6D38D6", "#AEE7FF", "#FFE68A"] : ["#D92680", "#FFE68A", "#141418"]);
+      const xmas = isChristmasEveTheme();
+      const colors = xmas
+        ? (txType === "Pemasukan"
+            ? ["#34D399", "#F5C451", "#7DD3FC"]
+            : (txType === "Invest" ? ["#7DD3FC", "#F5C451", "#34D399"] : ["#FB7185", "#F5C451", "#FFFFFF"]))
+        : (txType === "Pemasukan"
+            ? ["#15803D", "#FFE68A", "#AEE7FF"]
+            : (txType === "Invest" ? ["#6D38D6", "#AEE7FF", "#FFE68A"] : ["#D92680", "#FFE68A", "#141418"]));
       const vectors = [
         [-22, -20], [16, -26], [42, -16],
         [-16, 20], [36, 18], [60, -4]
       ];
       vectors.forEach(function (v, idx) {
         const el = document.createElement("span");
-        el.className = "absolute w-2.5 h-2.5 rounded-full border border-[#141418] anim-mochi-spark";
+        el.className = "absolute w-2.5 h-2.5 rounded-full border " + (xmas ? "border-[#0B111A]" : "border-[#141418]") + " anim-mochi-spark";
         if (el.style) {
           el.style.left = "46px";
           el.style.top = "66px";
@@ -6660,17 +7857,24 @@
     function renderMochiWeekStrip(weekDays) {
       const strip = document.getElementById("mochi-stamp-week");
       if (!strip) return;
+      const xmas = isChristmasEveTheme();
       strip.innerHTML = "";
-      (weekDays || []).forEach(function (day) {
+      (weekDays || []).forEach(function (day, idx) {
         const cell = document.createElement("div");
         if (day.done) {
           cell.className = "w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold " +
-            (day.isToday
-              ? "bg-[#FFE68A] border-[1.5px] border-[#141418] text-[#141418] anim-mochi-pop"
-              : "bg-[#F5F4F0] border-[1.5px] border-[#141418] text-[#141418]");
-          cell.innerHTML = getMochiMiniBowSvg();
+            (xmas
+              ? (day.isToday
+                  ? "bg-[#2E2412] border-[1.5px] border-[#F5C451] text-[#F5C451] anim-mochi-pop"
+                  : "bg-[#1B2738] border-[1.5px] border-white/25 text-[#F4F7FB]")
+              : (day.isToday
+                  ? "bg-[#FFE68A] border-[1.5px] border-[#141418] text-[#141418] anim-mochi-pop"
+                  : "bg-[#F5F4F0] border-[1.5px] border-[#141418] text-[#141418]"));
+          cell.innerHTML = getMochiMiniBowSvg(idx);
         } else {
-          cell.className = "w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold bg-white border border-dashed border-[#141418]/40 text-[#525260]";
+          cell.className = xmas
+            ? "w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold bg-[#0B111A] border border-dashed border-white/25 text-[#A7B8CC]"
+            : "w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold bg-white border border-dashed border-[#141418]/40 text-[#525260]";
           cell.textContent = String(day.label || "").slice(0, 2);
         }
         cell.title = day.label;
@@ -6703,16 +7907,22 @@
       const subEl = document.getElementById("mochi-stamp-subtitle");
       const sparksEl = document.getElementById("mochi-stamp-sparks");
 
+      const xmas = isChristmasEveTheme();
       if (sparksEl) sparksEl.innerHTML = "";
       if (band && band.style) {
-        band.style.backgroundColor = txType === "Pemasukan" ? "#BEF59E" : (txType === "Invest" ? "#DFB7FF" : "#FFC4E3");
+        band.style.backgroundColor = xmas
+          ? (txType === "Pemasukan" ? "#156B45" : (txType === "Invest" ? "#1B4D70" : "#C92A3E"))
+          : (txType === "Pemasukan" ? "#BEF59E" : (txType === "Invest" ? "#DFB7FF" : "#FFC4E3"));
+      }
+      if (amtEl) {
+        if (amtEl.style) amtEl.style.color = xmas ? "#FFFFFF" : "#141418";
+        amtEl.textContent = formatRupiah(Number(cfg.amount) || 0);
       }
       if (chip) chip.textContent = "MENYIMPAN";
       if (comboEl) comboEl.classList.add("hidden");
-      if (amtEl) amtEl.textContent = formatRupiah(Number(cfg.amount) || 0);
       if (mascotEl) mascotEl.innerHTML = getMochiKittySvg(txType, 1);
       if (titleEl) titleEl.textContent = String(cfg.itemLabel || txType);
-      if (subEl) subEl.textContent = "Mochi lagi siapin pita stempel...";
+      if (subEl) subEl.textContent = xmas ? "Santa lagi siapin stempel Natal..." : "Mochi lagi siapin pita stempel...";
 
       renderMochiWeekStrip(computeWeeklyStampDays(sheet1Transactions, investTransactions));
 
@@ -6763,12 +7973,14 @@
         const band = document.getElementById("mochi-stamp-band");
         const chip = document.getElementById("mochi-stamp-chip");
         const comboEl = document.getElementById("mochi-stamp-combo");
+        const amtEl = document.getElementById("mochi-stamp-amount");
         const mascotEl = document.getElementById("mochi-stamp-mascot");
         const titleEl = document.getElementById("mochi-stamp-title");
         const subEl = document.getElementById("mochi-stamp-subtitle");
         const duetEl = document.getElementById("mochi-stamp-duet");
 
         if (band && band.style) band.style.backgroundColor = ctx.bandBg;
+        if (amtEl && amtEl.style) amtEl.style.color = isChristmasEveTheme() ? "#FFFFFF" : "#141418";
         if (chip) chip.textContent = ctx.chipText;
         if (comboEl) {
           if (ctx.comboLabel) {

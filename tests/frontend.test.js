@@ -883,5 +883,75 @@ describe('Frontend Application (index.html)', () => {
       await sandbox.syncAllSheets(false);
       assert.equal(vm.runInContext('activeAppTheme', sandbox), 'colourfull-kitty');
     });
+
+    it('supports Christmas Eve Night as 2nd admin theme with dark palette and Santa save popup', async () => {
+      const { sandbox, toasts, getEl } = loadFrontendContext();
+      const postedBodies = [];
+
+      assert.equal(vm.runInContext('DEFAULT_APP_THEME', sandbox), 'colourfull-kitty');
+      assert.equal(vm.runInContext('APP_THEMES.length', sandbox), 2);
+      assert.equal(sandbox.getThemeById('christmas-eve').name, 'Christmas Eve Night');
+
+      sandbox.fetch = async (_url, opts) => {
+        if (opts && opts.method === 'POST') {
+          postedBodies.push(JSON.parse(opts.body));
+          return {
+            ok: true,
+            json: async () => ({
+              status: 'success',
+              settings: { appTheme: 'christmas-eve', updatedBy: 'Kevin' },
+            }),
+          };
+        }
+        return {
+          ok: true,
+          json: async () => ({ status: 'success', data: [], investments: [], budgets: [], goals: [] }),
+        };
+      };
+
+      vm.runInContext('currentUser = "Kevin";', sandbox);
+      sandbox.openSettingsModal();
+      assert.ok(getEl('admin-theme-list').innerHTML.includes('Christmas Eve Night'));
+
+      sandbox.selectAdminThemeOption('christmas-eve');
+      const ok = await sandbox.applySelectedThemeToAllUsers();
+      assert.equal(ok, true);
+      assert.equal(vm.runInContext('activeAppTheme', sandbox), 'christmas-eve');
+      assert.equal(sandbox.isChristmasEveTheme(), true);
+      assert.equal(postedBodies[0].action, 'saveTheme');
+      assert.equal(postedBodies[0].theme, 'christmas-eve');
+      assert.ok(toasts.some((t) => t.msg.includes('Christmas Eve Night')));
+
+      const expCtx = sandbox.buildMochiStampContext({
+        txType: 'Pengeluaran',
+        amount: 250000,
+        itemLabel: 'Kado Natal',
+        kategori: 'OTHER',
+        user: 'Kevin',
+        streakDays: 4,
+      });
+      assert.equal(expCtx.bandBg, '#C92A3E');
+      assert.ok(expCtx.duetText.includes('🎄'));
+
+      const incCtx = sandbox.buildMochiStampContext({
+        txType: 'Pemasukan',
+        amount: 1000000,
+        itemLabel: 'Bonus Natal',
+        kategori: 'BONUS',
+        user: 'Vivie',
+        streakDays: 4,
+      });
+      assert.equal(incCtx.bandBg, '#156B45');
+
+      const santaSvg = sandbox.getMochiKittySvg('Pengeluaran', 2);
+      assert.ok(santaSvg.includes('anim-santa-stamp'));
+
+      // Switching back to Colourfull Kitty restores default Mochi-Kitty popup
+      sandbox.applyAppTheme('colourfull-kitty', false);
+      assert.equal(sandbox.isChristmasEveTheme(), false);
+      const backCtx = sandbox.buildMochiStampContext({ txType: 'Pengeluaran', amount: 15000, itemLabel: 'Kopi', user: 'Kevin', streakDays: 2 });
+      assert.equal(backCtx.bandBg, '#FFC4E3');
+      assert.ok(backCtx.duetText.includes('🎀'));
+    });
   });
 });
